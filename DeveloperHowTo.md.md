@@ -16,7 +16,7 @@ You need to install the following items:
   * [CDT](http://www.eclipse.org/cdt), only if you plan to work on the C-backend.
 
 After you set up Eclipse, prepare a workspace with the source code. The following instructions are merely one way to do this. (If you know Eclipse well enough to have a different preference, then you don't need these instructions!)
-  * Clone the repository by following the instructions on the [Source tab](http://code.google.com/p/n2a/source/checkout).
+  * Clone the repository by following the instructions on the [Source tab](https://github.com/frothga/n2a).
   * Download the [bundle of external libraries](http://sourceforge.net/projects/n2a/files/Developer%20Resources/externalLibs.zip/download) and expand it at the top-level of the n2a source tree.
   * Start Eclipse
   * Create a new workspace in the cloned directory (n2a).
