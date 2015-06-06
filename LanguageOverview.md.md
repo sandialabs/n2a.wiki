@@ -75,7 +75,7 @@ Another use of @ is to evaluate equations at specific places or times in the sim
     c = 5 @ $init
     c = 10 @ $init && $xyz == [2;1;0]
 
-**Temporaries** – It is sometimes useful to define values that are not part of the state of a part. That is, you do not want to consume memory storing the value between updates. Instead you want to calculate each time for use in other expressions. Using the temporary assignment operator ":=" keeps a variable out of the part’s state. Example:<
+**Temporaries** – It is sometimes useful to define values that are not part of the state of a part. That is, you do not want to consume memory storing the value between updates. Instead you want to calculate each time for use in other expressions. Using the temporary assignment operator ":=" keeps a variable out of the part’s state. Example:
 
     a := b + c
     e  = a + d  // equivalent to b + c + d
