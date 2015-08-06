@@ -40,7 +40,7 @@ An equation set describes how the state of a part changes at a given instant in 
 
 Before the first evaluation of this set, all three variables are initialized to zero. After the first evaluation, all three variables are 1. After the second evaluation, all three variables are 2, and so on.
 
-The simulator determines how much time has transpired since the last evaluation. (That quantity is available in the special variable $dt.) Any differential equations are integrated over that interval, and the results are available at the moment the equation set is processed.
+The simulator determines how much time has transpired since the last evaluation. Any differential equations are integrated over that interval, and the results are available at the moment the equation set is processed.
 
 ## Multiline Equations ##
 
@@ -249,18 +249,18 @@ N2A reserves some variables to have special meaning during the instantiation of 
 
 Before simulation, N2A fully expands the equation set for a model, processing all $inherit() and $include() statements.
 
-The equations of an instance are evaluated immediately when it is first created. Then a full time-step will go by before another evaluation. During the very first cycle of a simulation, parts are instantiated while $t is still 0. Thus, most instances will execute their init cycle when $t is 0, and their first non-init cycle when $t advances by $dt. During init, almost all variables are 0 except for $index and $init. In particular, $dt is always 0 because no simulation time has passed yet.
+The equations of an instance are evaluated immediately when it is first created. Then a full time-step will go by before another evaluation. During the very first cycle of a simulation, parts are instantiated while $t is still 0. Thus, most instances will execute their init cycle when $t is 0, and their first non-init cycle when $t advances by $t'. During init, almost all variables are 0 except for $index and $init.
 
 The time-sequence for a simulation is:
 
     $t = 0
         instantiate new parts based on $n
-            evaluate each equation set with $init=1 and $dt=0 (no sim-time has passed yet)
+            evaluate each equation set with $init=1
         instantiate connections induced by new parts, and evaluate each equation set as above
-    $t += $dt  (where $dt is amount of sim-time that has passed, always greater than 0)
+    $t += $t'
         evaluate all current equation sets with $init=0
-        instantiate any new compartments and connections with $init=1, $dt=0, $t>0
-    $t += $dt …
+        instantiate any new compartments and connections with $init=1
+    $t += $t' …
 
 The procedure for generating new instances in a population is:
 
