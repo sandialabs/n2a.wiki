@@ -29,8 +29,8 @@
 |               | 11         | ;        | Separate rows in a matrix |
 | None          | 12         | =        | Defines a state variable |
 |               |            | =:       | Defines a temporary value |
-|               |            | =+       | Defines a state variable that accumulates a sum across multiple parts |
-|               |            | =*       | Defines a state variable that accumulates product |
-|               |            | =<       | Defines a state variable that selects minimum |
-|               |            | =>       | Defines a state variable that selects maximum |
+|               |            | =+       | Defines a state variable that accumulates the sum across multiple parts |
+|               |            | =*       | Defines a state variable that accumulates the product across multiple parts |
+|               |            | =<       | Defines a state variable that selects the minimum across multiple parts |
+|               |            | =>       | Defines a state variable that selects the maximum across multiple parts |
 |               | 13         | @        | Separate assignment expression from conditional expression. |
