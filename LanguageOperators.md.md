@@ -31,6 +31,6 @@
 |               |            | =:       | Defines a temporary value |
 |               |            | =+       | Defines a state variable that accumulates a sum across multiple parts |
 |               |            | =*       | Defines a state variable that accumulates product |
-|               |            | =<       | Defines a state variable that accumulates minimum |
-|               |            | =>       | Defines a state variable that accumulates maximum |
+|               |            | =<       | Defines a state variable that selects minimum |
+|               |            | =>       | Defines a state variable that selects maximum |
 |               | 13         | @        | Separate assignment expression from conditional expression. |
