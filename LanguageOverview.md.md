@@ -46,7 +46,7 @@ The simulator determines how much time has transpired since the last evaluation.
 
 The rule is "one variable, one equation". During a given update cycle, only one equation in a given equation set can change a variable. However, there are a number of useful expressions that appear to contradict this.
 
-**Append Operator** – A connection modifies values within the parts it connects. This implies that a variable may be addressed by more than one equation set during a given update. The connection may simply assign a value, but since all evaluation is unordered this may or may not be the final value of the variable. Alternately, the connection could add some amount to the value that is already there using the append operator "+=". (See "Combining Parts" below for an example using this operator.) Any variable touched by an append operator becomes a sum. A sum is set to 0 at the start of an update cycle and accumulates value from all equations that address it. Note in particular that the meaning of += is different from C-like programming languages. It cannot be used as a shortcut for "a = a + b"!
+**Append Operator** – A connection modifies values within the parts it connects. This implies that a variable may be addressed by more than one equation set during a given update. The connection may simply assign a value, but since all evaluation is unordered this may or may not be the final value of the variable. Alternately, the connection could add some amount to an accumulated value using the append operator "=+". (See "Combining Parts" below for an example using this operator.) Any variable touched by an append operator becomes a sum. A sum is set to 0 at the start of an update cycle and accumulates value from all equations that address it. Note in particular that the meaning of =+ is different from += in C-like programming languages. It _cannot_ be used as a shortcut for "a = a + b"!
 
 **Conditional Evaluation** – Sometimes an equation may take several different forms, depending on the state of other variables. Example:
 
@@ -75,11 +75,11 @@ Another use of @ is to evaluate equations at specific places or times in the sim
     c = 5 @ $init
     c = 10 @ $init && $xyz == [2;1;0]
 
-**Temporaries** – It is sometimes useful to define values that are not part of the state of a part. That is, you do not want to consume memory storing the value between updates. Instead you want to calculate each time for use in other expressions. Using the temporary assignment operator ":=" keeps a variable out of the part’s state. Example:
+**Temporaries** – It is sometimes useful to define values that are not part of the state of a part. That is, you do not want to consume memory storing the value between updates. Instead you want to calculate each time for use in other expressions. Using the temporary assignment operator "=:" keeps a variable out of the part’s state. Example:
 
-    a := b + c
-    e  = a + d  // equivalent to b + c + d
-    g  = a + f  // equivalent to b + c + f
+    a =: b + c
+    e =  a + d  // equivalent to b + c + d
+    g =  a + f  // equivalent to b + c + f
 
 Temporaries are evaluated only when they are referenced by other equations. A temporary is only evaluated once per cycle, and the value is not stored between cycles. Temporaries must not form a cyclic dependency. Connections may not reference temporaries in other parts.
 
@@ -126,19 +126,19 @@ Passive Membrane (a kind of compartment):
 
 Ion Channel:
 
-    $up.V' += I / C
+    $up.V' =+ I / C
 
 The special namespace $up in front of V’ forces it to reference the enclosing part. I and C are not defined here; they don’t appear on the left-hand side of an equation. Therefore they must be satisfied by the enclosing or inheriting part.
 
 Potassium Channel:
 
-    parent   = $inherit ("Ion Channel")
-    I        = G * n^4 * (E - V)
-    n'       = alpha_n * (1 – n) – beta_n * n
-    alpha_n := (10 - V) / (100 * (exp ((10 - V) / 10) - 1))
-    beta_n  := 0.125 * exp (-V / 80)
-    G        = 36
-    E        = -12
+    parent  =  $inherit ("Ion Channel")
+    I       =  G * n^4 * (E - V)
+    n'      =  alpha_n * (1 – n) – beta_n * n
+    alpha_n =: (10 - V) / (100 * (exp ((10 - V) / 10) - 1))
+    beta_n  =: 0.125 * exp (-V / 80)
+    G       =  36
+    E       =  -12
 
 "parent" is a pseudo-variable. It is not actually computed at simulation time. The exact name is arbitrary, but must be unique in the equation set. In particular, each $inherit() line must have a distinct name. This supports versioning of equation sets, where an $inherit() may be revoked or replaced.
 
@@ -146,16 +146,16 @@ When "Ion Channel" is inherited, $up is brought in verbatim. It is only resolved
 
 Sodium Channel:
 
-    parent   = $inherit ("Ion Channel")
-    I        = G * m^3 * h * (E – V)
-    m'       = alpha_m * (1 – m) – beta_m * m
-    h'       = alpha_h * (1 – h) – beta_h * h
-    alpha_m := (25 – V) / (10 * (exp ((25 – V) / 10) – 1))
-    beta_m  := 4 * exp (- V / 18)
-    alpha_h := 0.07 * exp (- V / 20)
-    beta_h  := 1 / (exp ((30 – V) / 10) + 1)
-    G        = 120
-    E        = 115
+    parent  =  $inherit ("Ion Channel")
+    I       =  G * m^3 * h * (E – V)
+    m'      =  alpha_m * (1 – m) – beta_m * m
+    h'      =  alpha_h * (1 – h) – beta_h * h
+    alpha_m =: (25 – V) / (10 * (exp ((25 – V) / 10) – 1))
+    beta_m  =: 4 * exp (- V / 18)
+    alpha_h =: 0.07 * exp (- V / 20)
+    beta_h  =: 1 / (exp ((30 – V) / 10) + 1)
+    G       =  120
+    E       =  115
 
 Hodgkin-Huxley Compartment:
 
@@ -167,35 +167,35 @@ Hodgkin-Huxley Compartment:
 
 Expanded equations for Hodgkin-Huxley Compartment: Note that variables on right-hand-side are fully qualified to show where they get resolved.
 
-    V'          = (G * (V_rest - V) + I_inj) / C
-    G           = 0.3
-    V_rest      = 10.613
-    C           = 1
-    K.$up.V'   += K.I / C
-    K.I         = K.G * K.n^4 * (K.E - V)
-    K.n'        = K.alpha_n * (1 – K.n) – K.beta_n * K.n
-    K.alpha_n  := (10 - V) / (100 * (exp ((10 - V) / 10) - 1))
-    K.beta_n   := 0.125 * exp (-V / 80)
-    K.G         = 36
-    K.E         = -12
-    Na.$up.V'  += Na.I / C
-    Na.I        = Na.G * Na.m^3 * Na.h * (Na.E – V)
-    Na.m'       = Na.alpha_m * (1 – Na.m) – Na.beta_m * Na.m
-    Na.h'       = Na.alpha_h * (1 – Na.h) – Na.beta_h * Na.h
-    Na.alpha_m := (25 – V) / (10 * (exp ((25 – V) / 10) – 1))
-    Na.beta_m  := 4 * exp (- V / 18)
-    Na.alpha_h := 0.07 * exp (- V / 20)
-    Na.beta_h  := 1 / (exp ((30 – V) / 10) + 1)
-    Na.G        = 120
-    Na.E        = 115
+    V'         =  (G * (V_rest - V) + I_inj) / C
+    G          =  0.3
+    V_rest     =  10.613
+    C          =  1
+    K.$up.V'   =+ K.I / C
+    K.I        =  K.G * K.n^4 * (K.E - V)
+    K.n'       =  K.alpha_n * (1 – K.n) – K.beta_n * K.n
+    K.alpha_n  =: (10 - V) / (100 * (exp ((10 - V) / 10) - 1))
+    K.beta_n   =: 0.125 * exp (-V / 80)
+    K.G        =  36
+    K.E        =  -12
+    Na.$up.V'  =+ Na.I / C
+    Na.I       =  Na.G * Na.m^3 * Na.h * (Na.E – V)
+    Na.m'      =  Na.alpha_m * (1 – Na.m) – Na.beta_m * Na.m
+    Na.h'      =  Na.alpha_h * (1 – Na.h) – Na.beta_h * Na.h
+    Na.alpha_m =: (25 – V) / (10 * (exp ((25 – V) / 10) – 1))
+    Na.beta_m  =: 4 * exp (- V / 18)
+    Na.alpha_h =: 0.07 * exp (- V / 20)
+    Na.beta_h  =: 1 / (exp ((30 – V) / 10) + 1)
+    Na.G       =  120
+    Na.E       =  115
 
 Hodgkin-Huxley Connection (to set up cable equations):
 
-    A     = $connect ("Hodgin-Huxley Compartment")
-    B     = $connect ("Hodgin-Huxley Compartment")
-    A.V' += (B.V – A.V) / R
-    B.V' += (A.V – B.V) / R
-    R     = 10
+    A    =  $connect ("Hodgin-Huxley Compartment")
+    B    =  $connect ("Hodgin-Huxley Compartment")
+    A.V' =+ (B.V – A.V) / R
+    B.V' =+ (A.V – B.V) / R
+    R    =  10
 
 The $connect() lines declare that "A" and "B" are instances of other parts. The exact names are arbitrary. The key characteristic of a connection is the ability to reference other instances and modify their variables.
 
@@ -212,38 +212,38 @@ A potential instance of connection C will be generated for every combination of 
 
 Here is the fully expanded equation set for Cable Model:
 
-    HH.$n          = 3
-    HH.V’          = (HH.G * (HH.V_rest – HH.V) + HH.I_inj) / HH.C
-    HH.G           = 0.3
-    HH.V_rest      = 10.613
-    HH.C           = 1
-    HH.K.$up.V’   += HH.K.I / HH.C
-    HH.K.I         = HH.K.G * HH.K.n^4 * (HH.K.E – HH.V)
-    HH.K.n’        = HH.K.alpha_n * (1 – HH.K.n) – HH.K.beta_n * HH.K.n
-    HH.K.alpha_n  := (10 – HH.V) / (100 * (exp ((10 – HH.V) / 10) - 1))
-    HH.K.beta_n   := 0.125 * exp (-HH.V / 80)
-    HH.K.G         = 36
-    HH.K.E         = -12
-    HH.Na.$up.V’  += HH.Na.I / HH.C
-    HH.Na.I        = HH.Na.G * HH.Na.m^3 * HH.Na.h * (HH.Na.E – HH.V)
-    HH.Na.m’       = HH.Na.alpha_m * (1 – HH.Na.m) – HH.Na.beta_m*HH.Na.m
-    HH.Na.h’       = HH.Na.alpha_h * (1 – HH.Na.h) – HH.Na.beta_h*HH.Na.h
-    HH.Na.alpha_m := (25 – HH.V) / (10 * (exp ((25 – HH.V) / 10) – 1))
-    HH.Na.beta_m  := 4 * exp (- HH.V / 18)
-    HH.Na.alpha_h := 0.07 * exp (- HH.V / 20)
-    HH.Na.beta_h  := 1 / (exp ((30 – HH.V) / 10) + 1)
-    HH.Na.G        = 120
-    HH.Na.E        = 115
-    C.A            = HH
-    C.B            = HH
-    C.A.V'        += (B.V – A.V) / R
-    C.B.V'        += (A.V – B.V) / R
-    C.R            = 10
-    C.$p           = C.A.$index == C.B.$index - 1
+    HH.$n         =  3
+    HH.V’         =  (HH.G * (HH.V_rest – HH.V) + HH.I_inj) / HH.C
+    HH.G          =  0.3
+    HH.V_rest     =  10.613
+    HH.C          =  1
+    HH.K.$up.V’   =+ HH.K.I / HH.C
+    HH.K.I        =  HH.K.G * HH.K.n^4 * (HH.K.E – HH.V)
+    HH.K.n’       =  HH.K.alpha_n * (1 – HH.K.n) – HH.K.beta_n * HH.K.n
+    HH.K.alpha_n  =: (10 – HH.V) / (100 * (exp ((10 – HH.V) / 10) - 1))
+    HH.K.beta_n   =: 0.125 * exp (-HH.V / 80)
+    HH.K.G        =  36
+    HH.K.E        =  -12
+    HH.Na.$up.V’  =+ HH.Na.I / HH.C
+    HH.Na.I       =  HH.Na.G * HH.Na.m^3 * HH.Na.h * (HH.Na.E – HH.V)
+    HH.Na.m’      =  HH.Na.alpha_m * (1 – HH.Na.m) – HH.Na.beta_m*HH.Na.m
+    HH.Na.h’      =  HH.Na.alpha_h * (1 – HH.Na.h) – HH.Na.beta_h*HH.Na.h
+    HH.Na.alpha_m =: (25 – HH.V) / (10 * (exp ((25 – HH.V) / 10) – 1))
+    HH.Na.beta_m  =: 4 * exp (- HH.V / 18)
+    HH.Na.alpha_h =: 0.07 * exp (- HH.V / 20)
+    HH.Na.beta_h  =: 1 / (exp ((30 – HH.V) / 10) + 1)
+    HH.Na.G       =  120
+    HH.Na.E       =  115
+    C.A           =  HH
+    C.B           =  HH
+    C.A.V'        =+ (B.V – A.V) / R
+    C.B.V'        =+ (A.V – B.V) / R
+    C.R           =  10
+    C.$p          =  C.A.$index == C.B.$index - 1
 
 ##Instantiation and Simulation##
 
-This section describes a fairly specific procedure for simulation which is true mainly of the reference C backend. The purpose is to make the intended semantics clear, rather than to overly constrain how other backends behave. Simulation is on a "best effort" basis. A simulator should always try to run its closest approximation of the written model. It should provide warnings when the model contains elements that can’t be simulated according to these expectations. A simulator should only terminate with an error if the model is truly impossible to run, even in some limited form.
+This section describes a fairly specific procedure for simulation which is true mainly of the reference backend. The purpose is to make the intended semantics clear, rather than to overly constrain how other backends behave. Simulation is on a "best effort" basis. A simulator should always try to run its closest approximation of the written model. It should provide warnings when the model contains elements that can’t be simulated according to these expectations. A simulator should only terminate with an error if the model is truly impossible to run, even in some limited form.
 
 N2A reserves some variables to have special meaning during the instantiation of parts. All reserved variables start with the dollar-sign ($). These variables never resolve up the containment hierarchy, but instead have well-defined default values.
 
@@ -279,8 +279,7 @@ At init time there is an exception to the instantaneous evaluation rule. $variab
 
 The procedure for creating connections is:
 
-Select an arbitrary population to iterate over in the outer loop. (Call its instances “A”.)
-
+    Select an arbitrary population to iterate over in the outer loop. (Call its instances “A”.)
     For each newly created A in “from” population
         Filter subset of “to” population (criteria ANDed together):
             Select $k nearest parts
@@ -296,6 +295,6 @@ Select an arbitrary population to iterate over in the outer loop. (Call its inst
 
 Parts of the above procedure repeat as necessary until every A has connections >= A.$min and every B has connections >= B.$min. However, it is possible to specify a network where all members of one population reach their $max before all members of the other reach their $min. In this case, the simulation will continue with $min unfulfilled.
 
-Sometimes a population connects to itself. This raises the question of whether an individual instance can connect to itself, or only to its neighbors. To test whether both ends of a connection are the same instance, compare their aliases. For example:
+Sometimes a population connects to itself. This raises the question of whether an individual instance can connect to itself (an autapse), or only to its neighbors. To test whether both ends of a connection are the same instance, compare their aliases. For example:
 
     $p = A != B  // only true if A and B refer to different instances
