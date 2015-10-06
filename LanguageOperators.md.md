@@ -29,7 +29,7 @@
 |               | 11         | ;        | Separate rows in a matrix |
 | None          | 12         | =        | Defines a state variable |
 |               |            | =:       | Defines a temporary value |
-|               |            | =+       | Defines a state variable that accumulates the sum across multiple parts |
+|               |            | =+       | Defines a state variable that accumulates the sum across multiple parts. Warning! This does _not_ have the same semantics as += in C++. |
 |               |            | =*       | Defines a state variable that accumulates the product across multiple parts |
 |               |            | =<       | Defines a state variable that selects the minimum across multiple parts |
 |               |            | =>       | Defines a state variable that selects the maximum across multiple parts |
