@@ -46,7 +46,9 @@ The simulator determines how much time has transpired since the last evaluation.
 
 The rule is "one variable, one equation". During a given update cycle, only one equation in a given equation set can change a variable. However, there are a number of useful expressions that appear to contradict this.
 
-**Append Operator** – A connection modifies values within the parts it connects. This implies that a variable may be addressed by more than one equation set during a given update. The connection may simply assign a value, but since all evaluation is unordered this may or may not be the final value of the variable. Alternately, the connection could add some amount to an accumulated value using the append operator "=+". (See "Combining Parts" below for an example using this operator.) Any variable touched by an append operator becomes a sum. A sum is set to 0 at the start of an update cycle and accumulates value from all equations that address it. Note in particular that the meaning of =+ is different from += in C-like programming languages. It _cannot_ be used as a shortcut for "a = a + b"!
+**Combining Operator** – A connection modifies values within the parts it connects. This implies that a variable may be addressed by more than one equation set during a given update. The connection may simply assign a value, but since all evaluation is unordered this may or may not be the final value of the variable. Alternately, the connection could add some amount to an accumulated value using the append operator "=+". (See "Combining Parts" below for an example using this operator.) Any variable touched by an append operator becomes a sum. A sum is set to 0 at the start of an update cycle and accumulates value from all equations that address it. Note in particular that the meaning of =+ is different from += in C-like programming languages. It _cannot_ be used as a shortcut for "a = a + b"!
+
+Other combining operators include product (=*), quotient (=/), minimum (=<) and maximum (=>).
 
 **Conditional Evaluation** – Sometimes an equation may take several different forms, depending on the state of other variables. Example:
 
@@ -90,15 +92,15 @@ A simulator backend should automatically find sub-expressions within the equatio
 
 A model may incorporate other models. When it does so, all the equations from the source model must be combined into a single namespace within the destination model. This may happen in two ways: inheritance and inclusion. These are defined below, followed by an extended example.
 
-When a model is _inherited_, all its equations are appended to the child model directly. If a variable is defined in both the parent and the child, then the child equation overrides the parent. If multiple models are inherited that define the same variable, and the child does not otherwise override it, one of the parent equations is chosen in an arbitrary way. The user should have no expectations about precedence. In the case of triangle inheritance (where C inherits from A and from B, both of which inherit from P), the equations from P will appear only once in C.
+When a model is _inherited_, all its equations are appended to the child model directly. If a variable is defined in both the parent and the child, then the child equation overrides the parent. If multiple models are inherited that define the same variable, and the child does not otherwise override it, the first parent to define the equation dominates. In the case of triangle inheritance (where C inherits from A and from B, both of which inherit from P), the equations from P will appear only once in C.
 
-When a model is _included_ as a part, a prefix is added to each variable defined in the part. This creates a sub-namespace that contains the equations from the part. The containing model may also define variables in that sub-namespace, and these override variables coming from the part.
+A model may have a sub-parts, each of which can define a distinct population at run-time. Each sub-part lives in a separate namespace under the containing model. See the Hodgkin-Huxley cable model below for an example using ion channels. A sub-part may itself inherit from other models. Since these add only to the sub-part, this is called _inclusion_.
 
-If the included part references a variable but does not define it, then the containing part must provide it. The simulator will attempt to resolve a name in the local namespace first. If that fails, it will search in the containing namespace, and on up the hierarchy until the name is found.
+If a sub-part references a variable but does not define it, then the containing part must provide it. The simulator will attempt to resolve a name in the local namespace first. If that fails, it will search in the containing namespace, and on up the hierarchy until the name is found.
 
 In some cases, a variable may be defined in both the included set and the containing set. If you wish to force resolution up to the containing set, prepend the special namespace "$up" to the variable name. Alternately, you can explicitly prepend the containing namespace to the variable, but this is only possible when that namespace is known ahead of time. Some parts (such as ion channels) may be included in many different containers with many different names. The special namespace $up makes it possible to force resolution up the containment hierarchy without knowing those names.
 
-A model can override one or all the conditional equations associated with a given variable in a part that is inherited or included. If the model contains an equation with the right prefix and variable name but no @, then all the equations associated with the variable are removed, and replaced by the new default equation. If the model contains an override with an @ clause, then only the equation with the matching @ clause (if any) is replaced. If a model specifies an empty @ clause, then only the default equation from the source part is overridden. Example
+A model can override one or all the conditional equations associated with a given variable in a part that is inherited or included. Example
 
     // In model "Bob":
     sgn =  1 @ x > 0
@@ -106,64 +108,60 @@ A model can override one or all the conditional equations associated with a give
     sgn = 0
 
     // In model "Sue":
-    B = $include ("Bob")
-    B.sgn = 1    // no "@"; replaces all 3 forms of "sgn" with single equation
-    B.sgn = 1 @  // nothing after the "@"; replaces only sgn = 0
-    B.sgn = 22 @ x > 0  // replaces only sgn = 1 @ x > 0
+    $inherit="Bob"
+    sgn = 22 @ x > 0  // replaces sgn = 1 @ x > 0
 
 Inheritance and inclusion make the construction of large models easy. The following describes what happens when you use inheritance and inclusion to assemble parts into a model.
 
-A "population" is a set of part instances. The number of instances is specified by the reserved variable $n. (See the section "Model Layout" for details on the construction of a population.)  A model may contain several different parts, and each part may define its own $n. This implies that there may be hierarchical production of populations. That is, each instance in a population may itself contain populations of subparts. The total number of instances of a particular part is the product of its $n and the $n of each containing part. If $n is not specified, then it defaults to 1.
+A "population" is a set of part instances. The number of instances is specified by the reserved variable $n. (See the section "Model Layout" for details on the construction of a population.)  A model may contain several different parts, and each part may define its own $n. This implies that there may be hierarchical production of populations. That is, each instance in a population may itself contain populations of sub-parts. The total number of instances of a particular part is the product of its $n and the $n of each containing part. If $n is not specified, then it defaults to 1.
 
-Below is a fully-worked example of the Hodgkin-Huxley cable model. It starts by showing each source model with only their locally-defined equations. Then it expands the Hodgkin-Huxley Compartment equation set to show how inheritance and inclusion work. It concludes with the cable model and its fully expanded equation set to show how hierarchical inclusion works. Some models have brief commentary to highlight features.
+Below is a fully-worked example of the Hodgkin-Huxley Cable model. It starts by showing each source model with only their locally-defined equations. Then it expands the Hodgkin-Huxley Compartment equation set to show how inheritance and inclusion work. It concludes with the cable model and its fully expanded equation set to show how hierarchical inclusion works. Some models have brief commentary to highlight features.
 
-Passive Membrane (a kind of compartment):
+Compartment Passive:
 
     V'     = (G * (V_rest - V) + I_inj) / C
     G      = 0.3
     V_rest = 10.613
     C      = 1
 
-Ion Channel:
+Channel:
 
     $up.V' =+ I / C
 
 The special namespace $up in front of V’ forces it to reference the enclosing part. I and C are not defined here; they don’t appear on the left-hand side of an equation. Therefore they must be satisfied by the enclosing or inheriting part.
 
-Potassium Channel:
+Channel K:
 
-    parent  =  $inherit ("Ion Channel")
-    I       =  G * n^4 * (E - V)
-    n'      =  alpha_n * (1 – n) – beta_n * n
-    alpha_n =: (10 - V) / (100 * (exp ((10 - V) / 10) - 1))
-    beta_n  =: 0.125 * exp (-V / 80)
-    G       =  36
-    E       =  -12
+    $inherit =  "Channel"
+    I        =  G * n^4 * (E - V)
+    n'       =  alpha_n * (1 – n) – beta_n * n
+    alpha_n  =: (10 - V) / (100 * (exp ((10 - V) / 10) - 1))
+    beta_n   =: 0.125 * exp (-V / 80)
+    G        =  36
+    E        =  -12
 
-"parent" is a pseudo-variable. It is not actually computed at simulation time. The exact name is arbitrary, but must be unique in the equation set. In particular, each $inherit() line must have a distinct name. This supports versioning of equation sets, where an $inherit() may be revoked or replaced.
+$inherit is a pseudo-variable. It is not actually computed at simulation time. When "Channel" is inherited, $up is brought in verbatim. It is only resolved when this model is included as a part of another model.
 
-When "Ion Channel" is inherited, $up is brought in verbatim. It is only resolved when this model is included as a part of another model.
+Channel Na:
 
-Sodium Channel:
+    $inherit =  "Channel"
+    I        =  G * m^3 * h * (E – V)
+    m'       =  alpha_m * (1 – m) – beta_m * m
+    h'       =  alpha_h * (1 – h) – beta_h * h
+    alpha_m  =: (25 – V) / (10 * (exp ((25 – V) / 10) – 1))
+    beta_m   =: 4 * exp (- V / 18)
+    alpha_h  =: 0.07 * exp (- V / 20)
+    beta_h   =: 1 / (exp ((30 – V) / 10) + 1)
+    G        =  120
+    E        =  115
 
-    parent  =  $inherit ("Ion Channel")
-    I       =  G * m^3 * h * (E – V)
-    m'      =  alpha_m * (1 – m) – beta_m * m
-    h'      =  alpha_h * (1 – h) – beta_h * h
-    alpha_m =: (25 – V) / (10 * (exp ((25 – V) / 10) – 1))
-    beta_m  =: 4 * exp (- V / 18)
-    alpha_h =: 0.07 * exp (- V / 20)
-    beta_h  =: 1 / (exp ((30 – V) / 10) + 1)
-    G       =  120
-    E       =  115
+Neuron Hodgkin-Huxley:  (doubles as an HH compartment and as a point-neuron model)
 
-Hodgkin-Huxley Compartment:
-
-    parent = $inherit ("Passive Membrane")
-    K      = $include ("Potassium Channel")
-    Na     = $include ("Sodium Channel")
-
-"K" and "Na" are pseudo-variables but they serve a crucial role: they specify the prefix for the included part.
+    $inherit = "Compartment Passive"
+    K
+      $inherit = "Channel K"
+    Na
+      $inherit = "Channel Na"
 
 Expanded equations for Hodgkin-Huxley Compartment: Note that variables on right-hand-side are fully qualified to show where they get resolved.
 
@@ -171,23 +169,25 @@ Expanded equations for Hodgkin-Huxley Compartment: Note that variables on right-
     G          =  0.3
     V_rest     =  10.613
     C          =  1
-    K.$up.V'   =+ K.I / C
-    K.I        =  K.G * K.n^4 * (K.E - V)
-    K.n'       =  K.alpha_n * (1 – K.n) – K.beta_n * K.n
-    K.alpha_n  =: (10 - V) / (100 * (exp ((10 - V) / 10) - 1))
-    K.beta_n   =: 0.125 * exp (-V / 80)
-    K.G        =  36
-    K.E        =  -12
-    Na.$up.V'  =+ Na.I / C
-    Na.I       =  Na.G * Na.m^3 * Na.h * (Na.E – V)
-    Na.m'      =  Na.alpha_m * (1 – Na.m) – Na.beta_m * Na.m
-    Na.h'      =  Na.alpha_h * (1 – Na.h) – Na.beta_h * Na.h
-    Na.alpha_m =: (25 – V) / (10 * (exp ((25 – V) / 10) – 1))
-    Na.beta_m  =: 4 * exp (- V / 18)
-    Na.alpha_h =: 0.07 * exp (- V / 20)
-    Na.beta_h  =: 1 / (exp ((30 – V) / 10) + 1)
-    Na.G       =  120
-    Na.E       =  115
+    K
+      $up.V'   =+ K.I / C
+      I        =  K.G * K.n^4 * (K.E - V)
+      n'       =  K.alpha_n * (1 – K.n) – K.beta_n * K.n
+      alpha_n  =: (10 - V) / (100 * (exp ((10 - V) / 10) - 1))
+      beta_n   =: 0.125 * exp (-V / 80)
+      G        =  36
+      E        =  -12
+    Na
+      $up.V'   =+ Na.I / C
+      I        =  Na.G * Na.m^3 * Na.h * (Na.E – V)
+      m'       =  Na.alpha_m * (1 – Na.m) – Na.beta_m * Na.m
+      h'       =  Na.alpha_h * (1 – Na.h) – Na.beta_h * Na.h
+      alpha_m  =: (25 – V) / (10 * (exp ((25 – V) / 10) – 1))
+      beta_m   =: 4 * exp (- V / 18)
+      alpha_h  =: 0.07 * exp (- V / 20)
+      beta_h   =: 1 / (exp ((30 – V) / 10) + 1)
+      G        =  120
+      E        =  115
 
 Hodgkin-Huxley Connection (to set up cable equations):
 
@@ -199,47 +199,53 @@ Hodgkin-Huxley Connection (to set up cable equations):
 
 The $connect() lines declare that "A" and "B" are instances of other parts. The exact names are arbitrary. The key characteristic of a connection is the ability to reference other instances and modify their variables.
 
-Cable Model:
+Hodgkin-Huxley Cable:
 
-    HH    = $include ("Hodgkin-Huxley Compartment")
-    HH.$n = 3
-    C     = $include ("Hodgkin-Huxley Connection")
-    C.A   = HH
-    C.B   = HH
-    C.$p  = C.A.$index == C.B.$index - 1
+    HH
+      $inherit = "Neuron Hodgkin-Huxley"
+      $n       = 3
+    C
+      $inherit = "Hodgkin-Huxley Connection"
+      A        = HH
+      B        = HH
+      $p       = C.A.$index == C.B.$index - 1
 
 A potential instance of connection C will be generated for every combination of two HH instances. The reserved variable $p determines whether that instance should actually exist. In this example, we are using $index to state that neighboring HH instances should link.
 
-Here is the fully expanded equation set for Cable Model:
+Here is the fully expanded equation set for cable model, with each variable reference prefixed to show how it would be resolved at run-time:
 
-    HH.$n         =  3
-    HH.V’         =  (HH.G * (HH.V_rest – HH.V) + HH.I_inj) / HH.C
-    HH.G          =  0.3
-    HH.V_rest     =  10.613
-    HH.C          =  1
-    HH.K.$up.V’   =+ HH.K.I / HH.C
-    HH.K.I        =  HH.K.G * HH.K.n^4 * (HH.K.E – HH.V)
-    HH.K.n’       =  HH.K.alpha_n * (1 – HH.K.n) – HH.K.beta_n * HH.K.n
-    HH.K.alpha_n  =: (10 – HH.V) / (100 * (exp ((10 – HH.V) / 10) - 1))
-    HH.K.beta_n   =: 0.125 * exp (-HH.V / 80)
-    HH.K.G        =  36
-    HH.K.E        =  -12
-    HH.Na.$up.V’  =+ HH.Na.I / HH.C
-    HH.Na.I       =  HH.Na.G * HH.Na.m^3 * HH.Na.h * (HH.Na.E – HH.V)
-    HH.Na.m’      =  HH.Na.alpha_m * (1 – HH.Na.m) – HH.Na.beta_m*HH.Na.m
-    HH.Na.h’      =  HH.Na.alpha_h * (1 – HH.Na.h) – HH.Na.beta_h*HH.Na.h
-    HH.Na.alpha_m =: (25 – HH.V) / (10 * (exp ((25 – HH.V) / 10) – 1))
-    HH.Na.beta_m  =: 4 * exp (- HH.V / 18)
-    HH.Na.alpha_h =: 0.07 * exp (- HH.V / 20)
-    HH.Na.beta_h  =: 1 / (exp ((30 – HH.V) / 10) + 1)
-    HH.Na.G       =  120
-    HH.Na.E       =  115
-    C.A           =  HH
-    C.B           =  HH
-    C.A.V'        =+ (B.V – A.V) / R
-    C.B.V'        =+ (A.V – B.V) / R
-    C.R           =  10
-    C.$p          =  C.A.$index == C.B.$index - 1
+    HH
+      $n         =  3
+      V’         =  (HH.G * (HH.V_rest – HH.V) + HH.I_inj) / HH.C
+      G          =  0.3
+      V_rest     =  10.613
+      C          =  1
+      K
+        $up.V’   =+ HH.K.I / HH.C
+        I        =  HH.K.G * HH.K.n^4 * (HH.K.E – HH.V)
+        n’       =  HH.K.alpha_n * (1 – HH.K.n) – HH.K.beta_n * HH.K.n
+        alpha_n  =: (10 – HH.V) / (100 * (exp ((10 – HH.V) / 10) - 1))
+        beta_n   =: 0.125 * exp (-HH.V / 80)
+        G        =  36
+        E        =  -12
+      Na
+        $up.V’  =+ HH.Na.I / HH.C
+        I       =  HH.Na.G * HH.Na.m^3 * HH.Na.h * (HH.Na.E – HH.V)
+        m’      =  HH.Na.alpha_m * (1 – HH.Na.m) – HH.Na.beta_m*HH.Na.m
+        h’      =  HH.Na.alpha_h * (1 – HH.Na.h) – HH.Na.beta_h*HH.Na.h
+        alpha_m =: (25 – HH.V) / (10 * (exp ((25 – HH.V) / 10) – 1))
+        beta_m  =: 4 * exp (- HH.V / 18)
+        alpha_h =: 0.07 * exp (- HH.V / 20)
+        beta_h  =: 1 / (exp ((30 – HH.V) / 10) + 1)
+        G       =  120
+        E       =  115
+    C
+      A           =  HH
+      B           =  HH
+      A.V'        =+ (B.V – A.V) / R
+      B.V'        =+ (A.V – B.V) / R
+      R           =  10
+      $p          =  C.A.$index == C.B.$index - 1
 
 ##Instantiation and Simulation##
 
