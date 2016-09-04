@@ -279,7 +279,7 @@ The procedure for generating new instances in a population is:
         Evaluate non-$ equations
         Set $init = 0
 
-Most equation sets will assign a value to $xyz, giving the new instance a location in space. When $variables are evaluated at init time, only $index and $init are defined. If any initialization depends on the results of other initializations, then it is necessary to organize your equation set to use temporaries. Such temporary variables should not be prefixed with $.
+Some equation sets will assign a value to $xyz, giving the new instance a location in space. When $variables are evaluated at init time, only $index and $init are defined. If any initialization depends on the results of other initializations, then it is necessary to organize your equation set to use temporaries. Such temporary variables should not be prefixed with $.
 
 At init time there is an exception to the instantaneous evaluation rule. $variables are evaluated first, then their values are made available to the non-$ equations. Furthermore, for connections, $xyz is explicitly evaluated for spatial filtering, so it is available when $p is evaluated.
 
@@ -287,10 +287,10 @@ The procedure for creating connections is:
 
     Select an arbitrary population to iterate over in the outer loop. (Call its instances “A”.)
     For each newly created A in “from” population
-        Filter subset of “to” population (criteria ANDed together):
+        Filter subset of “to” population B (criteria ANDed together):
             Select $k nearest parts
             Select parts within $radius of projected position
-        Permute the subset, such that each A is paired with a different ordering
+        Permute the subset of B, such that each A is paired with a different ordering
         For each B in subset
             If (connections of this type to A) >= A.$max, then stop iterating
             If (connections of this type to B) >= B.$max, then skip to next B
