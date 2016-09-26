@@ -84,14 +84,27 @@ Generate square and triangular waves. Returns values in [0,1]. Exact shape of wa
 
 * fall – How long for output to change from 1 to 0. Default is 0 (instantaneous).
 
+### round(a) ###
+Returns the integer closest to a, with ties going to the integer closest to positive infinity.
+
 ### sin(angle) ###
 Sine of angle.
 
 ### tan(angle) ###
 Tangent of angle.
 
-### trace(expression,"column name") ###
-Sends the value of expression to a table on standard-out. The result of this function is the value of the expression itself, so this may be used to wrap any part of a larger expression. If “column name” is omitted, the associated column in the table gets an automatically-generated unique name based on part prefixes and indices. A column name is only generated the first time trace() is called for a given instance. Even if "column name" is a dynamic expression, any changes in its value will be ignored after that. If two trace() calls use the same column name, they may or may not be folded into a single column, depending on the backend.
+### output("filename",expression,"column name") ###
+Writes the value of expression to an output stream. Also returns the value of expression, so a call to output() may be embedded in a larger expression. Output is organized as a table, where columns are separated by tabs, and rows end with the operating-system-specific combination of CR and LF. Each row contains all the values output in a given simulation cycle.
+
+Columns headings are output in the cycle they first appear, so there may be several headers in the output file. $t is automatically added as the first column, and its presence (rather than a numeral) indicates a header row. Previously emitted column headings will not be repeated.
+
+* filename -- Path to the file being written. If this parameter is "", or simply omitted, then output goes to standard-out.
+
+* expression -- Evaluated to a number for the given column.
+
+* column name -- Associates this output() call with a specific column in the table. The association remains fixed for the remainder of the simulation. If not specified, the associated column in the table gets an automatically-generated unique name based on part names and indices. The backend is only required to evaluate a column name specification once. If two different output() calls use the same column name, they may or may not be folded into a single column, depending on the backend.
+
+Both the first and last parameters may be omitted, so in the simplest case one may say: output(expression)
 
 ### uniform(dimension) ###
 Returns a random number in [0,1] with uniform distribution. See gaussian().
