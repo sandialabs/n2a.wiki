@@ -1,24 +1,10 @@
 # Getting Started #
 
-(We will improve these instructions soon.)
+After completing the [installation instructions](../Installation.md), do the following steps to run a simple Hodgkin-Huxley cable model:
 
   * Launch the N2A Tool.
-  * Click "Search the Orient Database"
-  * Type "hh" and click Search.
-  * Uncheck the filters Part and Run (if visible) on left, so that only Models are visible.
-  * Select "Fred's HH cable"
-
-To explore the model itself, click on the "Toplogy" tab and open up various sections of the two trees ("Layers" and "Bridges").
-
-To run the simulation, do the following:
-  * Click on the Runs tab.
-  * Click on "Create New Run..."
-  * Select the C backend
-  * Select your platform type (Windows or Linux; use Linux for Mac as well)
-  * Click the Create button.
-  * If the "Success!" dialog appears, click on the "Proceed to Run Manager" button.
-  * At the top of the Run Manager window, select you platform type again.
-  * Click Refresh.
-  * Open up today's data in the tree-view.
-  * Open up the most recent simulation.
-  * Explore the various files found there. Double-clicking on them will cause them to appear in the text pane on the right.
+  * Click "Example Hodgkin-Huxley Cable" in the list on the left.
+  * Click the "play" button (circle with triangle in it) on the right. The view will immediately switch to the "Runs" tab, where your simulation will be highlighted.
+  * When it shows a check mark (completed successfully), open the node in the tree view.
+  * Highlight "Output".
+  * There are three buttons in the upper left of the display pane that control mode. Click on the center one that looks like a graph. A plot of the voltage traces from the 3 compartments in the axon model will appear below.
