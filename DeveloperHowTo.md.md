@@ -1,18 +1,18 @@
 # Contributing Code #
 
-We are very excited that you want to contribute to this effort! It is people like you that make projects like this successful. Thank you!
+We are very excited that you want to contribute to this effort! It is people like you that make projects like this successful.
 
-Your first task is to prepare an environment on your computer where you can edit and run the product from source code. Those instructions appear in another section below.
+Your first task is to prepare an environment on your computer where you can edit and run the program from source code. Those instructions appear in another section below.
 
 Your second task is to offer back the changes that you make. As with most open source projects, there are two ways to do this. Initially, you can offer changes via pull requests on github. We will commit the code to the repository for you. If you make a lot of contributions, you will be invited to join the project as a full member. This will enable you to commit changes directly.
 
-Keep in mind that code contributed to the project must be free of **all** intellectual property encumbrances. That means that there are no patent issues, that you have not copied them from someone else's work, and that you give the project full permission to publish them under any license.
+Keep in mind that code contributed to the project must be free of **all** intellectual property encumbrances. That means that there are no patent issues, that you have not copied it from someone else's work, and that you give the project full permission to publish it under any license.
 
 ## Setting up a development environment ##
 
 You need to install the following items:
-  * [Eclipse development platform](http://www.eclipse.org). Pick the standard edition. Install this first before grabbing any of the following plug-ins, because you will be able to drag-and-drop them from their respective pages right into a running Eclipse window. If you are using a Linux distro that has a good package management system, you can use that to install instead. For example, in Fedora Core you can use the graphical "Software" tool to select and install Eclipse.
-  * [Git plug-in](http://marketplace.eclipse.org/content/egit-git-team-provider)
+  * [Eclipse development platform](http://www.eclipse.org). Pick the standard edition. If you are using a Linux distro that has a good package management system, you can use that to install instead.
+  * [Git plug-in](http://marketplace.eclipse.org/content/egit-git-team-provider), only if not included in the Eclipse edition you just installed.
   * [CDT](http://www.eclipse.org/cdt), only if you plan to work on the C-backend.
 
 After you set up Eclipse, prepare a workspace with the source code. The following instructions are merely one way to do this. (If you know Eclipse well enough to have a different preference, then you don't need these instructions!)
