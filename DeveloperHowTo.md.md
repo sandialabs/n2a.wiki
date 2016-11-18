@@ -28,19 +28,12 @@ After you set up Eclipse, prepare a workspace with the source code. The followin
 
 The Java code for the language parser is not included in source control because it is generated from a grammar specification. You only need to generate them once. In a command window, change directory to n2a/N2A and run javacc_regen.sh (Linux, Mac) or javacc_regen.bat (Windows). On successful completion, press the F5 key on the N2A project within Eclipse. This should result in an error-free codebase such that the application can be launched from within Eclipse.
 
-If you do not have an existing n2a database, the application will try to create one on startup. In order to do this, it must have a copy of the default data stored with the code. Currently this is not under source control because it is large and not well-determined. Download the [initial database](http://sourceforge.net/projects/n2a/files/Developer%20Resources/initialDB.gz/download) separately and expand the file in n2a/UMFPlatform/src/gov/sandia/umf/platform.
-
 The ApplicationBundle project provides a compact way to launch N2A from within Eclipse. Access it through Run Configurations... > Java Application > N2A (an already-existing configuration) and click Run from there. After this it should show up in the shortcut list when you click the run button.
 
 
 ## Building the distribution JAR ##
 
 To construct the jar: left-click on ApplicationBundle and select Export. Select Java/Runnable JAR File as the type and click Next. Launch configuration should be "N2A - ApplicationBundle". Library handling should be "Package required libraries into generated JAR". Don't worry about compilation warnings.
-
-
-## Contributing code via github ##
-
-(more coming)
 
 
 ## Coding Style ##
