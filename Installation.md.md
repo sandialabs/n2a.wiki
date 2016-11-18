@@ -25,8 +25,8 @@ _If you are running on Windows_, follow these instructions to set up a MinGW com
   * When you run the installer, pick pthreads and SEH.
   * All the installer does is grab the right zip file. Expand it in your Program Files directory.
   * Add the directory where g++.exe resides to your system path.
-    * The directory will be something like: <install dir>/mingw64/bin
-    * You can change the system path in Control Panel : System and Security : System : Advanced tab : Environment Variables button.
+    * The directory will be something like: {install dir}/mingw64/bin
+    * You can change the system path in Control Panel > System and Security > System > Advanced tab > Environment Variables button.
     * Add it to PATH in your User variables, as it will be less cluttered, and editor is incredibly awkward on long strings.
 
 We will eventually support cl (the Microsoft compiler/linker) as an alternative on Windows. However, we will continue to recommend the MinGW compiler because it is smaller and faster to install than Visual Studio or the Windows SDK.
