@@ -1,6 +1,4 @@
-# Getting Started #
-
-After completing the [installation instructions](../Installation.md), do the following steps to run a simple Hodgkin-Huxley cable model:
+After completing the [installation instructions](Installation), do the following steps to run a simple Hodgkin-Huxley cable model:
 
   * Launch the N2A Tool.
   * Click "Example Hodgkin-Huxley Cable" in the list on the left.
