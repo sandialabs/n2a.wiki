@@ -3,6 +3,6 @@
 The primary function of this wiki is to document the [N2A language](LanguageOverview).
 
 In addition, it provides resources to help users and developers get started:
-- [Installation](Installation.md)
-- [Getting Started](GettingStarted.md)
-- [Contributing Code](DeveloperHowTo.md)
+- [Installation](Installation)
+- [Getting Started](GettingStarted)
+- [Contributing Code](DeveloperHowTo)
