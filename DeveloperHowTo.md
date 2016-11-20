@@ -1,5 +1,3 @@
-# Contributing Code #
-
 We are very excited that you want to contribute to this effort! It is people like you that make projects like this successful.
 
 Your first task is to prepare an environment on your computer where you can edit and run the program from source code. Those instructions appear in another section below.
