@@ -1,5 +1,3 @@
-# Language Overview #
-
 This is an informal presentation of the Neurons to Algorithms (N2A) modeling language. It is intended to give users an understanding of the behavior they can expect from models they create.
 
 Reference pages:
