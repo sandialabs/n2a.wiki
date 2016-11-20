@@ -1,5 +1,3 @@
-# Functions #
-
 ## Pseudo-Functions ##
 
 ### prefix=$connect(name,...) ###
