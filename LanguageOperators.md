@@ -1,5 +1,3 @@
-# Operators #
-
 | Associativity | Precedence | Operator | Description |
 |:--------------|:-----------|:---------|:------------|
 | Left to Right | 1          | .        | Namespace delimiter |
