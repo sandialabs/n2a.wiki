@@ -1,6 +1,6 @@
 ## Welcome to the N2A Wiki ##
 
-The primary function of this wiki is to document the [N2A language](LanguageOverview.md).
+The primary function of this wiki is to document the [N2A language](LanguageOverview).
 
 In addition, it provides resources to help users and developers get started:
 - [Installation](Installation.md)
