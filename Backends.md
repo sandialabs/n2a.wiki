@@ -7,4 +7,4 @@ where "name" is one of the values listed below:
 * [internal](BackendInternal) -- This is the default if you do not specify any backend.
 * [c](BackendC)
 * [xyce](BackendXyce)
-* [stpu](BackendSTPU)
+* [neuroml](BackendNeuroML)
