@@ -3,5 +3,5 @@ You will need to install the following items, in order:
   2. [n2a.jar](http://sourceforge.net/projects/n2a/files/n2a.jar/download). This is the only file you need. You can safely ignore everything else in the downloads area.
   3. Your favorite [simulator](Backends).
 
-If you have a JRE installed, you should be able to directly launch the N2A jar.
+If you have a JRE installed, you should be able to directly launch the N2A jar. Alternately, on the command line: `java -jar n2a.jar`
 
