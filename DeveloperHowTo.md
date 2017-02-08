@@ -26,12 +26,12 @@ After you set up Eclipse, prepare a workspace with the source code. The followin
 
 The Java code for the language parser is not included in source control because it is generated from a grammar specification. You only need to generate them once. In a command window, change directory to n2a/N2A and run javacc_regen.sh (Linux, Mac) or javacc_regen.bat (Windows). On successful completion, press the F5 key on the N2A project within Eclipse. This should result in an error-free codebase such that the application can be launched from within Eclipse.
 
-The ApplicationBundle project provides a compact way to launch N2A from within Eclipse. Access it through Run Configurations... > Java Application > N2A (an already-existing configuration) and click Run from there. After this it should show up in the shortcut list when you click the run button.
+To launch N2A: right-click on gov.sandia.n2a.Main.java and select Run As > Java Application. A new run configuration will be created, which can be subsequently accessed via the green play button in the toolbar.
 
 
 ## Building the distribution JAR ##
 
-To construct the jar: left-click on ApplicationBundle and select Export. Select Java/Runnable JAR File as the type and click Next. Launch configuration should be "N2A - ApplicationBundle". Library handling should be "Package required libraries into generated JAR". Don't worry about compilation warnings.
+To construct the jar: right-click on the N2A project and select Export. Select Java/Runnable JAR File as the type and click Next. Launch configuration should be "Main - N2A" as created above. Library handling should be "Package required libraries into generated JAR". Don't worry about compilation warnings.
 
 
 ## Coding Style ##
