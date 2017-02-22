@@ -6,13 +6,16 @@ Reference pages:
 - [Special variables](LanguageSpecialVariables)
 - [Functions](LanguageFunctions)
 
+
 ## General Concepts ##
 
 A "part" is a collection of metadata and equations which describe the behavior of some system. Parts may be composed into other parts, and they may form inheritance hierarchies. In this sense, N2A is an object-oriented language. The top-level part that goes to simulation is called a "model".
 
 A part can either be a "compartment" or a "connection". A compartment may be an entire neuron, a segment of a neuron, or any other kind of system component one may wish to describe. A connection may be a synapse between two neurons, a shared surface between two segments of a single neuron, or any other kind of interaction between two system components.
 
-A given part may produce any number of instances within a system. Each instance has a separate and independent set of state variables, which evolve according to the dynamics prescribed by the part's equations. A part may be thought of as a template for stamping out instances. Sometimes this document conflates "part" and "instance", but keep in mind that all actual operations must occur on instances during simulation.
+A given part may produce any number of instances within a system. Each instance has a separate and independent set of state variables, which evolve according to the dynamics prescribed by the part's equations. A part may be thought of as a template for stamping out instances. All actual operations during simulation occur on instances.
+
+A "population" is the set of instances associated with a given part. The number of instances is specified by the reserved variable $n. (See the section "Instantiation and Simulation" below for details on the construction of a population.)  A model may contain several different parts, and each part may define its own $n. This implies that there may be hierarchical production of populations. That is, each instance in a population may itself contain sub-populations, associated with sub-parts.
 
 A set of equations defines a part, and that is the full extent of the N2A language. Every statement has the same basic form:
 
@@ -39,6 +42,7 @@ An equation set describes how the state of a part changes at a given instant in 
 Before the first evaluation of this set, all three variables are initialized to zero. After the first evaluation, all three variables are 1. After the second evaluation, all three variables are 2, and so on.
 
 The simulator determines how much time has transpired since the last evaluation. Any differential equations are integrated over that interval, and the results are available at the moment the equation set is processed.
+
 
 ## Multiline Equations ##
 
@@ -111,141 +115,8 @@ A model can override one or all the conditional equations associated with a give
     $inherit="Bob"
     sgn = 22 @ x > 0  // replaces sgn = 1 @ x > 0
 
-Inheritance and inclusion make the construction of large models easy. The following describes what happens when you use inheritance and inclusion to assemble parts into a model.
+Inheritance and inclusion make the construction of large models easy. The N2A software comes bundled with "Example Hodgkin-Huxley Cable", which illustrates these concepts. "Neuron Hodgkin-Huxley" functions as both a point neuron and a Hodgkin-Huxley (HH) compartment. It inherits the base model "Neuron", which defines passive compartment equations, then includes two ion channels to give full dynamics. The example cable model includes the HH compartment and a voltage-coupling connection to make a complete model.
 
-A "population" is a set of part instances. The number of instances is specified by the reserved variable $n. (See the section "Model Layout" for details on the construction of a population.)  A model may contain several different parts, and each part may define its own $n. This implies that there may be hierarchical production of populations. That is, each instance in a population may itself contain populations of sub-parts. The total number of instances of a particular part is the product of its $n and the $n of each containing part. If $n is not specified, then it defaults to 1.
-
-Below is a fully-worked example of the Hodgkin-Huxley Cable model. It starts by showing each source model with only their locally-defined equations. Then it expands the Hodgkin-Huxley Compartment equation set to show how inheritance and inclusion work. It concludes with the cable model and its fully expanded equation set to show how hierarchical inclusion works. Some models have brief commentary to highlight features.
-
-Compartment Passive:
-
-    V'     = (G * (V_rest - V) + I_inj) / C
-    G      = 0.3
-    V_rest = 10.613
-    C      = 1
-
-Channel:
-
-    $up.V' =+ I / C
-
-The special namespace $up in front of V’ forces it to reference the enclosing part. I and C are not defined here; they don’t appear on the left-hand side of an equation. Therefore they must be satisfied by the enclosing or inheriting part.
-
-Channel K:
-
-    $inherit =  "Channel"
-    I        =  G * n^4 * (E - V)
-    n'       =  alpha_n * (1 – n) – beta_n * n
-    alpha_n  =: (10 - V) / (100 * (exp ((10 - V) / 10) - 1))
-    beta_n   =: 0.125 * exp (-V / 80)
-    G        =  36
-    E        =  -12
-
-$inherit is a pseudo-variable. It is not actually computed at simulation time. When "Channel" is inherited, $up is brought in verbatim. It is only resolved when this model is included as a part of another model.
-
-Channel Na:
-
-    $inherit =  "Channel"
-    I        =  G * m^3 * h * (E – V)
-    m'       =  alpha_m * (1 – m) – beta_m * m
-    h'       =  alpha_h * (1 – h) – beta_h * h
-    alpha_m  =: (25 – V) / (10 * (exp ((25 – V) / 10) – 1))
-    beta_m   =: 4 * exp (- V / 18)
-    alpha_h  =: 0.07 * exp (- V / 20)
-    beta_h   =: 1 / (exp ((30 – V) / 10) + 1)
-    G        =  120
-    E        =  115
-
-Neuron Hodgkin-Huxley:  (doubles as an HH compartment and as a point-neuron model)
-
-    $inherit = "Compartment Passive"
-    K
-      $inherit = "Channel K"
-    Na
-      $inherit = "Channel Na"
-
-Expanded equations for Hodgkin-Huxley Compartment: Note that variables on right-hand-side are fully qualified to show where they get resolved.
-
-    V'         =  (G * (V_rest - V) + I_inj) / C
-    G          =  0.3
-    V_rest     =  10.613
-    C          =  1
-    K
-      $up.V'   =+ K.I / C
-      I        =  K.G * K.n^4 * (K.E - V)
-      n'       =  K.alpha_n * (1 – K.n) – K.beta_n * K.n
-      alpha_n  =: (10 - V) / (100 * (exp ((10 - V) / 10) - 1))
-      beta_n   =: 0.125 * exp (-V / 80)
-      G        =  36
-      E        =  -12
-    Na
-      $up.V'   =+ Na.I / C
-      I        =  Na.G * Na.m^3 * Na.h * (Na.E – V)
-      m'       =  Na.alpha_m * (1 – Na.m) – Na.beta_m * Na.m
-      h'       =  Na.alpha_h * (1 – Na.h) – Na.beta_h * Na.h
-      alpha_m  =: (25 – V) / (10 * (exp ((25 – V) / 10) – 1))
-      beta_m   =: 4 * exp (- V / 18)
-      alpha_h  =: 0.07 * exp (- V / 20)
-      beta_h   =: 1 / (exp ((30 – V) / 10) + 1)
-      G        =  120
-      E        =  115
-
-Hodgkin-Huxley Connection (to set up cable equations):
-
-    A    =  $connect ("Hodgin-Huxley Compartment")
-    B    =  $connect ("Hodgin-Huxley Compartment")
-    A.V' =+ (B.V – A.V) / R
-    B.V' =+ (A.V – B.V) / R
-    R    =  10
-
-The $connect() lines declare that "A" and "B" are instances of other parts. The exact names are arbitrary. The key characteristic of a connection is the ability to reference other instances and modify their variables.
-
-Hodgkin-Huxley Cable:
-
-    HH
-      $inherit = "Neuron Hodgkin-Huxley"
-      $n       = 3
-    C
-      $inherit = "Hodgkin-Huxley Connection"
-      A        = HH
-      B        = HH
-      $p       = C.A.$index == C.B.$index - 1
-
-A potential instance of connection C will be generated for every combination of two HH instances. The reserved variable $p determines whether that instance should actually exist. In this example, we are using $index to state that neighboring HH instances should link.
-
-Here is the fully expanded equation set for cable model, with each variable reference prefixed to show how it would be resolved at run-time:
-
-    HH
-      $n         =  3
-      V’         =  (HH.G * (HH.V_rest – HH.V) + HH.I_inj) / HH.C
-      G          =  0.3
-      V_rest     =  10.613
-      C          =  1
-      K
-        $up.V’   =+ HH.K.I / HH.C
-        I        =  HH.K.G * HH.K.n^4 * (HH.K.E – HH.V)
-        n’       =  HH.K.alpha_n * (1 – HH.K.n) – HH.K.beta_n * HH.K.n
-        alpha_n  =: (10 – HH.V) / (100 * (exp ((10 – HH.V) / 10) - 1))
-        beta_n   =: 0.125 * exp (-HH.V / 80)
-        G        =  36
-        E        =  -12
-      Na
-        $up.V’  =+ HH.Na.I / HH.C
-        I       =  HH.Na.G * HH.Na.m^3 * HH.Na.h * (HH.Na.E – HH.V)
-        m’      =  HH.Na.alpha_m * (1 – HH.Na.m) – HH.Na.beta_m*HH.Na.m
-        h’      =  HH.Na.alpha_h * (1 – HH.Na.h) – HH.Na.beta_h*HH.Na.h
-        alpha_m =: (25 – HH.V) / (10 * (exp ((25 – HH.V) / 10) – 1))
-        beta_m  =: 4 * exp (- HH.V / 18)
-        alpha_h =: 0.07 * exp (- HH.V / 20)
-        beta_h  =: 1 / (exp ((30 – HH.V) / 10) + 1)
-        G       =  120
-        E       =  115
-    C
-      A           =  HH
-      B           =  HH
-      A.V'        =+ (B.V – A.V) / R
-      B.V'        =+ (A.V – B.V) / R
-      R           =  10
-      $p          =  C.A.$index == C.B.$index - 1
 
 ##Instantiation and Simulation##
 
@@ -253,7 +124,7 @@ This section describes a fairly specific procedure for simulation which is true 
 
 N2A reserves some variables to have special meaning during the instantiation of parts. All reserved variables start with the dollar-sign ($). These variables never resolve up the containment hierarchy, but instead have well-defined default values.
 
-Before simulation, N2A fully expands the equation set for a model, processing all $inherit() and $include() statements.
+Before simulation, N2A fully expands the equation set for a model, processing all $inherit values.
 
 The equations of an instance are evaluated immediately when it is first created. Then a full time-step will go by before another evaluation. During the very first cycle of a simulation, parts are instantiated while $t is still 0. Thus, most instances will execute their init cycle when $t is 0, and their first non-init cycle when $t advances by $t'. During init, almost all variables are 0 except for $index and $init.
 
