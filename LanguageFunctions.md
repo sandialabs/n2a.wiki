@@ -51,13 +51,13 @@ Reads a 2D pixel raster from the file, and returns the value at the given locati
 
 * x,y -- Relative to upper-left corner, increasing downward and to the right. x is horizontal position and y is vertical position. Pixels are mapped to a unit square, such that x and y are both in [0,1]. The return value is interpolated between the nearest neighbors. Any access outside of [0,1] returns the nearest interpolated value along the edge of the image.
 
-* color -- May be string or an integer index.
+* color -- Specifies the color channel. May be string or an integer index.
 
   - integer -- Starts at zero and refers to the color channels in a format-specific manner. If the image is hyperspectral, then the index may far exceed 3 or 4 and still refer to a legitimate channel.
-  - string -- Names a color channel. If the name is ambiguous, then the system picks the most likely color model for the channel name. The color model can also be specified explicitly by naming it, followed by a colon, followed by the name of the channel. For example, "RGB:G". If the channel name is ambiguous or unavailable, the system returns a monochrome value. Note that "Y" is the preferred channel name for monochrome.
-    + "R", "G", "B", "A" -- channels from RGB format, possibly including alpha.
-    + "Y", "U", "V" -- Respectively, the three channels in the YUV format used in most video.
-    + "X", "Y", "Z" -- Perceptual XYZ model.
+  - string -- Names a color channel. If the name is ambiguous, then the system picks the most likely color space for the channel name. The color space can also be specified explicitly by naming it, followed by a colon, followed by the name of the channel. For example, "RGB:G". If the channel name is ambiguous or unavailable, the system returns a monochrome value. Note that "Y" is the preferred channel name for monochrome.
+    + "R", "G", "B", "A" -- channels from RGB space, possibly including alpha.
+    + "Y", "U", "V" -- Respectively, the three channels in the YUV space used in most video.
+    + "X", "Y", "Z" -- CIE XYZ space.
     + "H", "S", "V" -- Hue, saturation, value.
 
 * mode -- "raw" causes this function to interpret x and y as integers in [0,width-1] and [0,height-1] respectively.
@@ -148,14 +148,7 @@ Reads a 2D pixel raster from an image sequence at the given time, and returns th
 
 * x,y -- Relative to upper-left corner, increasing downward and to the right. x is horizontal position and y is vertical position. Pixels are mapped to a unit square, such that x and y are both in [0,1]. The return value is interpolated between the nearest neighbors. Any access outside of [0,1] returns the nearest interpolated value along the edge of the image.
 
-* color -- May be string or an integer index.
-
-  - integer -- Starts at zero and refers to the color channels in a format-specific manner. If the image is hyperspectral, then the index may far exceed 3 or 4 and still refer to a legitimate channel.
-  - string -- Names a color channel. If the name is ambiguous, then the system picks the most likely color model for the channel name. The color model can also be specified explicitly by naming it, followed by a colon, followed by the name of the channel. For example, "RGB:G". If the channel name is ambiguous or unavailable, the system returns a monochrome value. Note that "Y" is the preferred channel name for monochrome.
-    + "R", "G", "B", "A" -- channels from RGB format, possibly including alpha.
-    + "Y", "U", "V" -- Respectively, the three channels in the YUV format used in most video.
-    + "X", "Y", "Z" -- Perceptual XYZ model.
-    + "H", "S", "V" -- Hue, saturation, value.
+* color -- Specifies the color channel. See the entry on the image() function for details.
 
 * mode -- "raw" causes this function to interpret x and y as integers in [0,width-1] and [0,height-1] respectively.
 
