@@ -44,6 +44,14 @@ This function assumes you are tessellating a region of space by equal-sized bloc
 
 If you wish to achieve a different ordering of the dimensions (for example z-major) then multiply by a permutation matrix.
 
+### height("filename") ###
+Interprets the given file as a 2D raster and returns the vertical size. See width() function.
+
+* image -- Height of the picture in pixels.
+* video -- Height of the picture in pixels for the selected or default stream. Some video streams can change picture size during playback, so this function will reports the size of the most recently read image.
+* matrix -- Rows count.
+* data stream -- Can't be determined, so returns 1.
+
 ### image("filename",x,y,color,mode) ###
 Reads a 2D pixel raster from the file, and returns the value at the given location in the given color channel.
 
@@ -120,14 +128,6 @@ Generate square and triangular waves. Returns values in [0,1]. Exact shape of wa
 ### round(a) ###
 Returns the integer closest to a, with ties going to the integer closest to positive infinity.
 
-### height("filename") ###
-Interprets the given file as a 2D raster and returns the vertical size.
-
-* image -- Height of the picture in pixels.
-* video -- Height of the picture in pixels for the selected or default stream. Some video streams can change picture size during playback, so this function will reports the size of the most recently read image.
-* matrix -- Rows count.
-* data stream -- Can't be determined, so returns 1.
-
 ### sin(angle) ###
 Sine of angle.
 
@@ -148,12 +148,12 @@ Reads a 2D pixel raster from an image sequence at the given time, and returns th
 
 * x,y -- Relative to upper-left corner, increasing downward and to the right. x is horizontal position and y is vertical position. Pixels are mapped to a unit square, such that x and y are both in [0,1]. The return value is interpolated between the nearest neighbors. Any access outside of [0,1] returns the nearest interpolated value along the edge of the image.
 
-* color -- Specifies the color channel. See the entry on the image() function for details.
+* color -- Specifies the color channel. See image() function for details.
 
 * mode -- "raw" causes this function to interpret x and y as integers in [0,width-1] and [0,height-1] respectively.
 
 ### width("filename") ###
-Interprets the given file as a 2D raster and returns the horizontal size.
+Interprets the given file as a 2D raster and returns the horizontal size. See height() function.
 
 * image -- Width of the picture in pixels.
 * video -- Width of the picture in pixels for the selected or default stream. Some video streams can change picture size during playback, so this function will reports the size of the most recently read image.
