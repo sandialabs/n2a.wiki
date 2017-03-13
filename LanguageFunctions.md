@@ -44,14 +44,6 @@ This function assumes you are tessellating a region of space by equal-sized bloc
 
 If you wish to achieve a different ordering of the dimensions (for example z-major) then multiply by a permutation matrix.
 
-### height("filename") ###
-Interprets the given file as a 2D raster and returns the vertical size. See width() function.
-
-* image -- Height of the picture in pixels.
-* video -- Height of the picture in pixels for the selected or default stream. Some video streams can change picture size during playback, so this function will reports the size of the most recently read image.
-* matrix -- Rows count.
-* data stream -- Can't be determined, so returns 1.
-
 ### image("filename",x,y,color,mode) ###
 Reads a 2D pixel raster from the file, and returns the value at the given location in the given color channel.
 
@@ -75,13 +67,13 @@ Retrieves a value from the named file, or from standard input (stdin) if filenam
 
 * line -- indicates number of line terminations (CR/NL combinations) that must precede the current row of data. It starts at zero and increase monotonically. Passing a number less than or equal to the previous value retrieves the same line from the file (no movement). Passing a number greater than the previous value cause the system to read forward until the requested line is received. In general, the passed value will be truncated to the integer less than or equal to it. If you wish to retrieve a new line per time step of the simulation, pass round($t/$t').
 
-* column -- indicates position within the row of data. The default mode is to abstract away specific columns, and instead interpolates values as if they are positioned on a line between 0 and 1. Any access outside [0,1] returns the first or last column, respectively. If there are no columns (or file could not be opened), returned value is 0. Column may also be a string, in which case the system will try to match the name to parsed column headers. If this fails, the return value is 0.
+* column -- indicates position within the row of data. The default mode is to abstract away specific columns, and instead interpolates values as if they are positioned on a line between 0 and 1. Any access outside [0,1] returns the first or last column, respectively. If there are no columns (or file could not be opened), return value is 0. Column may also be a string, in which case the system will try to match the name to parsed column headers. If this fails, the return value is 0.
 
 * mode -- quoted string containing a comma-separated list of mode flags:
 
   - "raw" -- causes this function to interpret column value as integer index in [0,columns-1]. Access outside [0,columns-1] will return the first or last column, respectively.
 
-  - "time" -- causes line to be interpreted as a number of seconds. If the input file has labeled columns, then a column named "$t" is used. Otherwise, the first column is used. The time column must increase monotonically.
+  - "time" -- causes the line parameter to be interpreted as a number of seconds. If the input file has labeled columns, then a column named "$t" is used. Otherwise, the first column is used. The time column must increase monotonically.
 
 ### matrix("filename",row,column,mode) ###
 Retrieves a matrix element from the named file. The elements are mapped to a unit square, such that row and column are both in [0,1]. The return value is interpolated between the nearest neighbors. Any access outside of [0,1] returns the nearest interpolated value along the edge of the matrix.
@@ -106,7 +98,7 @@ The Internal backend (reference implementation) aims for sparsity. Columns headi
 
 * filename -- Path to the file being written. If this parameter is "", or simply omitted, then output goes to standard-out.
 
-* expression -- Evaluated to a number for the given column.
+* expression -- Evaluated to a real number and output. This value is also returned as the result of the input() function.
 
 * column name -- Associates this output() call with a specific column in the table. The association remains fixed for the remainder of the simulation. If not specified, the associated column in the table gets an automatically-generated unique name based on part names and indices. The backend is only required to evaluate a column name specification once. If two different output() calls use the same column name, they may or may not be folded into a single column, depending on the backend.
 
@@ -151,11 +143,3 @@ Reads a 2D pixel raster from an image sequence at the given time, and returns th
 * color -- Specifies the color channel. See image() function for details.
 
 * mode -- "raw" causes this function to interpret x and y as integers in [0,width-1] and [0,height-1] respectively.
-
-### width("filename") ###
-Interprets the given file as a 2D raster and returns the horizontal size. See height() function.
-
-* image -- Width of the picture in pixels.
-* video -- Width of the picture in pixels for the selected or default stream. Some video streams can change picture size during playback, so this function will reports the size of the most recently read image.
-* matrix -- Column count.
-* data stream -- Number of columns seen so far.
