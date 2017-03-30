@@ -1,9 +1,9 @@
 ## Pseudo-Functions ##
 
-### prefix=$connect(name,...) ###
+### prefix=$connect("name",...) ###
 Declares that "prefix" is an instance of a connected part. The list of part names is a hint about what this connection can handle. All descendants of a named part are also implicitly allowed. Note however that a connection may be made to any part that has the right variables, even if it is not listed.
 
-### $event(expression,delay,trigger) ###
+### $event(expression,delay,"trigger") ###
 Indicates that "expression" satisfied the given "trigger" at a point "delay" seconds in the past. This function has two effects. It wakes the instance in which it appears, and returns 1 during the first cycle following the delivery of the event. Returns 0 in all subsequent cycles, until another event is received.
 
 * expression -- Typically a variable from a connected part, which we wish to monitor for some change. May also be a more complex expression. For example, it may compare a variable to a certain threshold value.
@@ -12,7 +12,12 @@ Indicates that "expression" satisfied the given "trigger" at a point "delay" sec
 Default if delay is unspecified is to process the event in the next regularly scheduled cycle for this part (no-care). You can also specify no-care with any negative number.  
 A delay value of 0 means no simulation time should pass. A new event will be created and delivered in the next available cycle. Ideally, the simulator will insert a cycle 0 seconds after the current one.
 
-* trigger -- A string which indicates which kind of change to monitor for. "rise" means trigger an event when the value of expression changes from 0 to nonzero. "fall" means trigger when the value goes from nonzero to 0. "change" means any difference in value. Default is "rise".
+* trigger -- A string which indicates which kind of change to monitor for. Default is "rise".
+  - "rise" -- Trigger an event when the value of expression changes from 0 to nonzero.
+  - "fall" -- Trigger when the value goes from nonzero to 0.
+  - "change" -- Any difference in value, of any magnitude or sign.
+  - "nonzero" -- An event is generated every cycle in which expression is nonzero, even if the value is not changing.
+
 
 ## Predefined Functions ##
 
@@ -44,7 +49,7 @@ This function assumes you are tessellating a region of space by equal-sized bloc
 
 If you wish to achieve a different ordering of the dimensions (for example z-major) then multiply by a permutation matrix.
 
-### image("filename",x,y,color,mode) ###
+### image("filename",x,y,color,"mode") ###
 Reads a 2D pixel raster from the file, and returns the value at the given location in the given color channel.
 
 * filename -- The image file may be in a range of common formats. Each backend defines which formats it can support.
@@ -60,25 +65,27 @@ Reads a 2D pixel raster from the file, and returns the value at the given locati
     + "X", "Y", "Z" -- CIE XYZ space.
     + "H", "S", "V" -- Hue, saturation, value.
 
-* mode -- "raw" causes this function to interpret x and y as integers in [0,width-1] and [0,height-1] respectively.
+* mode
+  - "raw" -- Interpret x and y as integers in [0,width-1] and [0,height-1] respectively.
+  - "width" or "height" -- Return the number of pixels in the x or y directions, respectively. Parameters x and y are ignored, and may be omitted.
 
-### input("filename",line,column,mode) ###
+### input("filename",line,column,"mode") ###
 Retrieves a value from the named file, or from standard input (stdin) if filename is the empty sting. This function is designed for streaming input, so it only reads the file in the forward direction. The stream must be formatted as a row of numbers separated by tab characters and terminated by the OS-specific combination of NL and CR characters. A column may be empty (a tab character may be followed immediately by another tab), in which case the effective value is 0.
 
 * line -- indicates number of line terminations (CR/NL combinations) that must precede the current row of data. It starts at zero and increase monotonically. Passing a number less than or equal to the previous value retrieves the same line from the file (no movement). Passing a number greater than the previous value cause the system to read forward until the requested line is received. In general, the passed value will be truncated to the integer less than or equal to it. If you wish to retrieve a new line per time step of the simulation, pass round($t/$t').
 
 * column -- indicates position within the row of data. The default mode is to abstract away specific columns, and instead interpolates values as if they are positioned on a line between 0 and 1. Any access outside [0,1] returns the first or last column, respectively. If there are no columns (or file could not be opened), return value is 0. Column may also be a string, in which case the system will try to match the name to parsed column headers. If this fails, the return value is 0.
 
-* mode -- quoted string containing a comma-separated list of mode flags:
-
+* mode -- A quoted string containing a comma-separated list of mode flags. For example, two modes may be combined as in "raw,time".
   - "raw" -- causes this function to interpret column value as integer index in [0,columns-1]. Access outside [0,columns-1] will return the first or last column, respectively.
-
   - "time" -- causes the line parameter to be interpreted as a number of seconds. If the input file has labeled columns, then a column named "$t" is used. Otherwise, the first column is used. The time column must increase monotonically.
 
-### matrix("filename",row,column,mode) ###
+### matrix("filename",row,column,"mode") ###
 Retrieves a matrix element from the named file. The elements are mapped to a unit square, such that row and column are both in [0,1]. The return value is interpolated between the nearest neighbors. Any access outside of [0,1] returns the nearest interpolated value along the edge of the matrix.
 
-Passing "raw" for the mode causes this function to interpret row and column as integers in [0,rows-1] and [0,columns-1] respectively. Default value is "", which results in the behavior described above.
+mode
+- "raw" -- Interpret row and column as integers in [0,rows-1] and [0,columns-1] respectively.
+- "rows" or "columns" -- Returns the size of the matrix. Ignores the row and column selection parameters, which may be omitted.
 
 Several different matrix file formats are automatically recognized. In general, the backend will cache the matrix to minimize access time.
 
@@ -131,7 +138,7 @@ Returns a random number in [0,1] with uniform distribution. See gaussian().
 
 * dimension – Number of elements in resulting vector. If 1, then returns a scalar. If 2 or greater, then returns a vector. Default is 1.
 
-### video("filename",time,x,y,color,mode) ###
+### video("filename",time,x,y,color,"mode") ###
 Reads a 2D pixel raster from an image sequence at the given time, and returns the value at the given location in the given color channel.
 
 * filename -- The video file may be in a range of common formats. Each backend defines which formats it can support.
@@ -142,4 +149,6 @@ Reads a 2D pixel raster from an image sequence at the given time, and returns th
 
 * color -- Specifies the color channel. See image() function for details.
 
-* mode -- "raw" causes this function to interpret x and y as integers in [0,width-1] and [0,height-1] respectively.
+* mode
+  - "raw" -- Interpret x and y as integers in [0,width-1] and [0,height-1] respectively.
+  - "width" or "height" -- Returns the current number of pixels along the x or y directions, respectively. Note that some video formats allow the frame size to vary, though it is uncommon in practice. Ignores the x, y and color parameters, which may be omitted.
