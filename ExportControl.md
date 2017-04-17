@@ -21,4 +21,4 @@ jsch does not include any java byte code for encryption in its jar file.
 
 ## Neuromorphic Processors ##
 
-Backends for neuromorphic processors are kept in a separate code base and are closed source. If you wish to use one of these, you must contact the authors to make arrangements that satisfy US export control laws.
+US export control laws limit the distribution of software for using neuromorphic processors. For this reason, backends for neuromorphic processors are kept in a separate code base and bundled as plugins. If you wish to use one of these plugins, you must contact the authors to make arrangements that satisfy US export control laws.
