@@ -80,6 +80,9 @@ Retrieves a value from the named file, or from standard input (stdin) if filenam
   - "raw" -- causes this function to interpret column value as integer index in [0,columns-1]. Access outside [0,columns-1] will return the first or last column, respectively.
   - "time" -- causes the line parameter to be interpreted as a number of seconds. If the input file has labeled columns, then a column named "$t" is used. Otherwise, the first column is used. The time column must increase monotonically.
 
+### log(a) ###
+Returns the natural logarithm (base e) of a.
+
 ### matrix("filename",row,column,"mode") ###
 Retrieves a matrix element from the named file. The elements are mapped to a unit square, such that row and column are both in [0,1]. The return value is interpolated between the nearest neighbors. Any access outside of [0,1] returns the nearest interpolated value along the edge of the matrix.
 
