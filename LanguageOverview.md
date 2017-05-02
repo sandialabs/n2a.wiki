@@ -136,7 +136,7 @@ The time-sequence for a simulation is:
         instantiate connections induced by new parts, and evaluate each equation set as above
     $t += $t'
         evaluate all current equation sets with $init=0
-        instantiate any new compartments and connections with $init=1
+        if any additional parts are created, evaluate them with $init=1
     $t += $t' …
 
 The procedure for generating new instances in a population is:
