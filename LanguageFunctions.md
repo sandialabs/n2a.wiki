@@ -74,11 +74,12 @@ Retrieves a value from the named file, or from standard input (stdin) if filenam
 
 * line -- indicates number of line terminations (CR/NL combinations) that must precede the current row of data. It starts at zero and increase monotonically. Passing a number less than or equal to the previous value retrieves the same line from the file (no movement). Passing a number greater than the previous value cause the system to read forward until the requested line is received. In general, the passed value will be truncated to the integer less than or equal to it. If you wish to retrieve a new line per time step of the simulation, pass round($t/$t').
 
-* column -- indicates position within the row of data. The default mode is to abstract away specific columns, and instead interpolates values as if they are positioned on a line between 0 and 1. Any access outside [0,1] returns the first or last column, respectively. If there are no columns (or file could not be opened), return value is 0. Column may also be a string, in which case the system will try to match the name to parsed column headers. If this fails, the return value is 0.
+* column -- indicates position within the row of data. The default mode is to abstract away specific columns, and instead interpolate values as if they are positioned on a line between 0 and 1. Any access outside [0,1] returns the first or last column, respectively. If there are no columns (or file could not be opened), return value is 0. The column position may also be specified with a string, in which case the system will try to match the name to parsed column headers. If this fails, the return value is 0.
 
 * mode -- A quoted string containing a comma-separated list of mode flags. For example, two modes may be combined as in "raw,time".
   - "raw" -- causes this function to interpret column value as integer index in [0,columns-1]. Access outside [0,columns-1] will return the first or last column, respectively.
-  - "time" -- causes the line parameter to be interpreted as a number of seconds. If the input file has labeled columns, then a column named "$t" is used. Otherwise, the first column is used. The time column must increase monotonically.
+  - "time" -- causes the line parameter to be interpreted as a number of seconds. If the input file has labeled columns, then a column named "$t" is used. Otherwise, the first column is used. The time column must increase monotonically. When this mode is specified, the time column will be excluded from interpolation and from raw indexing. However, it will remain accessible via explicit column name.
+  - "columns" -- Returns the current number of columns. Ignores line and column parameters, which may be omitted. When "time" mode is also specified, the time column is excluded from the count. Note that later calls may return larger counts as new columns appear.
 
 ### log(a) ###
 Returns the natural logarithm (base e) of a.
