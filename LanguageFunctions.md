@@ -93,6 +93,12 @@ mode
 
 Several different matrix file formats are automatically recognized. In general, the backend will cache the matrix to minimize access time.
 
+### max(a,b) ###
+Return the larger of the given values.
+
+### min(a,b) ###
+Return the smaller of the given values.
+
 ### norm(n,A) ###
 The n-norm of the matrix A as if it were unwound to a vector.
 
