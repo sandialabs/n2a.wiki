@@ -138,7 +138,7 @@ Generate square and triangular waves. Returns values in [0,1]. Exact shape of wa
 Returns the integer closest to a, with ties going to the integer closest to positive infinity.
 
 ### sgn(a) ###
-Sign of a. Specifically:
+Signum of a. Specifically:
 
     1 @ a>0
     0 @ a==0
