@@ -140,6 +140,13 @@ Returns the integer closest to a, with ties going to the integer closest to posi
 ### sin(angle) ###
 Sine of angle.
 
+### sgn(a) ###
+Sign of a. Specifically:
+
+    1 @ a>0
+    0 @ a==0
+    -1 @ a<0
+
 ### tan(angle) ###
 Tangent of angle.
 
