@@ -4,4 +4,4 @@
 
 **instance** – A pointer to a part as it exists at runtime. An "alias" in a connection is a variable of this type. Instances are ordered, such that all the relational operators (<,<=,==,!=,>=,>) have meaning. No other operators are allowed.
 
-**string** – Text appearing "inside quote marks". All non-equation attributes are treated as strings. Some functions require string parameters, such a file name or column label. Strings are capable of limited operations with other types. For example, "thing"+3 will result in "thing3". If a string is on the left, only concatenation (+) is allowed. If a string is on the right, then it will be converted into a type compatible with the value on the left, and any operation of that type is allowed.
+**string** – Text appearing "inside quote marks". Strings are capable of limited operations. They can be compared with the relational operators (<,<=,==,!=,>=,>). The addition operator (+) concatenates two strings. Strings may also be added with other types. For example, "thing"+3 will become "thing3".
