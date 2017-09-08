@@ -1,22 +1,7 @@
-## Pseudo-Functions ##
+## Pseudo-Function ##
 
 ### prefix=$connect("name",...) ###
 Declares that "prefix" is an instance of a connected part. The list of part names is a hint about what this connection can handle. All descendants of a named part are also implicitly allowed. Note however that a connection may be made to any part that has the right variables, even if it is not listed.
-
-### $event(expression,delay,"trigger") ###
-Indicates that "expression" satisfied the given "trigger" at a point "delay" seconds in the past. This function has two effects. It wakes the instance in which it appears, and returns 1 during the first cycle following the delivery of the event. Returns 0 in all subsequent cycles, until another event is received.
-
-* expression -- Typically a variable from a connected part, which we wish to monitor for some change. May also be a more complex expression. For example, it may compare a variable to a certain threshold value.
-
-* delay -- Number of seconds from when the expression triggers the event until it wakes this instance. Simulators should make best effort to wake the instance at the exact time, but the actual delivery of the event could be earlier or later than the requested delay. For example, a fixed-step simulator may quantize the delay to the nearest time step. Also note that in larger (cluster) computers, events may arrive out of order or even get lost in transit. Handling of anachronistic events is simulator specific.  
-Default if delay is unspecified is to process the event in the next regularly scheduled cycle for this part (no-care). You can also specify no-care with any negative number.  
-A delay value of 0 means no simulation time should pass. A new event will be created and delivered in the next available cycle. Ideally, the simulator will insert a cycle 0 seconds after the current one.
-
-* trigger -- A string which indicates which kind of change to monitor for. Default is "rise".
-  - "rise" -- Trigger an event when the value of expression changes from 0 to nonzero.
-  - "fall" -- Trigger when the value goes from nonzero to 0.
-  - "change" -- Any difference in value, of any magnitude or sign.
-  - "nonzero" -- An event is generated every cycle in which expression is nonzero, even if the value is not changing.
 
 
 ## Predefined Functions ##
@@ -32,6 +17,21 @@ Absolute value of a.
 
 ### cos(angle) ###
 Cosine of angle.
+
+### event(expression,delay,"trigger") ###
+Indicates that "expression" satisfied the "trigger" condition at a time "delay" seconds in the past. This function has two effects. It wakes the instance in which it appears, and returns 1 during the first cycle following the delivery of the event. Returns 0 in all subsequent cycles, until another event is received.
+
+* expression -- Typically a variable from a connected part, which we wish to monitor for some change. May also be a more complex expression. For example, it may compare a variable to a certain threshold value.
+
+* delay -- Number of seconds from when the expression triggers the event until it wakes this instance. Simulators should make best effort to wake the instance at the exact time, but the actual delivery of the event could be earlier or later than the requested delay. For example, a fixed-step simulator may quantize the delay to the nearest time step. Also note that in larger (cluster) computers, events may arrive out of order or even get lost in transit. Handling of anachronistic events is simulator specific.  
+Default if delay is unspecified is to process the event in the next regularly scheduled cycle for this part (no-care). You can also specify no-care with any negative number.  
+A delay value of 0 means no simulation time should pass. If possible, the simulator will insert a cycle 0 seconds after the current one.
+
+* trigger -- A string which indicates which kind of change to monitor for. Default is "rise".
+  - "rise" -- Trigger an event when the value of expression changes from 0 to nonzero.
+  - "fall" -- Trigger when the value goes from nonzero to 0.
+  - "change" -- Any difference in value, of any magnitude or sign.
+  - "nonzero" -- An event is generated every cycle in which expression is nonzero, even if the value is not changing.
 
 ### exp(a) ###
 Raise the base of the natural logarithm to the power a, that is, e`^`a.
@@ -109,31 +109,20 @@ The n-norm of the matrix A as if it were unwound to a vector.
 * INFINITY -- Finds the maximum of the absolute values.
 * Any other positive n -- (sum abs(a)<sup>n</sup>)<sup>1/n</sup>
 
-### output("filename",expression,"column name") ###
+### output("filename",expression,column,"mode") ###
 Writes the value of expression to an output stream. Also returns the value of expression, so a call to output() may be embedded in a larger expression. Output is organized as a table, where columns are separated by tabs, and rows end with the operating-system-specific combination of CR and LF. Each row contains all the values output in a given simulation cycle.
 
 The Internal backend (reference implementation) aims for sparsity. Columns headings are output in the cycle they first appear, so there may be several headers in the output file. $t is automatically added as the first column, and its presence (rather than a numeral) indicates a header row. Previously emitted column headings will not be repeated. Other backends may have different behavior. In general, they should output a header row at some point during the run, and include a time indication as the first column.
 
 * filename -- Path to the file being written. If this parameter is "", or simply omitted, then output goes to standard-out.
 
-* expression -- Evaluated to a real number and output. This value is also returned as the result of the input() function.
+* expression -- Evaluated to a real number and output. This value is also returned as the result of the input() function. No other type may be output. In particular, strings and matrices are forbidden.
 
-* column name -- Associates this output() call with a specific column in the table. The association remains fixed for the remainder of the simulation. If not specified, the associated column in the table gets an automatically-generated unique name based on part names and indices. The backend is only required to evaluate a column name specification once. If two different output() calls use the same column name, they may or may not be folded into a single column, depending on the backend.
+* column -- String or number which names a column in the table. The association remains fixed for the remainder of the simulation. If not specified, the associated column in the table gets an automatically-generated unique name based on part names and indices. The backend is only required to evaluate a column name specification once. If two different output() calls use the same column name, they may or may not be folded into a single column, depending on the backend.
 
-Both the first and last parameters may be omitted, so in the simplest case one may say: output(expression)
+* mode -- If "raw", then the column parameter is an integer which specifies position rather than name. Positions are numbered from zero, but numbering starts after the time column (which might be thought of as column -1). In raw mode, no header is emitted.
 
-### pulse(x,width,period,rise,fall) ###
-Generate square and triangular waves. Returns values in [0,1]. Exact shape of wave depends on input parameters.
-
-* x – Independent variable. In practice this is time or some function thereof. First rise starts at 0. Any negative value results in an output of 0.
-
-* width – Time from end of rise to start of fall. That is, how long the output remains at 1.
-
-* period – Amount of time between start of rise in one cycle and start of rise in next cycle. If 0, does not repeat. Default is 0.
-
-* rise – How long for output to change from 0 to 1. Default is 0 (instantaneous).
-
-* fall – How long for output to change from 1 to 0. Default is 0 (instantaneous).
+Both the first and last two parameters may be omitted, so in the simplest case one may say: output(expression)
 
 ### round(a) ###
 Returns the integer closest to a, with ties going to the integer closest to positive infinity.
