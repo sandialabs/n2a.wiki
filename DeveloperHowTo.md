@@ -23,8 +23,7 @@ After you set up Eclipse, prepare a workspace with the source code. The followin
   * Click File : Import
   * Click General > Existing Projects into Workspace
   * Select root directory n2a
-  * The N2A project should be check-marked
-  * Click Finish.
+  * The N2A project should be check-marked. Click Finish.
 
 To launch N2A: right-click on gov.sandia.n2a.Main.java and select Run As > Java Application. A new run configuration will be created, which can be subsequently accessed via the green play button in the toolbar.
 
