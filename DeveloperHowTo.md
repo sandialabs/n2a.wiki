@@ -9,6 +9,7 @@ Keep in mind that code contributed to the project must be free of **all** intell
 ## Setting up a development environment ##
 
 You need to install the following items:
+  * A recent [Java Development Kit](http://www.oracle.com/technetwork/java/javase/downloads/index.html) (JDK).
   * [Eclipse development platform](http://www.eclipse.org). Pick the standard edition. If you are using a Linux distro that has a good package management system, you can use that to install instead.
   * [Git plug-in](http://marketplace.eclipse.org/content/egit-git-team-provider), only if not included in the Eclipse edition you just installed.
   * [CDT](http://www.eclipse.org/cdt), only if you plan to work on the C-backend.
@@ -16,15 +17,14 @@ You need to install the following items:
 After you set up Eclipse, prepare a workspace with the source code. The following instructions are merely one way to do this. (If you know Eclipse well enough to have a different preference, then you don't need these instructions!)
   * Clone the repository by following the instructions on the [Source page](https://github.com/frothga/n2a).
   * Download the [bundle of external libraries](http://sourceforge.net/projects/n2a/files/Developer%20Resources/externalLibs.zip/download) and expand it at the top-level of the n2a source tree.
+  * In a command window, change directory to n2a/N2A and run javacc_regen.sh (Linux, Mac) or javacc_regen.bat (Windows).
   * Start Eclipse
   * Create a new workspace in the cloned directory (n2a).
-  * Select File : Import
-  * Select Git > Projects from Git
-  * Select Existing local repository
-  * Locate the n2a directory
-  * Accept defaults for remaining dialogs
-
-The Java code for the language parser is not included in source control because it is generated from a grammar specification. You only need to generate them once. In a command window, change directory to n2a/N2A and run javacc_regen.sh (Linux, Mac) or javacc_regen.bat (Windows). On successful completion, press the F5 key on the N2A project within Eclipse. This should result in an error-free codebase such that the application can be launched from within Eclipse.
+  * Click File : Import
+  * Click General > Existing Projects into Workspace
+  * Select root directory n2a
+  * The N2A project should be check-marked
+  * Click Finish.
 
 To launch N2A: right-click on gov.sandia.n2a.Main.java and select Run As > Java Application. A new run configuration will be created, which can be subsequently accessed via the green play button in the toolbar.
 
