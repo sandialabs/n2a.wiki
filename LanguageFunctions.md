@@ -116,7 +116,7 @@ The Internal backend (reference implementation) aims for sparsity. Columns headi
 
 * filename -- Path to the file being written. If this parameter is "", or simply omitted, then output goes to standard-out.
 
-* expression -- Evaluated to a real number and output. This value is also returned as the result of the input() function. No other type may be output. In particular, strings and matrices are forbidden.
+* expression -- Evaluated to a real number and printed in the specified column. Also returned as the result of this function. The expression must evaluate to a real number. In particular, strings and matrices are forbidden.
 
 * column -- String or number which names a column in the table. The association remains fixed for the remainder of the simulation. If not specified, the associated column in the table gets an automatically-generated unique name based on part names and indices. The backend is only required to evaluate a column name specification once. If two different output() calls use the same column name, they may or may not be folded into a single column, depending on the backend.
 
