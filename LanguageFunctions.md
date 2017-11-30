@@ -1,12 +1,4 @@
-## Pseudo-Function ##
-
-### prefix=$connect("name",...) ###
-Declares that "prefix" is an instance of a connected part. The list of part names is a hint about what this connection can handle. All descendants of a named part are also implicitly allowed. Note however that a connection may be made to any part that has the right variables, even if it is not listed.
-
-
-## Predefined Functions ##
-
-All backends are expected to support these functions, though in practice some may not. If a backend does support a function listed here, then it must follow the given semantics exactly. Any function not listed here has arbitrary semantics defined by the backend, and is less likely to be portable.
+All backends are expected to support these functions, though exceptions may exist in practice. If a backend does support a function listed here, then it must follow the given semantics exactly. Any function not listed here has arbitrary semantics defined by the backend, and is less likely to be portable.
 
 Most "three letter" functions have the same meaning as typically defined by the C standard library. The semantics of real-valued functions (that is, R->R) are extended to act as a visitor on the elements of matrix. Thus, exp(**A**) is the same as exp(_a_) for all elements _a_ of **A**, and the return value is another matrix with the processed elements.
 
@@ -14,6 +6,11 @@ All angles are in radians.
 
 ### abs(a) ###
 Absolute value of a.
+
+### prefix=$connect("name",...) ###
+Declares that "prefix" is an instance of a connected part. The list of part names is a hint about what this connection can handle. All descendants of a named part are also implicitly allowed. Note however that a connection may be made to any part that has the right variables, even if it is not listed.
+
+This is an abuse of notation rather than a true function. The compiler will issue a syntax error if an expression of this form remains in the final model.
 
 ### cos(angle) ###
 Cosine of angle.
@@ -36,8 +33,10 @@ A delay value of 0 means no simulation time should pass. If possible, the simula
 ### exp(a) ###
 Raise the base of the natural logarithm to the power a, that is, e`^`a.
 
-### gaussian(dimension) ###
-Returns a random draw from a Gaussian distribution with mean 0 and variance 1. See uniform().<br>dimension – Number of elements in resulting vector. If 1, then returns a scalar. If 2 or greater, then returns a vector. Default is 1.
+### gaussian(sigma) ###
+Returns a random draw from a Gaussian distribution with mean 0 and variance sigma. See uniform().
+
+* sigma – Scales the random value and determines dimensionality of the result. If sigma is a scalar, the result is a scalar. If sigma is a vector or matrix, the result has the same number of rows as sigma. Notice that sigma is not a covariance matrix, but rather the square root of one. Default sigma is 1.
 
 ### grid(i,nx,ny,nz,"mode") ###
 Returns a point in space as a 3-vector. Output is scaled to fit in a unit cube.
@@ -140,10 +139,10 @@ Sine of angle.
 ### tan(angle) ###
 Tangent of angle.
 
-### uniform(dimension) ###
-Returns a random number in [0,1] with uniform distribution. See gaussian().
+### uniform(sigma) ###
+Returns a random number in [0,sigma] with uniform distribution. See gaussian().
 
-* dimension – Number of elements in resulting vector. If 1, then returns a scalar. If 2 or greater, then returns a vector. Default is 1.
+* sigma – Scales the random value and determines dimensionality of the result. If sigma is a scalar, the result is a scalar. If sigma is a vector or matrix, the result has the same number of rows as sigma. Default is 1.
 
 ### video("filename",time,x,y,color,"mode") ###
 Reads a 2D pixel raster from an image sequence at the given time, and returns the value at the given location in the given color channel.
