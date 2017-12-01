@@ -4,13 +4,13 @@ Most "three letter" functions have the same meaning as typically defined by the 
 
 All angles are in radians.
 
+### A=$connect("name",...) ###
+Declares that A is an instance of a connected part. The list of part names is a hint about what this connection expects. Connections may be made to any part that has the right structure, even if it is not listed.
+
+This is an abuse of notation rather than a true function. The compiler will issue an error if it encounters $connect() in the final model. The user should replace $connect() with the actual connection target.
+
 ### abs(a) ###
 Absolute value of a.
-
-### prefix=$connect("name",...) ###
-Declares that "prefix" is an instance of a connected part. The list of part names is a hint about what this connection can handle. All descendants of a named part are also implicitly allowed. Note however that a connection may be made to any part that has the right variables, even if it is not listed.
-
-This is an abuse of notation rather than a true function. The compiler will issue a syntax error if an expression of this form remains in the final model.
 
 ### cos(angle) ###
 Cosine of angle.
@@ -111,17 +111,17 @@ The n-norm of the matrix A as if it were unwound to a vector.
 ### output("filename",expression,column,"mode") ###
 Writes the value of expression to an output stream. Also returns the value of expression, so a call to output() may be embedded in a larger expression. Output is organized as a table, where columns are separated by tabs, and rows end with the operating-system-specific combination of CR and LF. Each row contains all the values output in a given simulation cycle.
 
-The Internal backend (reference implementation) aims for sparsity. Columns headings are output in the cycle they first appear, so there may be several headers in the output file. $t is automatically added as the first column, and its presence (rather than a numeral) indicates a header row. Previously emitted column headings will not be repeated. Other backends may have different behavior. In general, they should output a header row at some point during the run, and include a time indication as the first column.
+The reference implementation (Internal backend) aims for sparsity. Columns headings are output in the cycle they first appear, so there may be several headers in the output file. $t is automatically added as the first column, and its presence (rather than a numeral) indicates a header row. Previously emitted column headings will not be repeated. Other backends may have different behavior. In general, they should output a header row at some point during the run, and include a time indication as the first column.
 
 * filename -- Path to the file being written. If this parameter is "", or simply omitted, then output goes to standard-out.
 
 * expression -- Evaluated to a real number and printed in the specified column. Also returned as the result of this function. The expression must evaluate to a real number. In particular, strings and matrices are forbidden.
 
-* column -- String or number which names a column in the table. The association remains fixed for the remainder of the simulation. If not specified, the associated column in the table gets an automatically-generated unique name based on part names and indices. The backend is only required to evaluate a column name specification once. If two different output() calls use the same column name, they may or may not be folded into a single column, depending on the backend.
+* column -- String or number which names a column in the table. The association remains fixed for the remainder of the simulation. (The backend is only required to evaluate a column name once.) If not specified, the associated column in the table gets an automatically-generated unique name based on part names and indices. If two different output() calls use the same column name, they may or may not be folded into a single column, depending on the backend.
 
-* mode -- If "raw", then the column parameter is an integer which specifies position rather than name. Positions are numbered from zero, but numbering starts after the time column (which might be thought of as column -1). In raw mode, no header is emitted.
+* mode -- If "raw", then the column parameter is an integer which specifies position rather than name. The first position after the time column is numbered 0, the second position is numbered 1, and so on. In raw mode, no header is emitted.
 
-Both the first and last two parameters may be omitted, so in the simplest case one may say: output(expression)
+The first parameter and last two parameters may be omitted, so in the simplest case one may say: output(expression)
 
 ### round(a) ###
 Returns the integer closest to a, with ties going to the integer closest to positive infinity.
