@@ -121,7 +121,7 @@ The reference implementation (Internal backend) aims for sparsity. Columns headi
 
 * mode -- If "raw", then the column parameter is an integer which specifies position rather than name. The first position after the time column is numbered 0, the second position is numbered 1, and so on. In raw mode, no header is emitted.
 
-The first parameter and last two parameters may be omitted, so in the simplest case one may say: output(expression)
+The first parameter may be omitted. The last two parameters may also be omitted, though if mode is specified then column must also be specified. The simplest form is a single parameter: output(expression)
 
 ### round(a) ###
 Returns the integer closest to a, with ties going to the integer closest to positive infinity.
