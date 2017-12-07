@@ -30,6 +30,13 @@ To launch N2A: right-click on gov.sandia.n2a.Main.java and select Run As > Java 
 
 ## Building the distribution JAR ##
 
+The first time you build the jar, and any time you update the base set of models, it is necessary to insert a fresh zip of the models directory into the gov.sandia.n2a.db package. Using a command prompt:
+
+    cd ~/n2a
+    zip -j models models/*
+
+Copy the resulting models.zip file into N2A/src/gov/sandia/n2a/db and name the file simply "models" (drop the .zip). In Eclipse, press F5 to refresh the db package.
+
 To construct the jar: right-click on the N2A project and select Export. Select Java/Runnable JAR File as the type and click Next. Launch configuration should be "Main - N2A" as created above. Library handling should be "Package required libraries into generated JAR". Don't worry about compilation warnings.
 
 
