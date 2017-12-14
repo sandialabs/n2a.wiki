@@ -41,13 +41,11 @@ Returns a random draw from a Gaussian distribution with mean 0 and variance sigm
 ### grid(i,nx,ny,nz,"mode") ###
 Returns a point in space as a 3-vector. Output is scaled to fit in a unit cube.
 
-* i -- the index of the current element.
-* nx,ny,nz -- the number of elements along each dimension. Default is 1.
-* mode -- If set to "raw", returns a vector of integer indices rather than tessellating a unit cube. Used for finer control over the offset of the resulting coordinates: $xyz=grid()&scaling+offset
+* i -- The index of the current element. Typically this would be $index.
+* nx,ny,nz -- The number of elements along each dimension. Default is 1.
+* mode -- If set to "raw", returns a vector of integer indices rather than tessellating a unit cube. Used for finer control over the offset of the resulting coordinates, typically something of the form: $xyz=grid(...)&scaling+offset
 
-In default mode, this function assumes you are tessellating a region of space by equal-sized blocks, and that each element is at the center of its block. Thus, grid($index,10) would produce x coordinates: 0.05,0.15,0.25...,0.95. (Without additional parameters, the y and z coordinate would both be 0.5.) You may multiply the output of grid() by a matrix or add an offset vector to obtain other patterns.
-
-If you wish to achieve a different ordering of the dimensions (for example z-major) then multiply by a permutation matrix.
+In default mode, this function assumes you are tessellating a region of space by equal-sized blocks, and that each element is at the center of its block. Thus, grid($index,10) would produce x coordinates: 0.05,0.15,0.25...,0.95. (Without additional parameters, the y and z coordinate would both be 0.5.) You may multiply the output of grid() by a matrix or add an offset vector to obtain other patterns. If you wish to achieve a different ordering of the dimensions (for example z-major) then multiply by a permutation matrix.
 
 ### image("filename",x,y,color,"mode") ###
 Reads a 2D pixel raster from the file, and returns the value at the given location in the given color channel.
