@@ -126,7 +126,7 @@ N2A reserves some variables to have special meaning during the instantiation of 
 
 Before simulation, N2A fully expands the equation set for a model, processing all $inherit values.
 
-The equations of an instance are evaluated immediately when it is first created. Then a full time-step will go by before another evaluation. During the very first cycle of a simulation, parts are instantiated while $t is still 0. Thus, most instances will execute their init cycle when $t is 0, and their first non-init cycle when $t advances by $t'. During init, almost all variables are 0 except for $index and $init.
+The equations of an instance are evaluated immediately when it is first created. Then a full time-step will go by before another evaluation. During the very first cycle of a simulation, parts are instantiated while $t is still 0. Thus most instances will execute their init cycle when $t is 0, and their first non-init cycle after $t advances by $t'. Some instances may be created later, in which case $t will contain the current time. In either case, $t' will contain the default time-step size for the new instance. During the init cycle, all other variables contain 0 except for $index and $init.
 
 The time-sequence for a simulation is:
 
