@@ -97,7 +97,7 @@ Return the most positive of the given values.
 ### min(a,b,...) ###
 Return the least positive of the given values.
 
-### norm(n,A) ###
+### norm(A,n) ###
 The n-norm of the matrix A as if it were unwound to a vector.
 
 * 0 -- Counts the number of nonzero elements.
@@ -105,6 +105,8 @@ The n-norm of the matrix A as if it were unwound to a vector.
 * 2 -- "Euclidean distance"
 * INFINITY -- Finds the maximum of the absolute values.
 * Any other positive n -- (sum abs(a)<sup>n</sup>)<sup>1/n</sup>
+
+Default is n=2.
 
 ### output("filename",expression,column,"mode") ###
 Writes the value of expression to an output stream. Also returns the value of expression, so a call to output() may be embedded in a larger expression. Output is organized as a table, where columns are separated by tabs, and rows end with the operating-system-specific combination of CR and LF. Each row contains all the values output in a given simulation cycle.
