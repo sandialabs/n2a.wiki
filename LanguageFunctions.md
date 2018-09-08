@@ -142,7 +142,7 @@ Tangent of angle.
 ### uniform(sigma) ###
 Returns a random number in [0,sigma] with uniform distribution. See gaussian().
 
-* sigma – Scales the random value and determines dimensionality of the result. If sigma is a scalar, the result is a scalar. If sigma is a vector or matrix, the result has the same number of rows as sigma. Default is 1.
+* sigma – Scales the random value and determines dimensionality of the result. If sigma is a scalar, the result is a scalar. If sigma is a vector or matrix, the result has the same number of rows as sigma. Default sigma is 1.
 
 ### video("filename",time,x,y,color,"mode") ###
 Reads a 2D pixel raster from an image sequence at the given time, and returns the value at the given location in the given color channel.
