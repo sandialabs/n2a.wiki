@@ -12,7 +12,7 @@
 | Left to Right | 4          | \*       | Multiply    |
 |               |            | &        | Matrix elementwise multiply |
 |               |            | /        | Divide      |
-|               |            | %        | Modulo      |
+|               |            | %        | Modulo. Result has same sign as divisor. |
 |               | 5          | +        | Add         |
 |               |            | -        | Subtract    |
 |               | 6          | <        | Less than   |
