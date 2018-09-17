@@ -4,10 +4,10 @@ Most "three letter" functions have the same meaning as typically defined by the 
 
 All angles are in radians.
 
-### A=$connect("name",...) ###
+### A=connect("name",...) ###
 Declares that A is an instance of a connected part. The list of part names is a hint about what this connection expects. Connections may be made to any part that has the right structure, even if it is not listed.
 
-This is an abuse of notation rather than a true function. The compiler will issue an error if it encounters $connect() in the final model. The user should replace $connect() with the actual connection target.
+This is an abuse of notation rather than a true function. The compiler will issue an error if it encounters connect() in the final model. The user should replace connect() with the actual connection target.
 
 ### abs(a) ###
 Absolute value of a.
