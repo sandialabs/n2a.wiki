@@ -9,13 +9,13 @@ Reference pages:
 
 ## General Concepts ##
 
-A "part" is a collection of metadata and equations which describe the behavior of some system. Parts may be composed into other parts, and they may form inheritance hierarchies. In this sense, N2A is an object-oriented language. The top-level part that goes to simulation is called a "model".
-
-A part can either be a "compartment" or a "connection". A compartment may be an entire neuron, a segment of a neuron, or any other kind of system component one may wish to describe. A connection may be a synapse between two neurons, a shared surface between two segments of a single neuron, or any other kind of interaction between two system components.
+A "part" is a collection of metadata and equations which describe the behavior of some object. A part can either be a "compartment" or a "connection". A compartment may be an entire neuron, a segment of a neuron, or any other kind of system component one may wish to describe. A connection may be a synapse between two neurons, a shared surface between two segments of a single neuron, or any other kind of interaction between two system components.
 
 A given part may produce any number of instances within a system. Each instance has a separate and independent set of state variables, which evolve according to the dynamics prescribed by the part's equations. A part may be thought of as a template for stamping out instances. All actual operations during simulation occur on instances.
 
-A "population" is the set of instances associated with a given part. The number of instances is specified by the reserved variable $n. (See the section "Instantiation and Simulation" below for details on the construction of a population.)  A model may contain several different parts, and each part may define its own $n. This implies that there may be hierarchical production of populations. That is, each instance in a population may itself contain sub-populations, associated with sub-parts.
+A "population" is the set of instances associated with a given part. The number of instances is specified by the reserved variable $n. (See the section "Instantiation and Simulation" below for details on the construction of a population.)
+
+Parts may be composed into other parts, and they may form inheritance hierarchies. In this sense, N2A is an object-oriented language. The top-level part that goes to simulation is called a "model". A model may contain several different parts, and each part may define its own $n. This implies that there may be hierarchical production of populations. That is, each instance in a population may itself contain sub-populations, associated with sub-parts.
 
 A set of equations defines a part, and that is the full extent of the N2A language. Every statement has the same basic form:
 
@@ -33,22 +33,22 @@ Equations may be of roughly three basic types. A constant is known before execut
     b = a * v   // variable b
     v' = c * g  // differential equation v', which implicitly creates integrated value v
 
-An equation set describes how the state of a part changes at a given instant in time. All equations are evaluated at the same moment, in parallel. This implies that there is no ordering among the equations. One equation cannot build on the results of another at that instant in time. (However, see "Multiline Equations" below for a relaxation of this rule.)  For example:
+An equation set describes how the state of a part changes at a given instant in time. All equations are evaluated at the same moment, in parallel. This implies that there is no ordering among the equations. One equation cannot build on the results of another at that instant in time. For example:
 
     a = c + 1
     b = a + 1
     c = b + 1
 
-Before the first evaluation of this set, all three variables are initialized to zero. After the first evaluation, all three variables are 1. After the second evaluation, all three variables are 2, and so on.
+Suppose that before the cycle all three variables are 0. After the cycle, all three variables are 1. After the next cycle, all three variables are 2, and so on.
 
 The simulator determines how much time has transpired since the last evaluation. Any differential equations are integrated over that interval, and the results are available at the moment the equation set is processed.
 
 
 ## Multiline Equations ##
 
-The rule is "one variable, one equation". During a given update cycle, only one equation in a given equation set can change a variable. However, there are a number of useful expressions that appear to contradict this.
+The rule is "one variable, one equation". During a given update cycle, only one equation in a given equation set can change a variable.
 
-**Combining Operator** – A connection modifies values within the parts it connects. This implies that a variable may be addressed by more than one equation set during a given update cycle. The connection may simply assign a value, but since all evaluation is unordered this may or may not be the final value of the variable. Alternately, the connection could add some amount to an accumulated value using the append operator "=+". Any variable touched by an append operator becomes a sum. A sum is set to 0 at the start of an update cycle and accumulates value from all equations that address it. Note in particular that the meaning of =+ is different from += in C-like programming languages. It _cannot_ be used as a shortcut for "a = a + b"!
+**Combining Operator** – A connection modifies values within the parts it connects. This implies that a variable may be modified by more than one equation set during a given update cycle. The connection may simply assign a value, but since all evaluation is unordered this may or may not be the final value of the variable. Alternately, the connection could add some amount to an accumulated value using the append operator "=+". Any variable touched by an append operator becomes a sum. A sum is set to 0 at the start of an update cycle and accumulates value from all equations that address it. Note in particular that the meaning of =+ is different from += in C-like programming languages. It _cannot_ be used as a shortcut for "a = a + b"!
 
 Combining operators are commonly called "reductions". They allow values to accumulate asynchronously, with the new value becoming visible after the host instance's update cycle. Other combining operators include product (=*), quotient (=/), minimum (=<) and maximum (=>).
 
@@ -60,9 +60,10 @@ Combining operators are commonly called "reductions". They allow values to accum
 
 In this example, x is a state variable somewhere else in the equation set, and we are determining its sign.
 
-The expression after the @ is evaluated for each line that defines the same variable. If several are non-zero, then one will be chosen in a simulator-specific fashion. Examples of choice methods include picking a different one at random during each cycle, or always executing the first one. Avoid relying on any particular choice method. It is best to ensure that the conditions are mutually exclusive. There are two weak guarantees about order:
+The expression after the @ is evaluated for each line that defines the same variable. If several are non-zero, then one will be chosen in a simulator-specific fashion. Examples of choice methods include picking a different one at random during each cycle, or always executing the first one. Avoid relying on any particular choice method. It is best to ensure that the conditions are mutually exclusive. There are three weak guarantees about order:
 - Default -- At most one line may have an empty @ expression. The unconditional line will be evaluated last. If no such line exists, then it is possible for no equation to execute for the given variable during the current cycle.
 - $init -- Any line containing $init in the @ expression will evaluate ahead of any line that does not. A line with "@$init" as the only condition will evaluate last of all the $init lines, effectively the default equation during the init cycle.
+- $connect -- Lines conditioned on $connect will evaluated ahead of lines conditioned on $init. A line conditioned only on $connect will be the default equation during connection tests.
 
 The reserved variable $init is set to 1 when a part is instantiated, and becomes 0 after its equation set is first evaluated. This allows initial values to be expressed as part of the equation set. Example:
 
@@ -137,40 +138,31 @@ The time-sequence for a simulation is:
     $t += $t'
         evaluate all current equation sets with $init=0
         if any additional parts are created, evaluate them with $init=1
-    $t += $t' …
+    $t += $t' ...
 
-The procedure for generating new instances in a population is:
+The detailed procedure for generating new instances in a population is:
 
     For i = (previous value of $n) to (new value of $n-1)
         Create a new instance of the part
         Set all variables and implicit integrands to zero
         Assign $index from pool of available numbers, else set $index = i
-        Set $init = 1
-        Evaluate $ equations
-        Evaluate non-$ equations
-        Set $init = 0
+        Evaluate equations with $init=1
 
-Some equation sets will assign a value to $xyz, giving the new instance a location in space. When $variables are evaluated at init time, only $index and $init are defined. If any initialization depends on the results of other initializations, then it is necessary to organize your equation set to use temporaries. Such temporary variables should not be prefixed with $.
-
-At init time there is an exception to the instantaneous evaluation rule. $variables are evaluated first, then their values are made available to the non-$ equations. Furthermore, for connections, $xyz is explicitly evaluated for spatial filtering, so it is available when $p is evaluated.
+At init time there is an exception to the orderless evaluation rule. Only during this first cycle, values assigned to variables are immediately visible, as if they were all temporaries. The compiler automatically sequences equations in dependency order to maximize spread of information through the set. The goal is to fully initialize the set in a single pass. However, cyclic dependencies could require more than one simulation step to initialize.
 
 The procedure for creating connections is:
 
-    Select an arbitrary population to iterate over in the outer loop. (Call its instances “A”.)
-    For each newly created A in “from” population
-        Filter subset of “to” population B (criteria ANDed together):
+    Generate all possible tuples of endpoints for connection C in which at least one endpoint is new
+        Determine C.$xyz, the spatial position of the connection object itself
+        Filter each endpoint population A based on distance |C.$xyz - A.$project|
             Select $k nearest parts
             Select parts within $radius of projected position
-        Permute the subset of B, such that each A is paired with a different ordering
-        For each B in subset
-            If (connections of this type to A) >= A.$max, then stop iterating
-            If (connections of this type to B) >= B.$max, then skip to next B
-            if $p > random draw with uniform distribution in [0,1)
-                Create new instance of connection
-    For each old A in the “from” population
-        Do same as above, but only interact with newly created B in other population
+    For each tuple
+        For each endpoint instance A, if (connections of this type to A) >= A.$max, then stop iterating
+        if $p > random draw with uniform distribution in [0,1)
+            Create new instance of connection
 
-Parts of the above procedure repeat as necessary until every A has connections >= A.$min and every B has connections >= B.$min. However, it is possible to specify a network where all members of one population reach their $max before all members of the other reach their $min. In this case, the simulation will continue with $min unfulfilled.
+Parts of the above procedure repeat as necessary until every A has connections >= A.$min.
 
 Sometimes a population connects to itself. This raises the question of whether an individual instance can connect to itself (an autapse), or only to its neighbors. To test whether both ends of a connection are the same instance, compare their aliases. For example:
 
