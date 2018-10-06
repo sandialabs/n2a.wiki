@@ -88,7 +88,7 @@ Another use of @ is to evaluate equations at specific places or times in the sim
     e =  a + d  // equivalent to b + c + d
     g =  a + f  // equivalent to b + c + f
 
-Temporaries are evaluated only when they are referenced by other equations. A temporary is only evaluated once per cycle, and the value is not stored between cycles. Temporaries must not form a cyclic dependency. Connections may not reference temporaries in other parts.
+Temporaries are evaluated only when they are referenced by other equations. A temporary is only evaluated once per cycle, and the value is not stored between cycles. Temporaries must not form a cyclic dependency. Parts may not reference temporaries in other parts.
 
 A simulator backend should automatically find sub-expressions within the equation set and factor them out to minimize computation. Thus it is not necessary to identify temporaries solely for the sake of optimization.
 
@@ -99,7 +99,7 @@ A model may incorporate other models. When it does so, all the equations from th
 
 When a model is _inherited_, all its equations are appended to the child model directly. If a variable is defined in both the parent and the child, then the child equation overrides the parent. If multiple models are inherited that define the same variable, and the child does not otherwise override it, the first parent to define the equation dominates. In the case of triangle inheritance (where C inherits from A and from B, both of which inherit from P), the equations from P will appear only once in C.
 
-A model may have a sub-parts, each of which can define a distinct population at run-time. Each sub-part lives in a separate namespace under the containing model. See the Hodgkin-Huxley cable model below for an example using ion channels. A sub-part may itself inherit from other models. Since these add only to the sub-part, this is called _inclusion_.
+A model may have sub-parts, each of which can define a distinct population at run-time. Each sub-part lives in a separate namespace under the containing model. (See the model "Example Hodgkin-Huxley Cable" that comes with the software.) A sub-part may itself inherit from other models. Since these add only to the sub-part, this is called _inclusion_.
 
 If a sub-part references a variable but does not define it, then the containing part must provide it. The simulator will attempt to resolve a name in the local namespace first. If that fails, it will search in the containing namespace, and on up the hierarchy until the name is found.
 
