@@ -117,7 +117,7 @@ The reference implementation (Internal backend) aims for sparsity. Columns headi
 
 * expression -- Evaluated to a real number and printed in the specified column. Also returned as the result of this function. The expression must evaluate to a real number. In particular, strings and matrices are forbidden.
 
-* column -- String or number which names a column in the table. If not specified, the associated column in the table gets an automatically-generated unique name based on part names and indices. If two different output() calls use the same column name, they may or may not be folded into a single column, depending on the backend.
+* column -- String or number which names a column in the table. If two different calls use the same column name, they may or may not be folded into a single column, depending on the backend. If not specified, the associated column in the table gets an automatically-generated unique name based on part names and indices.
 
 * mode -- If "raw", then the column parameter is an integer which specifies position rather than name. The first position after the time column is numbered 0, the second position is numbered 1, and so on. In raw mode, no header is emitted.
 
