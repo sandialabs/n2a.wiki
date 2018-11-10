@@ -113,7 +113,7 @@ A model can override one or all the conditional equations associated with a give
     sgn = 0
 
     // In model "Sue":
-    $inherit="Bob"
+    $inherit=Bob
     sgn = 22 @ x > 0  // replaces sgn = 1 @ x > 0
 
 Inheritance and inclusion make the construction of large models easy. The N2A software comes bundled with "Example Hodgkin-Huxley Cable", which illustrates these concepts. "Neuron Hodgkin-Huxley" functions as both a point neuron and a Hodgkin-Huxley (HH) compartment. It inherits the base model "Neuron", which defines passive compartment equations, then includes two ion channels to give full dynamics. The example cable model includes the HH compartment and a voltage-coupling connection to make a complete model.
