@@ -4,7 +4,7 @@ Each simulator supported by N2A has an associated "backend" module that generate
 
 where "name" is one of the values listed below:
 
-* [internal](BackendInternal) -- This is the default if you do not specify any backend.
-* [c](BackendC)
-* [xyce](BackendXyce)
-* [neuroml](BackendNeuroML)
+* [internal](Backend Internal) -- This is the default if you do not specify any backend.
+* [c](Backend C)
+* [xyce](Backend Xyce)
+* [neuroml](Backend NeuroML)
