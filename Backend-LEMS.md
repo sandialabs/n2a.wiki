@@ -26,12 +26,28 @@ Metadata entries have the form name=value. Unless necessary for explanation, "va
 
 * description -- Captures the text of the "description" XML attribute. In some cases, "note" or "notes" will also get exported to "description".
 * neuroLexID -- Captures XML attribute of same name in NeuroML files.
+* param -- Indicates that this variable is intended to be set by the user.
 * species -- Name of ion type, in standard short form (ca, na, k, mg, ...).
 
-The remaining tags appear under "backend.lems", so this prefix will not be repeated.
+The remaining tags appear under "backend.lems".
 
+* annotation -- Captures the NeuroML annotation element.
+* attachments -- Captures the LEMS Attachments element. Entries under this node take the form
+  - name=partName,componentType -- "name" is the XML attribute identifying the attachment collection. "partName" is the N2A part id. "componentType" is the LEMS ComponentType id, only used if the export type is ambiguous.
+  - name.min -- Captures the XML "min" attribute.
+  - name.max -- Captures the XML "min" attribute.
+* children -- Captures the LEMS Children element. Entries under this node take a form similar to attachments.
+* dimension -- The dimension of a variable when it is the target of a reduction (ie: has a "select" attribute).
+* expose=name -- Flags that this variable should have an associated exposure element. "name" is only specified if different than than variable name.
+* extends -- The name of the ComponentType from which this one inherits. Used to resolve ambiguity during export, for reasons similar to the "name" tag below.
 * id -- In some cases, the backend folds two LEMS parts together. When this happens, the name of the resulting part can only capture one of the original IDs, so the other one gets stored in metadata.
-* id#=name -- Each segment in a NeuroML morphology section can have its own human-readable name. This captures those values so they can be played back during export. The integer # is the segment id.
+* id# -- Each segment in a NeuroML morphology section can have its own human-readable name. This captures those values so they can be played back during export. The integer # is the segment id.
 * name -- Some N2A parts map to multiple ComponentTypes. When the default export mapping is not suitable, this can be used to override the choice.
 * part -- A comma-separated list of LEMS ComponentTypes which map to this N2A part. The first one is the default used for export.
-* export=
+* port=direction -- Indicates that a variable functions as an event port. Direction can either be "in" or "out".
+* regime -- Flags a variable as the regime indicator. Only used when the variable itself can't be called "regime" (because some other variable already used that name).
+* reportFile -- Captures attribute of the LEMS Target element.
+* required -- Captures the "required" attribute on reductions. N2A notes the reduction in the child objects rather the variable that receives the reduction.
+* requirement -- Captures the content of LEMS Requirement elements. Entries under this node have the form
+  - name=(dimension) description
+* timesFile -- Captures attribute of the LEMS Target element.
