@@ -1,10 +1,10 @@
 This is an informal presentation of the Neurons to Algorithms (N2A) modeling language. It is intended to give users an understanding of the behavior they can expect from models they create.
 
 Reference pages:
-- [Types](LanguageTypes)
-- [Operators](LanguageOperators)
-- [Special variables](LanguageSpecialVariables)
-- [Functions](LanguageFunctions)
+- [Types](Language%20Types)
+- [Operators](Language%20Operators)
+- [Special variables](Language%20Special%20Variables)
+- [Functions](Language%20Functions)
 
 
 ## General Concepts ##
