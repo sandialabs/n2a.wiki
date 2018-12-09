@@ -6,6 +6,6 @@ where "name" is one of the values listed below:
 
 * [c](Backend%20C)
 * [internal](Backend%20Internal) -- This is the default if you do not specify any backend.
-* [lems](Backend%20NeuroML)
+* [lems](Backend%20LEMS)
 * [neuron](Backend%20NEURON)
 * [xyce](Backend%20Xyce)
