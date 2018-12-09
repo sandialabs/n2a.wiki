@@ -16,7 +16,7 @@ You need to install the following items:
 
 After you set up Eclipse, prepare a workspace with the source code. The following instructions are merely one way to do this. (If you know Eclipse well enough to have a different preference, then you don't need these instructions!)
   * Clone the repository by following the instructions on the [Source page](https://github.com/frothga/n2a).
-  * Download the [bundle of external libraries](http://sourceforge.net/projects/n2a/files/Developer%20Resources/externalLibs.zip/download) and expand it at the top-level of the n2a source tree.
+  * Download externalLibs.zip, the bundle of external dependencies, from the [latest release](https://github.com/frothga/n2a/releases) and expand it at the top-level of the n2a source tree.
   * In a command window, change directory to n2a/N2A and run javacc_regen.sh (Linux, Mac) or javacc_regen.bat (Windows).
   * Start Eclipse
   * Create a new workspace in the cloned directory (n2a).
