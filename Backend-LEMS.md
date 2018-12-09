@@ -22,6 +22,16 @@ N2A does not have a concept of defined interfaces or private variables, so "expo
 
 ### Metadata Tags ###
 
-All tags appear under "backend.lems", so this prefix will not be repeated.
+Metadata entries have the form name=value. Unless necessary for explanation, "value" is not written out for each tag. In a few cases, tags function as a boolean. Their very presence indicates that a certain condition is true, so no value is necessary. These are pointed out in the associated explanation.
 
+* description -- Captures the text of the "description" XML attribute. In some cases, "note" or "notes" will also get exported to "description".
+* neuroLexID -- Captures XML attribute of same name in NeuroML files.
+* species -- Name of ion type, in standard short form (ca, na, k, mg, ...).
+
+The remaining tags appear under "backend.lems", so this prefix will not be repeated.
+
+* id -- In some cases, the backend folds two LEMS parts together. When this happens, the name of the resulting part can only capture one of the original IDs, so the other one gets stored in metadata.
+* id#=name -- Each segment in a NeuroML morphology section can have its own human-readable name. This captures those values so they can be played back during export. The integer # is the segment id.
+* name -- Some N2A parts map to multiple ComponentTypes. When the default export mapping is not suitable, this can be used to override the choice.
+* part -- A comma-separated list of LEMS ComponentTypes which map to this N2A part. The first one is the default used for export.
 * export=
