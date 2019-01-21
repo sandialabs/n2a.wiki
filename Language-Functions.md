@@ -31,12 +31,12 @@ A delay value of 0 means no simulation time should pass. If possible, the simula
   - "nonzero" -- An event is generated every cycle in which expression is nonzero, even if the value is not changing.
 
 ### exp(a) ###
-Raise the base of the natural logarithm to the power a, that is, e`^`a.
+Raise the base of the natural logarithm to the power a, that is, e<sup>a</sup>.
 
 ### gaussian(sigma) ###
-Returns a random draw from a Gaussian distribution with mean 0 and variance sigma. See uniform().
+Returns a random draw from a Gaussian distribution with mean 0 and variance sigma<sup>2</sup>. See uniform().
 
-* sigma – Scales the random value and determines dimensionality of the result. If sigma is a scalar, the result is a scalar. If sigma is a vector or matrix, the result has the same number of rows as sigma. Notice that sigma is not a covariance matrix, but rather the square root of one. Default sigma is 1.
+* sigma – Scales the random value and determines dimensionality of the result. If sigma is a scalar, the result is a scalar. If sigma is a matrix, the result is effectively sigma*g, where g is vector of Gaussian draws with variance 1. Notice that sigma is **not** the covariance of the distribution. If sigma is a vector, it is treated as the diagonal of a matrix. Default sigma is 1.
 
 ### grid(i,nx,ny,nz,"mode") ###
 Returns a point in space as a 3-vector. Output is scaled to fit in a unit cube.
@@ -142,7 +142,7 @@ Tangent of angle.
 ### uniform(sigma) ###
 Returns a random number in [0,sigma] with uniform distribution. See gaussian().
 
-* sigma – Scales the random value and determines dimensionality of the result. If sigma is a scalar, the result is a scalar. If sigma is a vector or matrix, the result has the same number of rows as sigma. Default sigma is 1.
+* sigma – Scales the random value and determines dimensionality of the result. If sigma is a scalar, the result is a scalar. If sigma is a matrix, the result is effectively sigma*u, where u is vector of uniform draws in [0,1]. If sigma is a vector, it is treated as the diagonal of a matrix. Default sigma is 1.
 
 ### video("filename",time,x,y,color,"mode") ###
 Reads a 2D pixel raster from an image sequence at the given time, and returns the value at the given location in the given color channel.
