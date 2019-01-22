@@ -16,7 +16,7 @@ Absolute value of a.
 Cosine of angle.
 
 ### draw{shape}("filename",x,y,...,"mode") ###
-Functions with the prefix "draw" produce 2D visualizations. Function calls which share the same filename write to the same image buffer. The current image is flushed to disk which $t advances, and the buffer is cleared to start the next visualization.
+Functions with the prefix "draw" produce 2D visualizations. Function calls which share the same filename write to the same image buffer. The current image is flushed to disk when $t advances, and the buffer is cleared to start the next visualization.
 
 * filename -- Format is determined by suffix. Video formats that support variable framerate will have the actual value of $t written in, possibly scaled to fit the format's preferred time base. Still image formats will result in either an image sequence or a single image. To produce an image sequence, you must embed the printf format string %i or its variants. Images will be numbered with integers starting from 0 ($t is effectively lost).
 
