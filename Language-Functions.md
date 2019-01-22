@@ -24,14 +24,15 @@ Functions with the prefix "draw" produce 2D visualizations. Function calls which
 
 * mode -- Optional configuration. Only needs to be specified on one function call per target filename.
   - "raw" -- Interpet x and y as integer pixel location.
-  - "clear={hex RBG value}" -- Initial color of image before shapes are drawn on it. Default is black (0x000000).
-  - "size={w}x{h}" -- Size of image in pixels. Default is 1024x1024. Note that for video formats, the size may be rounded up to the nearest multiple of 16 pixels.
+  - "clear={RGB}" -- Initial color of blank image, specified as an integer. Can be hexadecimal. Default is black (0x000000).
+  - "width={pixels}" -- Horizontal size of image in pixels. Default is 1024. Note that for video formats, the size may be rounded up to the nearest multiple of 16 pixels.
+  - "height={pixels}" -- Vertical size of image in pixels. Default is to match width, forming a square image.
 
 ### drawCircle("filename",x,y,radius,color,"mode") ###
 
 * radius -- Size of circle, scaled the same way as x. A value of 1 means radius (not diameter) is full width of image. If mode is "raw", then radius is in pixels. Default value is 0, which produces a single pixel.
 
-* color -- RGB value specified as an integer.
+* color -- RGB value specified as an integer. Can be hexadecimal.
 
 ### drawSegment("filename",x,y,x2,y2,width,color,"mode") ###
 
@@ -39,7 +40,7 @@ Functions with the prefix "draw" produce 2D visualizations. Function calls which
 
 * width -- Total thickness of line, scaled the same way as x. A value of 1 means full width of image. If mode is "raw", then width is in pixels.
 
-* color -- RGB value specified as an integer.
+* color -- RGB value specified as an integer. Can be hexadecimal.
 
 ### event(expression,delay,"trigger") ###
 Indicates that "expression" satisfied the "trigger" condition at a time "delay" seconds in the past. This function has two effects. It wakes the instance in which it appears, and returns 1 during the first cycle following the delivery of the event. Returns 0 in all subsequent cycles, until another event is received.
