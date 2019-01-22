@@ -15,6 +15,32 @@ Absolute value of a.
 ### cos(angle) ###
 Cosine of angle.
 
+### draw{shape}("filename",x,y,...,"mode") ###
+Functions with the prefix "draw" produce 2D visualizations. Function calls which share the same filename write to the same image buffer. The current image is flushed to disk which $t advances, and the buffer is cleared to start the next visualization.
+
+* filename -- Format is determined by suffix. Video formats that support variable framerate will have the actual value of $t written in, possibly scaled to fit the format's preferred time base. Still image formats will result in either an image sequence or a single image. To produce an image sequence, you must embed the printf format string %i or its variants. Images will be numbered with integers starting from 0 ($t is effectively lost).
+
+* x,y -- Coordinates for center of shape, with origin at upper-left. Both values are in [0,1].
+
+* mode -- Optional configuration. Only needs to be specified on one function call per target filename.
+  - "raw" -- Interpet x and y as integer pixel location.
+  - "clear={hex RBG value}" -- Initial color of image before shapes are drawn on it. Default is black (000000).
+  - "size={w}x{h}" -- Size of image in pixels. Default is 1024x1024. Note that for video formats, the size may be rounded up to the nearest multiple of 16 pixels.
+
+### drawCircle("filename",x,y,radius,color,"mode") ###
+
+* radius -- Size of circle, scaled the same way as x. A value of 1 means radius (not diameter) is full width of image. If mode is "raw", then radius is in pixels. Default value is 0, which produces a single pixel.
+
+* color -- RGB value specified as an integer.
+
+### drawSegment("filename",x,y,x2,y2,width,color,"mode") ###
+
+* x2,y2 -- Second endpoint of line segment.
+
+* width -- Total thickness of line, scaled the same way as x. A value of 1 means full width of image. If mode is "raw", then width is in pixels.
+
+* color -- RGB value specified as an integer.
+
 ### event(expression,delay,"trigger") ###
 Indicates that "expression" satisfied the "trigger" condition at a time "delay" seconds in the past. This function has two effects. It wakes the instance in which it appears, and returns 1 during the first cycle following the delivery of the event. Returns 0 in all subsequent cycles, until another event is received.
 
