@@ -24,7 +24,7 @@ Functions with the prefix "draw" produce 2D visualizations. Function calls which
 
 * mode -- Optional configuration. Only needs to be specified on one function call per target filename.
   - "raw" -- Interpet x and y as integer pixel location.
-  - "clear={hex RBG value}" -- Initial color of image before shapes are drawn on it. Default is black (000000).
+  - "clear={hex RBG value}" -- Initial color of image before shapes are drawn on it. Default is black (0x000000).
   - "size={w}x{h}" -- Size of image in pixels. Default is 1024x1024. Note that for video formats, the size may be rounded up to the nearest multiple of 16 pixels.
 
 ### drawCircle("filename",x,y,radius,color,"mode") ###
