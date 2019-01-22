@@ -28,7 +28,8 @@ Functions with the prefix "draw" produce 2D visualizations. Function calls which
   - "width={pixels}" -- Horizontal size of image in pixels. Default is 1024. Note that for video formats, the size may be rounded up to the nearest multiple of 16 pixels.
   - "height={pixels}" -- Vertical size of image in pixels. Default is to match width, forming a square image.
 
-### drawCircle("filename",x,y,radius,color,"mode") ###
+### drawDisc("filename",x,y,radius,color,"mode") ###
+Draws a filled circle, with no separate stroke for the border. Typical use is to indicate location and degree of activity.
 
 * radius -- Size of circle, scaled the same way as x. A value of 1 means radius (not diameter) is full width of image. If mode is "raw", then radius is in pixels. Default value is 0, which produces a single pixel.
 
