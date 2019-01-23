@@ -18,7 +18,7 @@ Cosine of angle.
 ### draw{shape}("filename",x,y,...,"mode") ###
 Functions with the prefix "draw" produce 2D visualizations. Function calls which share the same filename write to the same image buffer. The current image is flushed to disk when $t advances, and the buffer is cleared to start the next visualization.
 
-* filename -- Format is determined by suffix. Video formats that support variable framerate will have the actual value of $t written in, possibly scaled to fit the format's preferred time base. Still image formats will result in either an image sequence or a single image. To produce an image sequence, you must embed "%f" in the filename. In this case, images will be placed in a subdirectory named by the string up to %f. Files within the subdirectory will be prefixed with the integer frame number. This approach reduces clutter in the main job directory.
+* filename -- Format is determined by suffix. Video formats that support variable framerate will have the actual value of $t written in, possibly scaled to fit the format's preferred time base. Still image formats will result in a frame sequence, stored in a subdirectory with given name minus the suffix.
 
 * x,y -- Coordinates for center of shape, with origin at upper-left. Both values are in [0,1].
 
@@ -26,6 +26,7 @@ Functions with the prefix "draw" produce 2D visualizations. Function calls which
   - "raw" -- Interpet x and y as integer pixel location.
   - "clear={RGB}" -- Initial color of blank image, specified as an integer. Can be hexadecimal. Default is black (0x000000).
   - "size={width}x{height}" -- Size of image in pixels. If image is square, then height value may be omitted. Default is 1024. Note that for video formats, the size may be rounded up to the nearest multiple of 16 pixels.
+  - "single" -- Instead of an image sequence, output a single image that is the composite of relevant draw commands over the entire simulation.
 
 ### drawDisc("filename",x,y,radius,color,"mode") ###
 Draws a filled circle, with no separate stroke for the border. Typical use is to indicate location and degree of activity.
