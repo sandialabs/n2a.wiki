@@ -20,7 +20,7 @@ Functions with the prefix "draw" produce 2D visualizations. Function calls which
 
 * filename -- Format is determined by suffix. Video formats that support variable framerate will have the actual value of $t written in, possibly scaled to fit the format's preferred time base. Still image formats will result in a frame sequence, stored in a subdirectory with given name minus the suffix.
 
-* x,y -- Coordinates for center of shape, with origin at upper-left. Both values are in [0,1].
+* x,y -- Coordinates for center of shape, with origin at upper-left. Both values are in [0,1]. May also be specified by a single vector with at least two rows.
 
 * mode -- Optional configuration.
   - "raw" -- Interpet x and y as integer pixel location.
@@ -37,7 +37,7 @@ Draws a filled circle, with no separate stroke for the border. Typical use is to
 
 ### drawSegment("filename",x,y,x2,y2,width,color,"mode") ###
 
-* x2,y2 -- Second endpoint of line segment.
+* x2,y2 -- Second endpoint of line segment. May also be specified by a single vector with at least two rows.
 
 * width -- Total thickness of line, scaled the same way as x. A value of 1 means full width of image. If mode is "raw", then width is in pixels. Default value is 0, which produces a single pixel thickness.
 
