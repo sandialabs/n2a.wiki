@@ -13,7 +13,7 @@ This is an abuse of notation rather than a true function. The compiler will issu
 Absolute value of a.
 
 ### atan(y,x) ###
-Inverse of the tangent function. If two parameters are given, the resulting angle covers the entire circle. With only one parameter, the result is in the right half-cirle. If a vector is given, the first row will be treated as x and the second row as y.
+Inverse of the tangent function. If two parameters are given, the resulting angle can occur anywhere on the full circle. With only one parameter, the result is in the right half-cirle. If a vector is given, the first row will be treated as x and the second row as y.
 
 ### cos(angle) ###
 Cosine of angle.
