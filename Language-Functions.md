@@ -1,6 +1,6 @@
 All backends are expected to support these functions, though exceptions may exist in practice. If a backend does support a function listed here, then it must follow the given semantics exactly. Any function not listed here has arbitrary semantics defined by the backend, and is less likely to be portable.
 
-Most "three letter" functions have the same meaning as typically defined by the C standard library. The semantics of real-valued functions (that is, R->R) are extended to act as a visitor on the elements of matrix. Thus, exp(**A**) is the same as exp(_a_) for all elements _a_ of **A**, and the return value is another matrix with the processed elements.
+Most "three letter" functions have the same meaning as typically defined by the C standard library. The semantics of real-valued functions (that is, R->R) are extended to act as a visitor on the elements of matrix. Thus, cos(**A**) is the same as cos(_a_) for all elements _a_ of **A**, and the return value is another matrix with the processed elements. Exceptions to this rule are noted below.
 
 All angles are in radians.
 
@@ -11,6 +11,9 @@ This is an abuse of notation rather than a true function. The compiler will issu
 
 ### abs(a) ###
 Absolute value of a.
+
+### atan(y,x) ###
+Inverse of the tangent function. If two parameters are given, the resulting angle covers the entire circle. With only one parameter, the result is in the right half-cirle. If a vector is given, the first row will be treated as x and the second row as y.
 
 ### cos(angle) ###
 Cosine of angle.
@@ -59,7 +62,7 @@ A delay value of 0 means no simulation time should pass. If possible, the simula
   - "nonzero" -- An event is generated every cycle in which expression is nonzero, even if the value is not changing.
 
 ### exp(a) ###
-Raise the base of the natural logarithm to the power a, that is, e<sup>a</sup>.
+Raise the base of the natural logarithm to the power a, that is, e<sup>a</sup>. If the parameter is a matrix, then the result follows the usual definition of e<sup>**A**</sup>, rather than an elementwise application of exp().
 
 ### gaussian(sigma) ###
 Returns a random draw from a Gaussian distribution with mean 0 and variance sigma<sup>2</sup>. See uniform().
@@ -150,6 +153,9 @@ The reference implementation (Internal backend) aims for sparsity. Columns headi
 * mode -- If "raw", then the column parameter is an integer which specifies position rather than name. The first position after the time column is numbered 0, the second position is numbered 1, and so on. In raw mode, no header is emitted.
 
 The first parameter may be omitted. The last two parameters may also be omitted, though if mode is specified then column must also be specified. The simplest form is a single parameter: output(expression)
+
+### pow(a,b,"mode") ###
+Normally written as a^b, but this form allows the optional mode flag to specify a hint for fixed-point arithmetic. If a is a matrix, then the result follows the usual definition of matrix exponentiation, rather than an elementwise application of pow().
 
 ### round(a) ###
 Returns the integer closest to a, with ties going to the integer closest to positive infinity.
