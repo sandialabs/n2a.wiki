@@ -62,7 +62,7 @@ A delay value of 0 means no simulation time should pass. If possible, the simula
   - "nonzero" -- An event is generated every cycle in which expression is nonzero, even if the value is not changing.
 
 ### exp(a) ###
-Raise the base of the natural logarithm to the power a, that is, e<sup>a</sup>. If the parameter is a matrix, then the result follows the usual definition of e<sup>**A**</sup>, rather than an elementwise application of exp().
+Raise the base of the natural logarithm to the power a, that is, e<sup>a</sup>. If the parameter is a matrix, then the result is **P**e<sup>**L**</sup>**P**<sup>-1</sup>, where **A**=**PLP**<sup>-1</sup>, **L** is a diagonal matrix of the eigenvalues of **A**, and exp(_l_) is applied to the individual elements of **L**.
 
 ### gaussian(sigma) ###
 Returns a random draw from a Gaussian distribution with mean 0 and variance sigma<sup>2</sup>. See uniform().
@@ -155,7 +155,7 @@ The reference implementation (Internal backend) aims for sparsity. Columns headi
 The first parameter may be omitted. The last two parameters may also be omitted, though if mode is specified then column must also be specified. The simplest form is a single parameter: output(expression)
 
 ### pow(a,b,"mode") ###
-Normally written as a^b, but this form allows the optional mode flag to specify a hint for fixed-point arithmetic. If a is a matrix, then the result follows the usual definition of matrix exponentiation, rather than an elementwise application of pow().
+Normally written as a^b, but this form allows the optional mode flag to specify a hint for fixed-point arithmetic. If the first parameter is a matrix, then the result is **PL**<sup>b</sup>**P**<sup>-1</sup>, where **A**=**PLP**<sup>-1</sup>, **L** is a diagonal matrix of the eigenvalues of **A**, and pow(_l_,b) is applied to the individual elements of **L**.
 
 ### round(a) ###
 Returns the integer closest to a, with ties going to the integer closest to positive infinity.
