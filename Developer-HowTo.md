@@ -15,8 +15,8 @@ You need to install the following items:
   * [CDT](http://www.eclipse.org/cdt), only if you plan to work on the C-backend.
 
 After you set up Eclipse, prepare a workspace with the source code. The following instructions are merely one way to do this. (If you know Eclipse well enough to have a different preference, then you don't need these instructions!)
-  * Clone the repository by following the instructions on the [Source page](https://github.com/frothga/n2a).
-  * Download "externalLibs.zip" (a bundle of external dependencies) from the [latest release](https://github.com/frothga/n2a/releases) and expand it at the top-level of the n2a source tree.
+  * Clone the repository by following the instructions on the [Source page](https://github.com/frothga/n2a). This step requires a working set of git tools on your system.
+  * Download "externalLibs.zip" (a bundle of external dependencies) from the [latest release](https://github.com/frothga/n2a/releases) and expand it at the top-level of the n2a source tree. Assuming the top level is called "n2a", this should produce the directory n2a/N2A/lib, which contains several subdirectories, with containing one or more jar files.
   * In a command window, change directory to n2a/N2A and run javacc_regen.sh (Linux, Mac) or javacc_regen.bat (Windows).
   * Start Eclipse
   * Create a new workspace in the cloned directory (n2a).
