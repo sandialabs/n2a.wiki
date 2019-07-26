@@ -22,7 +22,7 @@ N2A does not have a concept of defined interfaces or private variables, so "expo
 
 ### Metadata Tags ###
 
-Metadata entries have the form name=value. Unless necessary for explanation, "value" is not written out for each tag. In a few cases, tags function as a boolean. Their very presence indicates that a certain condition is true, so no value is necessary. These are pointed out in the associated explanation.
+Metadata entries have the form name=value. In a few cases, tags function as a boolean. Their very presence indicates that a certain condition is true, so no value is necessary. These are pointed out in the associated explanation.
 
 * description -- Captures the text of the "description" XML attribute. In some cases, "note" or "notes" will also get exported to "description".
 * neuroLexID -- Captures XML attribute of same name in NeuroML files.
