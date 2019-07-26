@@ -35,7 +35,7 @@ The remaining tags appear under "backend.lems".
 * attachments -- Captures the LEMS Attachments element. Entries under this node take the form
   - name=partName,componentType -- "name" is the XML attribute identifying the attachment collection. "partName" is the N2A part id. "componentType" is the LEMS ComponentType id, only used if the export type is ambiguous.
   - name.min -- Captures the XML "min" attribute.
-  - name.max -- Captures the XML "min" attribute.
+  - name.max -- Captures the XML "max" attribute.
 * children -- Captures the LEMS Children element. Entries under this node take a form similar to attachments.
 * dimension -- The dimension of a variable when it is the target of a reduction (ie: has a "select" attribute).
 * expose=name -- Flags that this variable should have an associated exposure element. "name" is only specified if different than than variable name.
@@ -47,7 +47,7 @@ The remaining tags appear under "backend.lems".
 * port=direction -- Indicates that a variable functions as an event port. Direction can either be "in" or "out".
 * regime -- Flags a variable as the regime indicator. Only used when the variable itself can't be called "regime" (because some other variable already used that name).
 * reportFile -- Captures attribute of the LEMS Target element.
-* required -- Captures the "required" attribute on reductions. N2A notes the reduction in the child objects rather the variable that receives the reduction.
+* required -- Captures the "required" attribute on reductions. N2A notes the reduction in the child part (source of reduced values), while LEMS notes the reduction on the target variable itself.
 * requirement -- Captures the content of LEMS Requirement elements. Entries under this node have the form
   - name=(dimension) description
 * timesFile -- Captures attribute of the LEMS Target element.
