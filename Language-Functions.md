@@ -155,7 +155,7 @@ The reference implementation (Internal backend) aims for sparsity. Columns headi
 The first parameter may be omitted. The last two parameters may also be omitted, though if mode is specified then column must also be specified. The simplest form is a single parameter: output(expression)
 
 ### pow(a,b,"mode") ###
-Normally written as a^b, but this form allows the optional mode flag to specify a hint for fixed-point arithmetic. If the first parameter is a matrix, then the result is **PL**<sup>b</sup>**P**<sup>-1</sup>, where **A**=**PLP**<sup>-1</sup>, **L** is a diagonal matrix of the eigenvalues of **A**, and pow(_l_,b) is applied to the individual elements of **L**.
+Normally written as a^b, but this form allows the optional mode flag to specify a hint for fixed-point arithmetic. If the first parameter is a matrix **A**, where **A**=**PLP**<sup>-1</sup> and **L** is a diagonal matrix of the eigenvalues of **A**, then the result is **PL**<sup>b</sup>**P**<sup>-1</sup>, where **L**<sup>b</sup> is computed by applying pow(_l_,b) to the individual elements _l_ of **L**.
 
 ### round(a) ###
 Returns the integer closest to a, with ties going to the integer closest to positive infinity.
