@@ -154,11 +154,11 @@ The procedure for creating connections is:
 
     Generate all possible tuples of endpoints for connection C in which at least one endpoint is new
         Determine C.$xyz, the spatial position of the connection object itself
-        Filter each endpoint population A based on distance |C.$xyz - A.$project|
+        Filter each endpoint population A, using distance |C.$xyz - A.$project|
             Select $k nearest parts
             Select parts within $radius of projected position
-    For each tuple
-        For each endpoint instance A, if (connections of this type to A) >= A.$max, then stop iterating
+    For each generated tuple
+        For each endpoint instance A, if (connections of this type to A) >= A.$max, then skip remaining tuples that include A
         if $p > random draw with uniform distribution in [0,1)
             Create new instance of connection
 
