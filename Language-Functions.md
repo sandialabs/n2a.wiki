@@ -146,7 +146,7 @@ The reference implementation (Internal backend) aims for sparsity. Columns headi
 
 * filename -- Path to the file being written. If this parameter is "", or simply omitted, then output goes to standard-out.
 
-* expression -- Evaluated to a real number and printed in the specified column. Also returned as the result of this function. The expression must evaluate to a real number. In particular, strings and matrices are forbidden.
+* expression -- Evaluated to a real number and printed in the specified column. Also returned as the result of this function. The expression must evaluate to a real number. In particular, strings are forbidden. If a matrix is passed, then each of its elements is emitted as a separate column, with automatic name generation.
 
 * column -- String or number which names a column in the table. If two different calls use the same column name, they may or may not be folded into a single column, depending on the backend. If not specified, the associated column in the table gets an automatically-generated unique name based on part names and indices.
 
