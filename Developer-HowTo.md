@@ -23,7 +23,7 @@ After you set up Eclipse, prepare a workspace with the source code. The followin
   * Click File : Import
   * Click General > Existing Projects into Workspace
   * Select root directory n2a
-  * The N2A project should be check-marked. Click Finish.
+  * The N2A project should be check-marked. The UMF project should NOT be check-marked. (UMF is a holder for old code that needs to be updated.) Click Finish.
   * In Windows:Preferences:General:Content Types, select "Java Source File" and set Default Encoding to "UTF-8".
 
 To launch N2A: right-click on gov.sandia.n2a.Main.java and select Run As > Java Application. A new run configuration will be created, which can be subsequently accessed via the green play button in the toolbar.
