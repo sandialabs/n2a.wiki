@@ -4,7 +4,7 @@ Your first task is to prepare an environment on your computer where you can edit
 
 Your second task is to offer back the changes that you make. As with most open source projects, there are two ways to do this. Initially, you can offer changes via pull requests on github. We will commit the code to the repository for you. If you make a lot of contributions, you will be invited to join the project as a full member. This will enable you to commit changes directly.
 
-Keep in mind that code contributed to the project must be free of **all** intellectual property encumbrances. That means that there are no patent issues, that you have not copied it from someone else's work, and that you give the project full permission to publish it under any license.
+Keep in mind that code contributed to the project must be free from intellectual property encumbrances. That means that there are no patent issues, that you have not copied it from someone else's work, and that you give the project full permission to publish it under any license.
 
 ## Setting up a development environment ##
 
@@ -28,6 +28,13 @@ After you set up Eclipse, prepare a workspace with the source code. The followin
 
 To launch N2A: right-click on gov.sandia.n2a.Main.java and select Run As > Java Application. A new run configuration will be created, which can be subsequently accessed via the green play button in the toolbar.
 
+## Coding Style ##
+
+Any new code should follow our preferred Java formatting style. To prepare Eclipse:
+  * Select Window > Preferences > Java > Code Style > Formatter
+  * Import n2a/style-java.xml (and accept it as the style)
+
+If you work on the C Backend, then follow similar steps to import n2a/style-cpp.xml
 
 ## Building the distribution JAR ##
 
@@ -39,12 +46,3 @@ The first time you build the jar, and any time you update the base set of models
 Copy the resulting initialDB.zip file into N2A/src/gov/sandia/n2a/db and name the file simply "initialDB" (drop the .zip). In Eclipse, press F5 to refresh the db package.
 
 To construct the jar: right-click on the N2A project and select Export. Select Java/Runnable JAR File as the type and click Next. Launch configuration should be "Main - N2A" as created above. Library handling should be "Package required libraries into generated JAR". Don't worry about compilation warnings.
-
-
-## Coding Style ##
-
-Any new code should follow our preferred Java formatting style. To prepare Eclipse:
-  * Select Window > Preferences > Java > Code Style > Formatter
-  * Import n2a/style-java.xml (and accept it as the style)
-
-If you work on the C Backend, then follow similar steps to import n2a/style-cpp.xml
