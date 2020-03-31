@@ -43,6 +43,8 @@ The first time you build the jar, and any time you update the base set of models
     cd ~/n2a/repos
     zip ../initialDB base/models/* base/references/* local/models/* local/references/*
 
+Note that some Windows-based zip tools cannot handle Unicode characters in the file names. It is best to create this file using the Unix-based zip program.
+
 Copy the resulting initialDB.zip file into N2A/src/gov/sandia/n2a/db and name the file simply "initialDB" (drop the .zip). In Eclipse, press F5 to refresh the db package.
 
 To construct the jar: right-click on the N2A project and select Export. Select Java/Runnable JAR File as the type and click Next. Launch configuration should be "Main - N2A" as created above. Library handling should be "Package required libraries into generated JAR". Don't worry about compilation warnings.
