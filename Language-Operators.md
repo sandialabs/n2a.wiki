@@ -5,10 +5,10 @@
 |               |            | \[\]     | Matrix constants |
 |               |            | ()       | Override precedence; Access matrix elements |
 |               |            | '        | Derivative w.r.t. time |
-| Right to Left | 2          | -        | Unary minus (makes a negative number) |
+| Right to Left | 2          | ^        | Exponentiation |
+|               | 3          | -        | Unary minus (makes a negative number) |
 |               |            | !        | Logical NOT; Matrix inversion |
 |               |            | ~        | Matrix transpose |
-|               | 3          | ^        | Exponentiation |
 | Left to Right | 4          | \*       | Multiply    |
 |               |            | &        | Matrix elementwise multiply |
 |               |            | /        | Divide      |
