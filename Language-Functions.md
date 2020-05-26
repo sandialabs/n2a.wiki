@@ -144,13 +144,17 @@ Writes the value of expression to an output stream. Also returns the value of ex
 
 The reference implementation (Internal backend) aims for sparsity. Columns headings are output in the cycle they first appear, so there may be several headers in the output file. $t is automatically added as the first column, and its presence (rather than a numeral) indicates a header row. Previously emitted column headings will not be repeated. Other backends may have different behavior. In general, they should output a header row at some point during the run, and include a time indication as the first column.
 
-* filename -- Path to the file being written. If this parameter is "", or simply omitted, then output goes to standard-out.
+* filename -- Path to the file being written. If this parameter is "" or simply omitted, then output goes to standard-out.
 
-* expression -- Evaluated to a real number and printed in the specified column. Also returned as the result of this function. The expression must evaluate to a real number. In particular, strings are forbidden. If a matrix is passed, then each of its elements is emitted as a separate column, with automatic name generation.
+* expression -- Evaluated to a real number and printed in the specified column. Also returned as the result of this function. The expression must evaluate to a real number. In particular, strings are forbidden. If a matrix is passed, then each of its elements is emitted as a separate column, with (r,c) appended to the base column name.
 
-* column -- String or number which names a column in the table. If two different calls use the same column name, they may or may not be folded into a single column, depending on the backend. If not specified, the associated column in the table gets an automatically-generated unique name based on part names and indices.
+* column -- String or number which names a column in the table. If two different calls use the same column name, they may or may not be folded into a single column, depending on the backend. If "" or omitted, the associated column in the table gets an automatically-generated unique name based on part names and indices.
 
-* mode -- If "raw", then the column parameter is an integer which specifies position rather than name. The first position after the time column is numbered 0, the second position is numbered 1, and so on. In raw mode, no header is emitted.
+* mode
+  - "raw" -- The column parameter is an integer which specifies position rather than name. The first position after the time column is numbered 0, the second position is numbered 1, and so on. In raw mode, no header is emitted.
+  - "color=<value>" -- Value is an HTML-style color number. Passed as a hint to plotting software. The plotter is expected to set the line color for the current column.
+  - "scale=<value>" -- Value is a UCUM unit string. Must have to same base SI units as the column data. Passed as a hint to plotting software. The plotter is expected to re-scale the values in the current column, and perhaps print the unit next to the series label. A series label would typically have the form: ColumnName (unit).
+  - "timeScale=<value>" -- Value is a UCUM unit string. Must have seconds as the base unit. Passed as a hint to plotting software. The plotter is expected to re-scale the time associated with each data point, and perhaps print the units on time axis. This flag only needs to specified once for a given output file, as it affects the display of all the data.
 
 The first parameter may be omitted. The last two parameters may also be omitted, though if mode is specified then column must also be specified. The simplest form is a single parameter: output(expression)
 
