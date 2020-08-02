@@ -15,6 +15,9 @@ Absolute value of a.
 ### atan(y,x) ###
 Inverse of the tangent function. If two parameters are given, the resulting angle can occur anywhere on the full circle. With only one parameter, the result is in the right half-cirle. If a vector is given, the first row will be treated as x and the second row as y.
 
+### columns(A) ###
+Get the number of columns in matrix A. For matrices loaded from file, this value can also be found using matrix() with the "columns" mode flag.
+
 ### cos(angle) ###
 Cosine of angle.
 
@@ -163,6 +166,9 @@ Normally written as a^b, but this form allows the optional mode flag to specify 
 
 ### round(a) ###
 Returns the integer closest to a, with ties going to the integer closest to positive infinity.
+
+### rows(A) ###
+Get the number of rows in matrix A. For matrices loaded from file, this value can be found using matrix() with the "rows" mode flag.
 
 ### sgn(a) ###
 Signum of a. Specifically:
