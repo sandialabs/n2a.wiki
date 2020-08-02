@@ -18,12 +18,12 @@ Inverse of the tangent function. If two parameters are given, the resulting angl
 ### cos(angle) ###
 Cosine of angle.
 
-### draw{shape}("filename",x,y,...,"mode") ###
+### draw{shape}("filename",p,...,"mode") ###
 Functions with the prefix "draw" produce 2D visualizations. Function calls which share the same filename write to the same image buffer. The current image is flushed to disk when $t advances, and the buffer is cleared to start the next visualization.
 
 * filename -- Format is determined by suffix. Video formats that support variable framerate will have the actual value of $t written in, possibly scaled to fit the format's preferred time base. Still image formats will result in a frame sequence, stored in a subdirectory with given name minus the suffix.
 
-* x,y -- Coordinates for center of shape, with origin at upper-left. Both values are in [0,1]. May also be specified by a single vector with at least two rows.
+* p -- Coordinates for the shape, specified by a vector with at least two rows. Origin is at upper-left. The first coordinate is horizontal position, increasing to the right. The second coordinate is vertical position, increasing downward. Both values are in [0,1]. 
 
 * mode -- Optional configuration.
   - "raw" -- Interpet x and y as integer pixel location.
@@ -31,18 +31,18 @@ Functions with the prefix "draw" produce 2D visualizations. Function calls which
   - "size={width}x{height}" -- Size of image in pixels. If image is square, then height value may be omitted. Default is 1024. Note that for video formats, the size may be rounded up to the nearest multiple of 16 pixels.
   - "single" -- Instead of an image sequence, output a single image that is the composite of relevant draw commands over the entire simulation.
 
-### drawDisc("filename",x,y,radius,color,"mode") ###
+### drawDisc("filename",center,radius,color,"mode") ###
 Draws a filled circle, with no separate stroke for the border. Typical use is to indicate location and degree of activity.
 
-* radius -- Size of circle, scaled the same way as x. A value of 1 means radius (not diameter) is full width of image. If mode is "raw", then radius is in pixels. Default value is 0, which produces a single pixel.
+* radius -- Size of circle, scaled the same way as center. A value of 1 means radius (not diameter) is full width of image. If mode is "raw", then radius is in pixels. Default value is 0, which produces a single pixel.
 
 * color -- RGB value specified as an integer. Can be hexadecimal. Default value is white (0xFFFFFF).
 
-### drawSegment("filename",x,y,x2,y2,width,color,"mode") ###
+### drawSegment("filename",p1,p2,width,color,"mode") ###
 
-* x2,y2 -- Second endpoint of line segment. May also be specified by a single vector with at least two rows.
+* p1,p2 -- Start and end points for line segment.
 
-* width -- Total thickness of line, scaled the same way as x. A value of 1 means full width of image. If mode is "raw", then width is in pixels. Default value is 0, which produces a single pixel thickness.
+* width -- Total thickness of line, scaled the same way as p1 or p2. A value of 1 means full width of image. If mode is "raw", then width is in pixels. Default value is 0, which produces a single pixel thickness regardless of scaling mode.
 
 * color -- RGB value specified as an integer. Can be hexadecimal. Default is white (0xFFFFFF).
 
@@ -78,12 +78,12 @@ Returns a point in space as a 3-vector. Output is scaled to fit in a unit cube.
 
 In default mode, this function assumes you are tessellating a region of space by equal-sized blocks, and that each element is at the center of its block. Thus, grid($index,10) would produce x coordinates: 0.05,0.15,0.25...,0.95. (Without additional parameters, the y and z coordinate would both be 0.5.) You may multiply the output of grid() by a matrix or add an offset vector to obtain other patterns. If you wish to achieve a different ordering of the dimensions (for example z-major) then multiply by a permutation matrix.
 
-### image("filename",x,y,color,"mode") ###
+### image("filename",p,color,"mode") ###
 Reads a 2D pixel raster from the file, and returns the value at the given location in the given color channel.
 
 * filename -- The image file may be in a range of common formats. Each backend defines which formats it can support.
 
-* x,y -- Relative to upper-left corner, increasing downward and to the right. x is horizontal position and y is vertical position. Pixels are mapped to a unit square, such that x and y are both in [0,1]. The return value is interpolated between the nearest neighbors. Any access outside of [0,1] returns the nearest interpolated value along the edge of the image.
+* p -- Position to read, given as a vector with at least two rows. Relative to upper-left corner, increasing downward and to the right. The first coordinate is horizontal position, and second is vertical position. Pixels are mapped to a unit square, such that x and y are both in [0,1]. The return value is interpolated between the nearest neighbors. Any access outside of [0,1] returns the nearest interpolated value along the edge of the image.
 
 * color -- Specifies the color channel. May be string or an integer index.
 
@@ -96,7 +96,7 @@ Reads a 2D pixel raster from the file, and returns the value at the given locati
 
 * mode
   - "raw" -- Interpret x and y as integers in [0,width-1] and [0,height-1] respectively.
-  - "width" or "height" -- Return the number of pixels in the x or y directions, respectively. Parameters x and y are ignored, and may be omitted.
+  - "width" or "height" -- Return the number of pixels in the x or y directions, respectively. Parameter p is ignored, and may be omitted.
 
 ### input("filename",line,column,"mode") ###
 Retrieves a value from the named file, or from standard input (stdin) if filename is the empty string. This function is designed for streaming input, so it only reads the file in the forward direction. The stream must be formatted as a row of numbers separated by tab characters and terminated by the OS-specific combination of NL and CR characters. A column may be empty (a tab character may be followed immediately by another tab), in which case the effective value is 0.
@@ -182,14 +182,14 @@ Returns a random number in [0,sigma] with uniform distribution. See gaussian().
 
 * sigma – Scales the random value and determines dimensionality of the result. If sigma is a scalar, the result is a scalar. If sigma is a matrix, the result is effectively sigma*u, where u is vector of uniform draws in [0,1]. If sigma is a vector, it is treated as the diagonal of a matrix. Default sigma is 1.
 
-### video("filename",time,x,y,color,"mode") ###
+### video("filename",time,p,color,"mode") ###
 Reads a 2D pixel raster from an image sequence at the given time, and returns the value at the given location in the given color channel.
 
 * filename -- The video file may be in a range of common formats. Each backend defines which formats it can support.
 
 * time -- Based on presentation time stamps in the video file. The first frame is fixed at time 0, and all subsequent frames are relative to that. Given two subsequent frames A and B, with presentation time stamps a and b, frame A will be returned for the entire period [a,b).
 
-* x,y -- Relative to upper-left corner, increasing downward and to the right. x is horizontal position and y is vertical position. Pixels are mapped to a unit square, such that x and y are both in [0,1]. The return value is interpolated between the nearest neighbors. Any access outside of [0,1] returns the nearest interpolated value along the edge of the image.
+* p -- Position to read, given as a vector with at least two rows. Relative to upper-left corner, increasing downward and to the right. The first coordinate is horizontal position, and second is vertical position. Pixels are mapped to a unit square, such that x and y are both in [0,1]. The return value is interpolated between the nearest neighbors. Any access outside of [0,1] returns the nearest interpolated value along the edge of the image.
 
 * color -- Specifies the color channel. See image() function for details.
 
