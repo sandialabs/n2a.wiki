@@ -15,6 +15,9 @@ Absolute value of a.
 ### atan(y,x) ###
 Inverse of the tangent function. If two parameters are given, the resulting angle can occur anywhere on the full circle. With only one parameter, the result is in the right half-cirle. If a vector is given, the first row will be treated as x and the second row as y.
 
+### ceil(a) ###
+Returns the closest integer greater than or equal to a.
+
 ### columns(A) ###
 Get the number of columns in matrix A. For matrices loaded from file, this value can also be found using matrix() with the "columns" mode flag.
 
@@ -66,6 +69,9 @@ A delay value of 0 means no simulation time should pass. If possible, the simula
 
 ### exp(a) ###
 Raise the base of the natural logarithm to the power a, that is, e<sup>a</sup>. If the parameter is a matrix, then the result is **P**e<sup>**L**</sup>**P**<sup>-1</sup>, where **A**=**PLP**<sup>-1</sup>, **L** is a diagonal matrix of the eigenvalues of **A**, and exp(_l_) is applied to the individual elements of **L**.
+
+### floor(a) ###
+Returns the closest integer less than or equal to a.
 
 ### gaussian(sigma) ###
 Returns a random draw from a Gaussian distribution with mean 0 and variance sigma<sup>2</sup>. See uniform().
