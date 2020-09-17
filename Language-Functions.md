@@ -189,6 +189,9 @@ Sine of angle.
 ### tan(angle) ###
 Tangent of angle.
 
+### tanh(angle) ###
+Hyperbolic tangent of angle.
+
 ### uniform(sigma) ###
 Returns a random number in [0,sigma] with uniform distribution. See gaussian().
 
