@@ -12,7 +12,7 @@ This is an abuse of notation rather than a true function. The compiler will issu
 ### abs(a) ###
 Absolute value of a.
 
-### atan(y,x) ###
+### atan(a)<br/>atan(y,x) ###
 Inverse of the tangent function. If two parameters are given, the resulting angle can occur anywhere on the full circle. With only one parameter, the result is in the right half-cirle. If a vector is given, the first row will be treated as x and the second row as y.
 
 ### ceil(a) ###
@@ -23,6 +23,9 @@ Get the number of columns in matrix A. For matrices loaded from file, this value
 
 ### cos(angle) ###
 Cosine of angle.
+
+### delay(value,delta,default) ###
+Uses buffer to delay input value for the given delta. Outputs the default value until a delayed value becomes available. After that, the output remains at the last available value until another one arrives. Not the same as an exponential delay. Rather, this function uses storage proportional to the number of simulation steps spanned by delta, and returns exactly the same value as was input.
 
 ### draw{shape}("filename",p,...,"mode") ###
 Functions with the prefix "draw" produce 2D visualizations. Function calls which share the same filename write to the same image buffer. The current image is flushed to disk when $t advances, and the buffer is cleared to start the next visualization.
