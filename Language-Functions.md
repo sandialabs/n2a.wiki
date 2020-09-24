@@ -55,14 +55,14 @@ Draws a filled circle, with no separate stroke for the border. Typical use is to
 
 * color -- RGB value specified as an integer. Can be hexadecimal. Default is white (0xFFFFFF).
 
-### event(expression,delay,"trigger") ###
-Indicates that "expression" satisfied the "trigger" condition at a time "delay" seconds in the past. This function has two effects. It wakes the instance in which it appears, and returns 1 during the first cycle following the delivery of the event. Returns 0 in all subsequent cycles, until another event is received.
+### event(expression,delta,"trigger") ###
+Indicates that expression satisfied the trigger condition at a time delta seconds in the past. This function has two effects. It wakes the instance in which it appears, and returns 1 during the first cycle following the delivery of the event. Returns 0 in all subsequent cycles, until another event is received.
 
 * expression -- Typically a variable from a connected part, which we wish to monitor for some change. May also be a more complex expression. For example, it may compare a variable to a certain threshold value.
 
-* delay -- Number of seconds from when the expression triggers the event until it wakes this instance. Simulators should make best effort to wake the instance at the exact time, but the actual delivery of the event could be earlier or later than the requested delay. For example, a fixed-step simulator may quantize the delay to the nearest time step. Also note that in larger (cluster) computers, events may arrive out of order or even get lost in transit. Handling of anachronistic events is simulator specific.  
-Default if delay is unspecified is to process the event in the next regularly scheduled cycle for this part (no-care). You can also specify no-care with any negative number.  
-A delay value of 0 means no simulation time should pass. If possible, the simulator will insert a cycle 0 seconds after the current one.
+* delta -- Number of seconds from when the expression triggers the event until it wakes this instance. Simulators should make best effort to wake the instance at the exact time, but the actual delivery of the event could be earlier or later than the requested delta. For example, a fixed-step simulator may quantize delta to the nearest time step. Also note that in larger (cluster) computers, events may arrive out of order or even get lost in transit. Handling of anachronistic events is simulator specific.  
+Default if delta is unspecified is to process the event in the next regularly scheduled cycle for this part (no-care). You can also specify no-care with any negative number.  
+A delta value of 0 means no simulation time should pass. If possible, the simulator will insert a cycle 0 seconds after the current one.
 
 * trigger -- A string which indicates which kind of change to monitor for. Default is "rise".
   - "rise" -- Trigger an event when the value of expression changes from 0 to nonzero.
