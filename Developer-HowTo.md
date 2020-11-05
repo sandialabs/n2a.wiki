@@ -47,6 +47,6 @@ Note that some Windows-based zip tools cannot handle Unicode characters in the f
 
 Copy the resulting initialDB.zip file into N2A/src/gov/sandia/n2a/db and name the file simply "initialDB" (drop the .zip). In Eclipse, press F5 to refresh the db package.
 
-The NeuroML backend uses XML schema files (.xsd) from the LEMS and NeuroML distributions to determine order during export. The latest XSD for each of NeuroML and LEMS should be copied from their respective distributions and placed into N2A/src/gov/sandia/n2a/backend/neuroml. The software will work without these files, but the resulting XML may not be strictly correct.
+The NeuroML backend uses XML schema files (.xsd) from the LEMS and NeuroML distributions to determine order during export. The latest XSD for each of NeuroML and LEMS should be copied from their respective distributions and placed into N2A/src/gov/sandia/n2a/backend/neuroml. Note that the software can work without these files, but the resulting XML may not be strictly correct.
 
 To construct the jar: right-click on the N2A project and select Export. Select Java/Runnable JAR File as the type and click Next. Launch configuration should be "Main - N2A" as created above. Library handling should be "Package required libraries into generated JAR". Don't worry about compilation warnings.
