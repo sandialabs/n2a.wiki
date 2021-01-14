@@ -179,6 +179,9 @@ Returns the integer closest to a, with ties going to the integer closest to posi
 ### rows(A) ###
 Get the number of rows in matrix A. For matrices loaded from file, this value can be found using matrix() with the "rows" mode flag.
 
+### sat(a)<br/>sat(a,bound)<br/>sat(a,lower,upper) ###
+Saturation function. Equivalent to max(lower,min(upper,a)). When no additional parameters are given, lower=-1 and upper=1. When one additional parameter is given, lower=-bound and upper=bound.
+
 ### sgn(a) ###
 Signum of a. Specifically:
 
