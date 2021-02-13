@@ -192,6 +192,9 @@ Signum of a. Specifically:
 ### sin(angle) ###
 Sine of angle.
 
+### sumSquares(A) ###
+Equivalent to norm(A,2)^2, but omitting the idempotent square-root and square operations.
+
 ### tan(angle) ###
 Tangent of angle.
 
