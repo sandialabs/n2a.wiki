@@ -1,6 +1,6 @@
-This is an informal presentation of the Neurons to Algorithms (N2A) modeling language. It is intended to give users an understanding of the behavior they can expect from models they create.
+This page gives an informal presentation of the Neurons to Algorithms (N2A) modeling language. It is intended to give users an understanding of the behavior they can expect from models they create.
 
-Reference pages:
+The introduction starts in the next section. For your convenience, here are a few links to more detailed information that you can refer back to after completing the introduction.
 - [Types](Language%20Types)
 - [Operators](Language%20Operators)
 - [Special variables](Language%20Special%20Variables)
@@ -46,7 +46,7 @@ The simulator determines how much time has transpired since the last evaluation.
 
 ## Multiline Equations ##
 
-The rule is "one variable, one equation". During a given update cycle, only one equation in a given equation set can change a variable.
+The rule is "one variable, one equation". During a given update cycle, only one equation in a given part instance can change a variable. However, multiple instances from multiple part types can write the same variable in a given cycle.
 
 **Combining Operator** – A connection modifies values within the parts it connects. This implies that a variable may be modified by more than one equation set during a given update cycle. The connection may simply assign a value, but since all evaluation is unordered this may or may not be the final value of the variable. Alternately, the connection could add some amount to an accumulated value using the append operator "=+". Any variable touched by an append operator becomes a sum. A sum is set to 0 at the start of an update cycle and accumulates value from all equations that address it. Note in particular that the meaning of =+ is different from += in C-like programming languages. It _cannot_ be used as a shortcut for "a = a + b"!
 
@@ -82,13 +82,13 @@ Another use of @ is to evaluate equations at specific places or times in the sim
     c = 5 @ $init
     c = 10 @ $init && $xyz == [2;1;0]
 
-**Temporaries** – It is sometimes useful to define values that are not part of the state of a part. That is, you do not want to consume memory storing the value between updates. Instead you want to calculate each time for use in other expressions. Using the temporary assignment operator "=:" keeps a variable out of the part’s state. Example:
+**Temporaries** – It is sometimes useful to define values that are not part of the state of a part. That is, you do not want to consume memory storing the value between updates. Instead you want to calculate it each time for use in other expressions. Using the temporary assignment operator "=:" keeps a variable out of the part’s state. Example:
 
     a =: b + c
     e =  a + d  // equivalent to b + c + d
     g =  a + f  // equivalent to b + c + f
 
-Temporaries are evaluated only when they are referenced by other equations. A temporary is only evaluated once per cycle, and the value is not stored between cycles. Temporaries must not form a cyclic dependency. Parts may not reference temporaries in other parts.
+Temporaries can be thought of as local variables in an update function. They are evaluated only when they are referenced by other equations. A temporary is only evaluated once per cycle, and the value is not stored between cycles. Temporaries must not form a cyclic dependency among themselves, but they may have cyclic dependencies with state variables. Parts may not reference temporaries in other parts.
 
 A simulator backend should automatically find sub-expressions within the equation set and factor them out to minimize computation. Thus it is not necessary to identify temporaries solely for the sake of optimization.
 
