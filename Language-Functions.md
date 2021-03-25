@@ -90,12 +90,10 @@ Returns a point in space as a 3-vector. Output is scaled to fit in a unit cube.
 
 In default mode, this function assumes you are tessellating a region of space by equal-sized blocks, and that each element is at the center of its block. Thus, grid($index,10) would produce x coordinates: 0.05,0.15,0.25...,0.95. (Without additional parameters, the y and z coordinate would both be 0.5.) You may multiply the output of grid() by a matrix or add an offset vector to obtain other patterns. If you wish to achieve a different ordering of the dimensions (for example z-major) then multiply by a permutation matrix.
 
-### image("filename",p,color,"mode") ###
-Reads a 2D pixel raster from the file, and returns the value at the given location in the given color channel.
+### image("filename",color,time) ###
+Reads a 2D pixel raster from the file, and returns a matrix of the given color channel. Note that some video formats allow the number of pixels to vary between frames.
 
-* filename -- The image file may be in a range of common formats. Each backend defines which formats it can support.
-
-* p -- Position to read, given as a vector with at least two rows. Relative to upper-left corner, increasing downward and to the right. The first coordinate is horizontal position, and second is vertical position. Pixels are mapped to a unit square, such that x and y are both in [0,1]. The return value is interpolated between the nearest neighbors. Any access outside of [0,1] returns the nearest interpolated value along the edge of the image.
+* filename -- The image or video file may be one of several common formats. Each backend defines which formats it can support.
 
 * color -- Specifies the color channel. May be string or an integer index.
 
@@ -106,9 +104,7 @@ Reads a 2D pixel raster from the file, and returns the value at the given locati
     + "X", "Y", "Z" -- CIE XYZ space.
     + "H", "S", "V" -- Hue, saturation, value.
 
-* mode
-  - "raw" -- Interpret x and y as integers in [0,width-1] and [0,height-1] respectively.
-  - "width" or "height" -- Return the number of pixels in the x or y directions, respectively. Parameter p is ignored, and may be omitted.
+* time -- In seconds, based on presentation time stamps in the video file. The first frame is fixed at time 0, and all subsequent frames are relative to that. Given two subsequent frames A and B, with presentation time stamps a and b, frame A will be returned for the entire period [a,b). This field is only used for video files.
 
 ### input("filename",line,column,"mode") ###
 Retrieves a value from the named file, or from standard input (stdin) if filename is the empty string. This function is designed for streaming input, so it only reads the file in the forward direction. The stream must be formatted as a row of numbers separated by tab characters and terminated by the OS-specific combination of NL and CR characters. A column may be empty (a tab character may be followed immediately by another tab), in which case the effective value is 0.
@@ -205,18 +201,3 @@ Hyperbolic tangent of angle.
 Returns a random number in [0,sigma] with uniform distribution. See gaussian().
 
 * sigma – Scales the random value and determines dimensionality of the result. If sigma is a scalar, the result is a scalar. If sigma is a matrix, the result is effectively sigma*u, where u is vector of uniform draws in [0,1]. If sigma is a vector, it is treated as the diagonal of a matrix. Default sigma is 1.
-
-### video("filename",time,p,color,"mode") ###
-Reads a 2D pixel raster from an image sequence at the given time, and returns the value at the given location in the given color channel.
-
-* filename -- The video file may be in a range of common formats. Each backend defines which formats it can support.
-
-* time -- Based on presentation time stamps in the video file. The first frame is fixed at time 0, and all subsequent frames are relative to that. Given two subsequent frames A and B, with presentation time stamps a and b, frame A will be returned for the entire period [a,b).
-
-* p -- Position to read, given as a vector with at least two rows. Relative to upper-left corner, increasing downward and to the right. The first coordinate is horizontal position, and second is vertical position. Pixels are mapped to a unit square, such that x and y are both in [0,1]. The return value is interpolated between the nearest neighbors. Any access outside of [0,1] returns the nearest interpolated value along the edge of the image.
-
-* color -- Specifies the color channel. See image() function for details.
-
-* mode
-  - "raw" -- Interpret x and y as integers in [0,width-1] and [0,height-1] respectively.
-  - "width" or "height" -- Returns the current number of pixels along the x or y directions, respectively. Note that some video formats allow the frame size to vary, though it is uncommon in practice. Ignores the x, y and color parameters, which may be omitted.
