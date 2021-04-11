@@ -19,7 +19,7 @@ Parts may be composed into other parts, and they may form inheritance hierarchie
 
 A set of equations defines a part, and that is the full extent of the N2A language. Every statement has the same basic form:
 
-    <variable> = <expression> @ <condition> // <comment>
+    <variable> = <expression> @ <condition> # <comment>
 
 For example:
 
@@ -29,9 +29,9 @@ This equation brings the state variable "a" into existence, and describes how it
 
 Equations may be of roughly three basic types. A constant is known before execution starts and never changes. A regular variable receives its value from the expression, and generally changes during the simulation. A differential equation is like a regular variable, but implicitly creates an integrated value as well. Differential equations are always with respect to time. Example:
 
-    a = 10      // constant a
-    b = a * v   // variable b
-    v' = c * g  // differential equation v', which implicitly creates integrated value v
+    a = 10      # constant a
+    b = a * v   # variable b
+    v' = c * g  # differential equation v', which implicitly creates integrated value v
 
 An equation set describes how the state of a part changes at a given instant in time. All equations are evaluated at the same moment, in parallel. This implies that there is no ordering among the equations. One equation cannot build on the results of another at that instant in time. For example:
 
@@ -68,27 +68,27 @@ The expression after the @ is evaluated for each line that defines the same vari
 The reserved variable $init is set to 1 when a part is instantiated, and becomes 0 after its equation set is first evaluated. This allows initial values to be expressed as part of the equation set. Example:
 
     V’ = g / C
-    V  = -72  @ $init  // V is integrated V’, except on first cycle
+    V  = -72  @ $init  # V is integrated V’, except on first cycle
 
 Another use of @ is to evaluate equations at specific places or times in the simulation. This can provide a simple way to create input patterns. Examples:
 
-    // Note: $t is current simulated time
-    a = 10 @ 0.9 < $t && $t < 1  // only during a certain period
-    b = 5  @ $xyz == [5;5;0]     // only at a certain place
+    # Note: $t is current simulated time
+    a = 10 @ 0.9 < $t && $t < 1  # only during a certain period
+    b = 5  @ $xyz == [5;5;0]     # only at a certain place
 
-    // Initialize c to 5, except at one place in the population.
-    // The first line is treated as the default during init,
-    // so the second line is given precedence.
+    # Initialize c to 5, except at one place in the population.
+    # The first line is treated as the default during init,
+    # so the second line is given precedence.
     c = 5 @ $init
     c = 10 @ $init && $xyz == [2;1;0]
 
-**Temporaries** – It is sometimes useful to define values that are not part of the state of a part. That is, you do not want to consume memory storing the value between updates. Instead you want to calculate it each time for use in other expressions. Using the temporary assignment operator "=:" keeps a variable out of the part’s state. Example:
+**Temporaries** – It is sometimes useful to define values that are not held in the state of a part. That is, you do not want to consume memory storing the value between updates. Instead you want to calculate it each time for use in other expressions. Using the temporary assignment operator "=:" keeps a variable out of the part’s state. Example:
 
     a =: b + c
-    e =  a + d  // equivalent to b + c + d
-    g =  a + f  // equivalent to b + c + f
+    e =  a + d  # equivalent to b + c + d
+    g =  a + f  # equivalent to b + c + f
 
-Temporaries can be thought of as local variables in an update function. They are evaluated only when they are referenced by other equations. A temporary is only evaluated once per cycle, and the value is not stored between cycles. Temporaries must not form a cyclic dependency among themselves, but they may have cyclic dependencies with state variables. Parts may not reference temporaries in other parts.
+Temporaries can be thought of as local variables in an update function. They are evaluated only when they are referenced by other equations. A temporary is only evaluated once per cycle, and the value is not stored between cycles. Temporaries must not form a cyclic dependency among themselves, but they may have cyclic dependencies with state variables. Temporaries are not visible outside the local equation set, so other parts cannot reference them.
 
 A simulator backend should automatically find sub-expressions within the equation set and factor them out to minimize computation. Thus it is not necessary to identify temporaries solely for the sake of optimization.
 
@@ -99,7 +99,7 @@ A model may incorporate other models. When it does so, all the equations from th
 
 When a model is _inherited_, all its equations are appended to the child model directly. If a variable is defined in both the parent and the child, then the child equation overrides the parent. If multiple models are inherited that define the same variable, and the child does not otherwise override it, the first parent to define the equation dominates. In the case of triangle inheritance (where C inherits from A and from B, both of which inherit from P), the equations from P will appear only once in C.
 
-A model may have sub-parts, each of which can define a distinct population at run-time. Each sub-part lives in a separate namespace under the containing model. (See the model "Example Hodgkin-Huxley Cable" that comes with the software.) A sub-part may itself inherit from other models. Since these add only to the sub-part, this is called _inclusion_.
+A model may have sub-parts, each of which can define a distinct population at run-time. Each sub-part lives in a separate namespace under the containing model. (See the model "Example Hodgkin-Huxley Cable" that comes with the software.) A sub-part may itself inherit from other models. Since these append equations only to the sub-part, this is called _inclusion_.
 
 If a sub-part references a variable but does not define it, then the containing part must provide it. The simulator will attempt to resolve a name in the local namespace first. If that fails, it will search in the containing namespace, and on up the hierarchy until the name is found.
 
@@ -107,14 +107,20 @@ In some cases, a variable may be defined in both the included set and the contai
 
 A model can override one or all the conditional equations associated with a given variable in a part that is inherited or included. Example
 
-    // In model "Bob":
+    # In model "Bob":
     sgn =  1 @ x > 0
     sgn = -1 @ x < 0
     sgn = 0
 
-    // In model "Sue":
+    # In model "Sue":
     $inherit=Bob
-    sgn = 22 @ x > 0  // replaces sgn = 1 @ x > 0
+    sgn = 22 @ x > 0
+
+    # Sue's effective equation set after applying inheritance
+    $inherit=Bob
+    sgn = 22 @ x > 0  # override
+    sgn = -1 @ x < 0
+    sgn = 0
 
 Inheritance and inclusion make the construction of large models easy. The N2A software comes bundled with "Example Hodgkin-Huxley Cable", which illustrates these concepts. "Cell Hodgkin-Huxley" functions as both a point neuron and a Hodgkin-Huxley (HH) compartment. It inherits the base model "Compartment", which defines passive compartment equations. HH then includes two ion channels to give full dynamics. The example cable model includes the HH compartment and a voltage-coupling connection to make a complete model.
 
@@ -142,7 +148,7 @@ The time-sequence for a simulation is:
 
 The detailed procedure for generating new instances in a population is:
 
-    For i = (previous value of $n) to (new value of $n-1)
+    for i = (previous value of $n) to (new value of $n-1)
         Create a new instance of the part
         Set all variables and implicit integrands to zero
         Assign $index from pool of available numbers, else set $index = i
@@ -162,8 +168,8 @@ The procedure for creating connections is:
         if $p > random draw with uniform distribution in [0,1)
             Create new instance of connection
 
-Parts of the above procedure repeat as necessary until every A has connections >= A.$min.
+The procedure repeats as necessary until every A has connections >= A.$min.
 
 Sometimes a population connects to itself. This raises the question of whether an individual instance can connect to itself (an autapse), or only to its neighbors. To test whether both ends of a connection are the same instance, compare their aliases. For example:
 
-    $p = A != B  // only true if A and B refer to different instances
+    $p = A != B  # only true if A and B refer to different instances
