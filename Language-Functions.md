@@ -27,6 +27,10 @@ Cosine of angle.
 ### delay(value,delta,default) ###
 Uses a buffer to delay input value for delta seconds. Outputs the default value until a delayed value becomes available. After that, the output remains at the last available value until another one arrives. Not the same as an exponential delay. Rather, this function uses storage proportional to the number of simulation steps spanned by delta, and returns exactly the same value as was input.
 
+If no default is specified, then output is zero until first value becomes available.
+
+If no delta is specified, then this function delays the value by one simulation cycle. If this is the final operation before assigning to a variable, then it will try to use the simulator's usual double-buffering mechanism rather than setting up a separate buffer.
+
 ### draw{shape}("filename",p,...,"mode") ###
 Functions with the prefix "draw" produce 2D visualizations. Function calls which share the same filename write to the same image buffer. The current image is flushed to disk when $t advances, and the buffer is cleared to start the next visualization.
 
