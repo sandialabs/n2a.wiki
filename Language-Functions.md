@@ -25,7 +25,7 @@ Get the number of columns in matrix A. For matrices loaded from file, this value
 Cosine of angle.
 
 ### delay(value,delta,default) ###
-Uses buffer to delay input value for the given delta. Outputs the default value until a delayed value becomes available. After that, the output remains at the last available value until another one arrives. Not the same as an exponential delay. Rather, this function uses storage proportional to the number of simulation steps spanned by delta, and returns exactly the same value as was input.
+Uses a buffer to delay input value for delta seconds. Outputs the default value until a delayed value becomes available. After that, the output remains at the last available value until another one arrives. Not the same as an exponential delay. Rather, this function uses storage proportional to the number of simulation steps spanned by delta, and returns exactly the same value as was input.
 
 ### draw{shape}("filename",p,...,"mode") ###
 Functions with the prefix "draw" produce 2D visualizations. Function calls which share the same filename write to the same image buffer. The current image is flushed to disk when $t advances, and the buffer is cleared to start the next visualization.
