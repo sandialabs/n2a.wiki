@@ -29,7 +29,19 @@ Uses a buffer to delay input value for delta seconds. Outputs the default value 
 
 If no default is specified, then output is zero until first value becomes available.
 
-If no delta is specified, then this function delays the value by one simulation cycle. If this is the final operation before assigning to a variable, then it will try to use the simulator's buffering mechanism rather than setting up a separate buffer.
+If no delta is specified, then this function returns the value immediately. This will prevent a one-step delay from being optimized away by the compiler. For example:
+
+    A = B
+    C = A + 1
+
+gets optimized to
+
+    C = B + 1
+
+However, if your intention is to introduce one simulation cycle of delay in the value of B, then you can write:
+
+    A = delay(B)
+    C = A + 1
 
 ### draw{shape}("filename",p,...,"mode") ###
 Functions with the prefix "draw" produce 2D visualizations. Function calls which share the same filename write to the same image buffer. The current image is flushed to disk when $t advances, and the buffer is cleared to start the next visualization.
