@@ -95,7 +95,7 @@ Returns the closest integer less than or equal to a.
 ### gaussian(sigma) ###
 Returns a random draw from a Gaussian distribution with mean 0 and variance sigma<sup>2</sup>. See uniform().
 
-* sigma – Scales the random value and determines dimensionality of the result. If sigma is a scalar, the result is a scalar. If sigma is a matrix, the result is effectively sigma*g, where g is vector of Gaussian draws with variance 1. Notice that sigma is **not** the covariance of the distribution. If sigma is a vector, it is treated as the diagonal of a matrix. Default sigma is 1.
+* sigma – Scales the random value and determines dimensionality of the result. If sigma is a scalar, the result is a scalar. If sigma is a matrix, the result is effectively sigma*g, where g is vector of Gaussian draws with variance 1. If sigma is a vector, it is treated as the diagonal of a matrix. Default sigma is 1.<br>Notice that sigma is **not** the covariance of the distribution, but rather the square-root of the covariance.
 
 ### grid(i,nx,ny,nz,"mode") ###
 Returns a point in space as a 3-vector. Output is scaled to fit in a unit cube.
