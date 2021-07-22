@@ -185,6 +185,19 @@ The first parameter may be omitted. The last two parameters may also be omitted,
 ### pow(a,b,"mode") ###
 Normally written as a^b, but this form allows the optional mode flag to specify a hint for fixed-point arithmetic. If the first parameter is a matrix **A**, where **A**=**PLP**<sup>-1</sup> and **L** is a diagonal matrix of the eigenvalues of **A**, then the result is **PL**<sup>b</sup>**P**<sup>-1</sup>, where **L**<sup>b</sup> is computed by applying pow(_l_,b) to the individual elements _l_ of **L**.
 
+### pulse(t,width,period,rise,fall) ###
+Outputs square-wave, sawtooth or triangular patterns over time. The shape is configurable. Each pulse follows this pattern: rise, top, fall, bottom. The wave starts at 0 and rises to 1 in a straight line over some amount time, possibly zero time. Then the wave stays at 1 for a time. Next it falls back to 0, and finally remains at 0 until the next pulse starts. 
+
+* t = Time value within context of the pulse function. Time 0 is the start of the pulse. Negative values produce 0 as output.
+
+* width = Duration of the top portion of the wave.
+
+* period = Time between start of each pulse. Zero means the pulse is one-shot (no repeat). For larger values, a new pulse starts at each time period*n, where n is a positive integer.
+
+* rise = Duration of rise from 0 to 1.
+
+* fall = Duration of drop from 1 to 0.
+
 ### round(a) ###
 Returns the integer closest to a, with ties going to the integer closest to positive infinity.
 
