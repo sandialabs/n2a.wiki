@@ -15,16 +15,18 @@ You need to install the following items:
   * [CDT](http://www.eclipse.org/cdt), only if you plan to work on the C-backend.
 
 After you set up Eclipse, prepare a workspace with the source code. The following instructions are merely one way to do this. (If you know Eclipse well enough to have a different preference, then you don't need these instructions!)
-  * Clone the repository by following the instructions on the [Source page](https://github.com/frothga/n2a). This step requires a working set of git tools on your system.
-  * Download "externalLibs.zip" (a bundle of external dependencies) from the [latest release](https://github.com/frothga/n2a/releases) and expand it at the top-level of the n2a source tree. Assuming the top level is called "n2a", this should produce the directory n2a/N2A/lib, which contains several subdirectories, each containing one or more jar files. We keep "externalLibs.zip" associated with the most recent release in sync with the current development tip in Git. This means it may be more current that the tag associated with that release. If you later do a pull and library dependencies break, try downloading and applying this file again.
-  * Generate the language parser -- In a command window, change directory to n2a/N2A and run javacc_regen.sh (Linux, Mac) or javacc_regen.bat (Windows). For this to work, the java executable must be on your current path.
+  * Clone the repository by following the instructions on the [Source page](https://github.com/frothga/n2a). This step requires a working set of git tools on your system. In the following, this source directory will be called "n2a".
   * Start Eclipse
   * Create a new workspace in the cloned directory (n2a).
   * Click File : Import
   * Click General > Existing Projects into Workspace
   * Select root directory n2a
-  * The N2A project should be check-marked. The UMF project should NOT be check-marked. (UMF is a holder for old code that needs to be updated.) Click Finish.
+  * The N2A project should be check-marked. Click Finish.
   * In Windows:Preferences:General:Content Types, select "Java Source File" and set Default Encoding to "UTF-8".
+
+The language parser files must be generated before the project can be built. (Work is in progress to automate this in Maven, but that is not ready yet.)
+  * Check out [JavaCC](https://github.com/javacc/javacc), build the executable jar, and place a copy in the source directory: n2a/N2A/javacc.jar
+  * In a command window, change directory to n2a/N2A and run javacc_regen.sh (Linux, Mac) or javacc_regen.bat (Windows). For this to work, the java executable must be on your current path.
 
 To launch N2A: right-click on gov.sandia.n2a.Main.java and select Run As > Java Application. A new run configuration will be created, which can be subsequently accessed via the green play button in the toolbar.
 
