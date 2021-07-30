@@ -51,4 +51,4 @@ Copy the resulting initialDB.zip file into N2A/src/gov/sandia/n2a/db. In Eclipse
 
 The LEMS backend uses XML schema files (.xsd) from the LEMS and NeuroML distributions to determine order during export. The latest XSD for each of NeuroML and LEMS should be copied from their respective distributions and placed into N2A/src/gov/sandia/n2a/backend/neuroml. Note that the software can work without these files, but the resulting XML may not be strictly correct.
 
-To construct the jar: right-click on the N2A project and select Export. Select Java/Runnable JAR File as the type and click Next. Launch configuration should be "Main - N2A" as created above. Library handling should be "Package required libraries into generated JAR". Don't worry about compilation warnings.
+To construct the jar: right-click on pom.xml and select Run As : Maven build. Enter "package" as the goal. The resulting jar will appear in n2a/target/N2A-{version}.jar.
