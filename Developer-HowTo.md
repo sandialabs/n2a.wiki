@@ -18,17 +18,15 @@ After you set up Eclipse, prepare a workspace with the source code. The followin
   * Clone the repository by following the instructions on the [Source page](https://github.com/frothga/n2a). This step requires a working set of git tools on your system. In the following, this source directory will be called "n2a".
   * Start Eclipse
   * Create a new workspace in the cloned directory (n2a).
-  * Click File : Import
+  * Click File > Import
   * Click General > Existing Projects into Workspace
   * Select root directory n2a
   * The N2A project should be check-marked. Click Finish.
   * In Windows:Preferences:General:Content Types, select "Java Source File" and set Default Encoding to "UTF-8".
 
-The language parser files must be generated before the project can be built. (Work is in progress to automate this in Maven, but that is not ready yet.)
-  * Check out [JavaCC](https://github.com/javacc/javacc), build the executable jar, and place a copy in the source directory: n2a/N2A/javacc.jar
-  * In a command window, change directory to n2a/N2A and run javacc_regen.sh (Linux, Mac) or javacc_regen.bat (Windows). For this to work, the java executable must be on your current path.
+The language parser files must be generated before Eclipse can build the project. Right-click on pom.xml and select Run As > Maven generate-sources.
 
-To launch N2A: right-click on gov.sandia.n2a.Main.java and select Run As > Java Application. A new run configuration will be created, which can be subsequently accessed via the green play button in the toolbar.
+To launch N2A, right-click on gov.sandia.n2a.Main.java and select Run As > Java Application. A new run configuration will be created, which can be subsequently accessed via the green play button in the toolbar.
 
 ## Coding Style ##
 
@@ -51,4 +49,4 @@ Copy the resulting initialDB.zip file into N2A/src/gov/sandia/n2a/db. In Eclipse
 
 The LEMS backend uses XML schema files (.xsd) from the LEMS and NeuroML distributions to determine order during export. The latest XSD for each of NeuroML and LEMS should be copied from their respective distributions and placed into N2A/src/gov/sandia/n2a/backend/neuroml. Note that the software can work without these files, but the resulting XML may not be strictly correct.
 
-To construct the jar: right-click on pom.xml and select Run As : Maven build. Enter "package" as the goal. The resulting jar will appear in n2a/target/N2A-{version}.jar.
+To construct the jar, right-click on pom.xml and select Run As > Maven build. Enter "package" as the goal. The resulting jar will appear in n2a/target/N2A-{version}.jar.
