@@ -11,7 +11,8 @@ Keep in mind that code contributed to the project must be free from intellectual
 You need to install the following items:
   * A recent [Java Development Kit](http://www.oracle.com/technetwork/java/javase/downloads/index.html) (JDK).
   * [Eclipse development platform](http://www.eclipse.org). Pick the standard edition. If you are using a Linux distro that has a good package management system, you can use that to install instead.
-  * [Git plug-in](http://marketplace.eclipse.org/content/egit-git-team-provider), only if not included in the Eclipse edition you just installed.
+  * [Git plugin](http://marketplace.eclipse.org/content/egit-git-team-provider), only if not included in the Eclipse edition you just installed.
+  * [Maven plugin](https://marketplace.eclipse.org/content/eclipse-m2e-maven-support-eclipse-ide), only if not included in the Eclipse edition you just installed.
   * [CDT](http://www.eclipse.org/cdt), only if you plan to work on the C-backend.
 
 After you set up Eclipse, prepare a workspace with the source code. The following instructions are merely one way to do this. (If you know Eclipse well enough to have a different preference, then you don't need these instructions!)
@@ -21,7 +22,7 @@ After you set up Eclipse, prepare a workspace with the source code. The followin
   * Click File > Import
   * Click General > Existing Projects into Workspace
   * Select root directory n2a
-  * The N2A project should be check-marked. Click Finish.
+  * The N2A project should be check-marked. Plugin projects may also be check-marked. Click Finish.
   * In Windows:Preferences:General:Content Types, select "Java Source File" and set Default Encoding to "UTF-8".
 
 The language parser files must be generated before Eclipse can build the project. Right-click on pom.xml and select Run As > Maven generate-sources.
