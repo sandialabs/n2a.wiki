@@ -127,11 +127,10 @@ Retrieves a value from the named file, or from standard input (stdin) if filenam
 
 * line -- indicates number of line terminations (CR/NL combinations) that must precede the current row of data. It starts at zero and increases monotonically. Passing a number less than or equal to the previous value retrieves the same line from the file (no movement). Passing a number greater than the previous value cause the system to read forward until the requested line is received. In general, the passed value will be truncated to the integer less than or equal to it. If you wish to retrieve a new line per time step of the simulation, pass round($t/$t').
 
-* column -- indicates position within the row of data.  Access outside [0,columns-1] will return the first or last column, respectively. If there are no columns (or file could not be opened), return value is 0. The column position may also be specified with a string, in which case the system will try to match the name to parsed column headers. If this fails, the return value is 0.
+* column -- indicates position within the row of data. Must be in [0, columns-1]. If omitted or less than 0, the return value is a vector. If greater than columns-1, the last column will be returned. If there are no columns (or file could not be opened), return value is 0. The column position may also be specified with a string, in which case the system will try to match the name to parsed column headers. If this fails, the return value is 0.
 
-* mode -- A quoted string containing a comma-separated list of mode flags. For example, two modes may be combined as in "columns,time".
-  - "time" -- causes the line parameter to be interpreted as a number of seconds. If the input file has labeled columns, then a column named "$t" is used. Otherwise, the first column is used. The time column must increase monotonically.
-  - "columns" -- Returns the current number of columns. Ignores line and column parameters, which may be omitted. When "time" mode is also specified, the time column is excluded from the count. Note that later calls may return larger counts as new columns appear.
+* mode -- A quoted string containing a comma-separated list of mode flags.
+  - "time" -- causes the line parameter to be interpreted as a number of seconds. If the input file has labeled columns, then a column named "$t" is used. Otherwise, the first column is used. The time value must increase monotonically. Column indexing will skip over the time column.
 
 ### log(a) ###
 Returns the natural logarithm (base e) of a.
@@ -224,5 +223,5 @@ Returns a random number in [0,sigma] with uniform distribution. See gaussian().
 
 * sigma – Scales the random value and determines dimensionality of the result. If sigma is a scalar, the result is a scalar. If sigma is a matrix, the result is effectively sigma*u, where u is vector of uniform draws in [0,1]. If sigma is a vector, it is treated as the diagonal of a matrix. Default sigma is 1.
 
-### unitmap(A,row,column,"mode") ###
+### unitmap(A,row,column) ###
 Maps the elements of A to a unit square, such that the requested row and column are both in [0,1]. This allows network structure to be agnostic about the exact dimensions of the matrix. Uses bilinear interpolation between the four nearest neighbors to determine the return value from actual elements in A. Along the edges of A, interpolation is between the two nearest elements. Likewise, any request outside the unit square is fulfilled by the nearest pair of elements.
