@@ -19,7 +19,7 @@ Inverse of the tangent function. If two parameters are given, the resulting angl
 Returns the closest integer greater than or equal to a.
 
 ### columns(A) ###
-Get the number of columns in matrix A. For matrices loaded from file, this value can also be found using matrix() with the "columns" mode flag.
+Get the number of columns in matrix A.
 
 ### cos(angle) ###
 Cosine of angle.
@@ -123,28 +123,21 @@ Reads a 2D pixel raster from the file, and returns a matrix of the given color c
 * time -- In seconds, based on presentation time stamps in the video file. The first frame is fixed at time 0, and all subsequent frames are relative to that. Given two subsequent frames A and B, with presentation time stamps a and b, frame A will be returned for the entire period [a,b). This field is only used for video files.
 
 ### input("filename",line,column,"mode") ###
-Retrieves a value from the named file, or from standard input (stdin) if filename is the empty string. This function is designed for streaming input, so it only reads the file in the forward direction. The stream must be formatted as a row of numbers separated by tab characters and terminated by the OS-specific combination of NL and CR characters. A column may be empty (a tab character may be followed immediately by another tab), in which case the effective value is 0.
+Retrieves a value from the named file, or from standard input (stdin) if filename is the empty string. This function is designed for streaming input, so it only reads the file in the forward direction. The stream must be formatted as a row of numbers separated by delimiter characters (space, tab, or comma) and terminated by the OS-specific combination of NL and CR characters. A column may be empty (a tab character may be followed immediately by another tab), in which case the effective value is 0.
 
-* line -- indicates number of line terminations (CR/NL combinations) that must precede the current row of data. It starts at zero and increase monotonically. Passing a number less than or equal to the previous value retrieves the same line from the file (no movement). Passing a number greater than the previous value cause the system to read forward until the requested line is received. In general, the passed value will be truncated to the integer less than or equal to it. If you wish to retrieve a new line per time step of the simulation, pass round($t/$t').
+* line -- indicates number of line terminations (CR/NL combinations) that must precede the current row of data. It starts at zero and increases monotonically. Passing a number less than or equal to the previous value retrieves the same line from the file (no movement). Passing a number greater than the previous value cause the system to read forward until the requested line is received. In general, the passed value will be truncated to the integer less than or equal to it. If you wish to retrieve a new line per time step of the simulation, pass round($t/$t').
 
-* column -- indicates position within the row of data. The default mode is to abstract away specific columns, and instead interpolate values as if they are positioned on a line between 0 and 1. Any access outside [0,1] returns the first or last column, respectively. If there are no columns (or file could not be opened), return value is 0. The column position may also be specified with a string, in which case the system will try to match the name to parsed column headers. If this fails, the return value is 0.
+* column -- indicates position within the row of data.  Access outside [0,columns-1] will return the first or last column, respectively. If there are no columns (or file could not be opened), return value is 0. The column position may also be specified with a string, in which case the system will try to match the name to parsed column headers. If this fails, the return value is 0.
 
-* mode -- A quoted string containing a comma-separated list of mode flags. For example, two modes may be combined as in "raw,time".
-  - "raw" -- causes this function to interpret column value as integer index in [0,columns-1]. Access outside [0,columns-1] will return the first or last column, respectively.
-  - "time" -- causes the line parameter to be interpreted as a number of seconds. If the input file has labeled columns, then a column named "$t" is used. Otherwise, the first column is used. The time column must increase monotonically. When this mode is specified, the time column will be excluded from interpolation and from raw indexing. However, it will remain accessible via explicit column name.
+* mode -- A quoted string containing a comma-separated list of mode flags. For example, two modes may be combined as in "columns,time".
+  - "time" -- causes the line parameter to be interpreted as a number of seconds. If the input file has labeled columns, then a column named "$t" is used. Otherwise, the first column is used. The time column must increase monotonically.
   - "columns" -- Returns the current number of columns. Ignores line and column parameters, which may be omitted. When "time" mode is also specified, the time column is excluded from the count. Note that later calls may return larger counts as new columns appear.
 
 ### log(a) ###
 Returns the natural logarithm (base e) of a.
 
-### matrix("filename",row,column,"mode") ###
-Retrieves a matrix element from the named file. The elements are mapped to a unit square, such that row and column are both in [0,1]. The return value is interpolated between the nearest neighbors. Any access outside of [0,1] returns the nearest interpolated value along the edge of the matrix.
-
-mode
-- "raw" -- Interpret row and column as integers in [0,rows-1] and [0,columns-1] respectively.
-- "rows" or "columns" -- Returns the size of the matrix. Ignores the row and column selection parameters, which may be omitted.
-
-Several different matrix file formats are automatically recognized. In general, the backend will cache the matrix to minimize access time.
+### matrix("filename") ###
+Returns a matrix from the named file. Several different formats are automatically recognized. Typically the backend will cache the matrix in memory to minimize access time.
 
 ### max(a,b,...) ###
 Return the most positive of the given values.
@@ -202,7 +195,7 @@ Outputs square-wave, sawtooth or triangular patterns over time. The shape is con
 Returns the integer closest to a, with ties going to the integer closest to positive infinity.
 
 ### rows(A) ###
-Get the number of rows in matrix A. For matrices loaded from file, this value can be found using matrix() with the "rows" mode flag.
+Get the number of rows in matrix A.
 
 ### sat(a)<br/>sat(a,bound)<br/>sat(a,lower,upper) ###
 Saturation function. Equivalent to max(lower,min(upper,a)). When no additional arguments are given, lower=-1 and upper=1. When one additional argument is given, lower=-bound and upper=bound.
@@ -230,3 +223,6 @@ Hyperbolic tangent of angle.
 Returns a random number in [0,sigma] with uniform distribution. See gaussian().
 
 * sigma – Scales the random value and determines dimensionality of the result. If sigma is a scalar, the result is a scalar. If sigma is a matrix, the result is effectively sigma*u, where u is vector of uniform draws in [0,1]. If sigma is a vector, it is treated as the diagonal of a matrix. Default sigma is 1.
+
+### unitmap(A,row,column,"mode") ###
+Maps the elements of A to a unit square, such that the requested row and column are both in [0,1]. This allows network structure to be agnostic about the exact dimensions of the matrix. Uses bilinear interpolation between the four nearest neighbors to determine the return value from actual elements in A. Along the edges of A, interpolation is between the two nearest elements. Likewise, any request outside the unit square is fulfilled by the nearest pair of elements.
