@@ -172,6 +172,10 @@ The reference implementation (Internal backend) aims for sparsity. Columns headi
   - "color=<value>" -- Value is an HTML-style color number. Passed as a hint to plotting software. The plotter is expected to set the line color for the current column.
   - "scale=<value>" -- Value is a UCUM unit string. Must have the same base SI units as the column data. Passed as a hint to plotting software. The plotter is expected to re-scale the values in the current column, and perhaps print the unit next to the series label. A series label would typically have the form: ColumnName (unit).
   - "timeScale=<value>" -- Value is a UCUM unit string. Must have seconds as the base unit. Passed as a hint to plotting software. The plotter is expected to re-scale the time associated with each data point, and perhaps print the units on time axis. This flag only needs to specified once for a given output file, as it affects the display of all the data.
+  - "xmin=<value>" -- Set lower bound on horizontal axis (time). Value is unitless. It effectively refers to values on the horizontal axis after scaling. It is possible to specify conflicting values for xmin, and the simulator may choose one arbitrarily to pass on to the plotter.
+  - "xmax=<value>" -- Set upper bound on horizontal axis (time). See comments on xmin.
+  - "ymin=<value>" -- Set lower bound on vertical axis. See comments on xmin.
+  - "ymax=<value>" -- Set upper bound on vertical axis. See comments on xmin.
 
 The first parameter may be omitted. The last two parameters may also be omitted, though if mode is specified then column must also be specified. The simplest form is a single parameter: output(expression)
 
