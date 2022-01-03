@@ -43,6 +43,7 @@ The remaining tags appear under "backend.lems".
 * id -- In some cases, the backend folds two LEMS parts together. When this happens, the name of the resulting part can only capture one of the original IDs, so the other one gets stored in metadata.
 * id# -- Each segment in a NeuroML morphology section can have its own human-readable name. This captures those values so they can be played back during export. The integer # is the segment id.
 * name -- Some N2A parts map to multiple ComponentTypes. When the default export mapping is not suitable, this can be used to override the choice.
+* param -- A comma-separate list of LEMS variable names which map to this N2A variable. The first one is the default used for export.
 * part -- A comma-separated list of LEMS ComponentTypes which map to this N2A part. The first one is the default used for export.
 * port=direction -- Indicates that a variable functions as an event port. Direction can either be "in" or "out".
 * regime -- Flags a variable as the regime indicator. Only used when the variable itself can't be called "regime" (because some other variable already used that name).
