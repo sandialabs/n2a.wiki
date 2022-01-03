@@ -50,5 +50,5 @@ The remaining tags appear under "backend.lems".
 * reportFile -- Captures attribute of the LEMS Target element.
 * required -- Captures the "required" attribute on reductions. N2A notes the reduction in the child part (source of reduced values), while LEMS notes the reduction on the target variable itself.
 * requirement -- Captures the content of LEMS Requirement elements. Entries under this node have the form
-  - name=(dimension) description
+  - N2A_name=LEMS_name (dimension) description
 * timesFile -- Captures attribute of the LEMS Target element.
