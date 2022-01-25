@@ -56,6 +56,13 @@ Functions with the prefix "draw" produce 2D visualizations. Function calls which
   - "size={width}x{height}" -- Size of image in pixels. If image is square, then height value may be omitted. Default is 1024. Note that for video formats, the size may be rounded up to the nearest multiple of 16 pixels.
   - "single" -- Instead of an image sequence, output a single image that is the composite of relevant draw commands over the entire simulation.
 
+### drawBlock("filename",center,width,height,color,"mode") ###
+Draws a filled rectangle, with no separate stroke for the border.
+
+* width,height -- Size of block, scaled the same way as center. A value of 1 means full width or height of image. If mode is "raw", then values are in pixels. Default value is 0, which produces a single pixel.
+
+* color -- RGB value specified as an integer. Can be hexadecimal. Default value is white (0xFFFFFF).
+
 ### drawDisc("filename",center,radius,color,"mode") ###
 Draws a filled circle, with no separate stroke for the border. Typical use is to indicate location and degree of activity.
 
