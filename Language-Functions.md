@@ -224,7 +224,7 @@ Sine of angle.
 ### sphere(sigma) ###
 Returns a uniform distribution of random points contained within an ellipsoid. Similar to uniform(), except that the point cloud is not rectangular.
 
-* sigma – Scales the random value and determines dimensionality. The result is effectively sigma*u, where u is vector of uniform draws from a spheroid of radius 1. If sigma is a vector, it is treated as the diagonal of a matrix. If sigma is a scalar, it is treated as a vector of 3 equal radii. Default is 1.<br>If sigma is constant, the compiler will attempt to transform it so that sphere() generates a distribution with dimensionality equal to the rank of sigma. In particular, a 2D distribution (flat disc) can be embedded in 3D space and still have a uniform spread of points.
+* sigma – Scales the random value and determines dimensionality. The result is effectively sigma*u, where u is vector drawn uniformly from a spheroid of radius 1. If sigma is a vector, it is treated as the diagonal of a matrix. The dimensionality of the spheroid will match the number of nonzero elements in the vector. If sigma is a scalar, it is treated as a vector of 3 equal radii. Default is 1.
 
 ### sumSquares(A) ###
 Equivalent to norm(A,2)^2, but omitting the idempotent square-root and square operations.
@@ -235,10 +235,16 @@ Tangent of angle.
 ### tanh(angle) ###
 Hyperbolic tangent of angle.
 
-### uniform(sigma) ###
+### uniform(sigma)<br>uniform(sigma,lo,hi)<br>uniform(sigma,lo,hi,step) ###
 Returns a random number in [0,sigma) with uniform distribution. See gaussian().
 
-* sigma – Scales the random value and determines dimensionality of the result. If sigma is a scalar, the result is a scalar. If sigma is a matrix, the result is effectively sigma*u, where u is vector of uniform draws in [0,1). If sigma is a vector, it is treated as the diagonal of a matrix. Default sigma is 1.
+* sigma -- Scales the random value and determines dimensionality of the result. If sigma is a scalar, the result is a scalar. If sigma is a matrix, the result is effectively sigma*u, where u is vector of uniform draws in [0,1). If sigma is a vector, it is treated as the diagonal of a matrix. Default sigma is 1.
+
+The 2 and 3 parameter forms return quantized values drawn uniformly from a range, calculated as lo+u*step where u is a random whole number.
+
+* lo -- The lowest value returned.
+* hi -- Returned value does not exceed hi. It can only reach hi if hi==lo+u*step for some whole number u.
+* step -- Distance between return values. Default is 1.
 
 ### unitmap(A,row,column) ###
 Maps the elements of A to a unit square, such that the requested row and column are both in [0,1]. This allows, for example, a neural network structure to be agnostic about the exact dimensions of an image. The matrix is treated as a set of rectangular samples that cover the unit square. This is related to the mapping given by grid(). The value at a given position is determined by bilinear interpolation between the four nearest neighbors in A. Along the edges of A, interpolation is between the two nearest elements. Likewise, any request outside the unit square is fulfilled by the nearest pair of elements.
