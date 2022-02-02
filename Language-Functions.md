@@ -224,7 +224,7 @@ Sine of angle.
 ### sphere(sigma) ###
 Returns a uniform distribution of random points contained within an ellipsoid. Similar to uniform(), except that the point cloud is not rectangular.
 
-* sigma – Scales the random value and determines dimensionality. The result is effectively sigma*u, where u is vector of uniform draws from a spheroid of radius 1. If sigma is a vector, it is treated as the diagonal of a matrix. If sigma is a scalar, it is treated as a vector of 3 equal radii. Default is 1. If you wish to produce a flat disc of radius r, use sphere([r;r;0]).
+* sigma – Scales the random value and determines dimensionality. The result is effectively sigma*u, where u is vector of uniform draws from a spheroid of radius 1. If sigma is a vector, it is treated as the diagonal of a matrix. If sigma is a scalar, it is treated as a vector of 3 equal radii. Default is 1.<br>If sigma is constant, the compiler will attempt to transform it so that sphere() generates a distribution with dimensionality equal to the rank of sigma. In particular, a 2D distribution (flat disc) can be embedded in 3D space and still have a uniform spread of points.
 
 ### sumSquares(A) ###
 Equivalent to norm(A,2)^2, but omitting the idempotent square-root and square operations.
