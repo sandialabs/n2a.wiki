@@ -235,12 +235,13 @@ Tangent of angle.
 ### tanh(angle) ###
 Hyperbolic tangent of angle.
 
-### uniform(sigma)<br>uniform(sigma,lo,hi)<br>uniform(sigma,lo,hi,step) ###
+### uniform(sigma) ###
 Returns a random number in [0,sigma) with uniform distribution. See gaussian().
 
 * sigma -- Scales the random value and determines dimensionality of the result. If sigma is a scalar, the result is a scalar. If sigma is a matrix, the result is effectively sigma*u, where u is vector of uniform draws in [0,1). If sigma is a vector, it is treated as the diagonal of a matrix. Default sigma is 1.
 
-The 2 and 3 parameter forms return quantized values drawn uniformly from a range, calculated as lo+u*step where u is a random whole number.
+### uniform(lo,hi,step) ###
+Returns a quantized value drawn uniformly from a range, calculated as lo+u*step where u is a random whole number. Typically this function is used to generate random integers, in which case all the parameters are integers.
 
 * lo -- The lowest value returned.
 * hi -- Returned value does not exceed hi. It can only reach hi if hi==lo+u*step for some whole number u.
