@@ -59,14 +59,14 @@ Functions with the prefix "draw" produce 2D visualizations. Function calls which
 ### drawBlock("filename",center,width,height,color,"mode") ###
 Draws a filled rectangle, with no separate stroke for the border.
 
-* width,height -- Size of block, scaled the same way as center. A value of 1 means full width or height of image. If mode is "raw", then values are in pixels. Default value is 0, which produces a single pixel.
+* width,height -- Size of block, scaled the same way as center. A value of 1 means full width of image. If mode is "raw", then values are in pixels rather than a portion of image width. Default value is 0, which produces the smallest possible block (a single pixel) regardless of scaling mode.
 
 * color -- RGB value specified as an integer. Can be hexadecimal. Default value is white (0xFFFFFF).
 
 ### drawDisc("filename",center,radius,color,"mode") ###
-Draws a filled circle, with no separate stroke for the border. Typical use is to indicate location and degree of activity.
+Draws a filled circle, with no separate stroke for the border.
 
-* radius -- Size of circle, scaled the same way as center. A value of 1 means radius (not diameter) is full width of image. If mode is "raw", then radius is in pixels. Default value is 0, which produces a single pixel.
+* radius -- Size of circle, scaled the same way as center. A value of 1 means radius (not diameter) is full width of image. If mode is "raw", then radius is in pixels. Default value is 0, which produces the smallest possible disc (a single pixel) regardless of scaling mode.
 
 * color -- RGB value specified as an integer. Can be hexadecimal. Default value is white (0xFFFFFF).
 
@@ -74,7 +74,7 @@ Draws a filled circle, with no separate stroke for the border. Typical use is to
 
 * p1,p2 -- Start and end points for line segment.
 
-* width -- Total thickness of line, scaled the same way as p1 or p2. A value of 1 means full width of image. If mode is "raw", then width is in pixels. Default value is 0, which produces a single pixel thickness regardless of scaling mode.
+* width -- Total thickness of line, scaled the same way as p1 or p2. A value of 1 means full width of image. If mode is "raw", then width is in pixels. Default value is 0, which produces the thinnest possible line (a single pixel) regardless of scaling mode.
 
 * color -- RGB value specified as an integer. Can be hexadecimal. Default is white (0xFFFFFF).
 
