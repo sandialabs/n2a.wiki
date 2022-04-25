@@ -1,5 +1,5 @@
 You will need to install the following items, in order:
-  1. A Java runtime environment (JRE), such as the one [provided by java.com](http://www.java.com/en/download). It is very likely that you already have one installed on your system. java.com has a link to test your computer for Java. Note: from time to time Java is updated in such a way that older JREs cannot run code compiled by the latest version. If you encounter a version error when launching n2a, update your JRE.
+  1. The latest Java Runtime Environment (JRE). N2A requires at least Java 11, whereas many systems sill have Java 8 installed by default. Oracle has made it more difficult to obtain a standalone JRE for versions newer than 8. It is OK to get the Java Development Environment (JDK) instead, though this is a heavier solution. Go to [Oracle](https://www.oracle.com/java/technologies/downloads) for JDK, or to [Azul](https://www.azul.com/downloads) for either JDK or JRE.
   2. The latest [n2a.jar](https://github.com/frothga/n2a/releases). This is the only file you need. You can safely ignore everything else in the downloads area.
   3. Your favorite [simulator](Backends).
 
