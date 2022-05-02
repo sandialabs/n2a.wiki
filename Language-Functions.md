@@ -152,18 +152,21 @@ Return the most positive of the given values.
 ### min(a,b,...) ###
 Return the least positive of the given values.
 
+### Mcount("filename","key",...) ###
+Returns number of children under a node in an "M" data file. If the node is empty or missing, returns 0. See Mmatrix for parameter details.
+
 ### Mmatrix("filename","key",...) ###
-Returns matrix from a node in an "M" data file.
+Returns matrix from a node in an "M" data file. The immediate children of this node should be formatted as a sparse matrix, where the first level of keys are row indices and the second level of keys are column indices along with their values.
 
 * filename -- Relative path to the data file.
 
-* key -- A sequence of key strings giving the path to the desired node. The immediate children of this node should be formatted as a sparse matrix, where the first level of keys are row indices and the second level of keys are column indices along with their values.
+* key -- A sequence of key strings giving the path to the desired node.
 
 ### Mnumber("filename","key",...) ###
-Returns value of a node in an "M" data file, interpreted as a number. If node is missing or conversion fails, the return value is 0.
+Returns value of a node in an "M" data file, interpreted as a number. If node is missing or conversion fails, the return value is 0. See Mmatrix for parameter details.
 
 ### Mstring("filename","key",...) ###
-Returns value of a node in an "M" data file. If node is missing, the return value is "".
+Returns value of a node in an "M" data file. If node is missing, the return value is "". See Mmatrix for parameter details.
 
 ### norm(A,n) ###
 The n-norm of the matrix A as if it were unwound to a vector.
