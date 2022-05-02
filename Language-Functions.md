@@ -155,9 +155,9 @@ Return the least positive of the given values.
 ### Mmatrix("filename","key",...) ###
 Returns matrix from a node in an "M" data file.
 
-* filename -- Relative path to the data file. If "" (empty string), then the model for the current simulation will be used. In that case, the simulator will attempt to reconstruct the collated model from the snapshot file included in the job directory. You must have snapshots enabled for this to succeed. This could be used, for example, to embed a sparse matrix under $metadata. For a dense matrix, it may be better to embed directly in a variable assignment.
+* filename -- Relative path to the data file.
 
-* key -- A sequence of key strings giving the path to the desired node. It is expected that the immediate children of this node will be formatted as a sparse matrix, where the first level of keys are row indices and the second level of keys are column indices along with their values.
+* key -- A sequence of key strings giving the path to the desired node. The immediate children of this node should be formatted as a sparse matrix, where the first level of keys are row indices and the second level of keys are column indices along with their values.
 
 ### Mnumber("filename","key",...) ###
 Returns value of a node in an "M" data file, interpreted as a number. If node is missing or conversion fails, the return value is 0.
