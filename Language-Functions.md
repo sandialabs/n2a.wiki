@@ -158,9 +158,9 @@ Returns number of children under a node in an "M" data file. If the node is empt
 ### Mmatrix("filename","key",...) ###
 Returns matrix from a node in an "M" data file. The immediate children of this node should be formatted as a sparse matrix, where the first level of keys are row indices and the second level of keys are column indices along with their values.
 
-* filename -- Relative path to the data file.
+* filename -- Path to the data file, either absolute or relative to job directory where model is running.
 
-* key -- A sequence of key strings giving the path to the desired node.
+* key -- A sequence of strings giving the path to the desired node. Each separate key may be a single path element or may combine several path elements using forward slash (/) as the delimiter. The effective path will combine all of these.
 
 ### Mnumber("filename","key",...) ###
 Returns value of a node in an "M" data file, interpreted as a number. If node is missing or conversion fails, the return value is 0. See Mmatrix for parameter details.
