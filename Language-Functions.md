@@ -160,7 +160,7 @@ Returns matrix from a node in an "M" data file. The immediate children of this n
 
 * filename -- Path to the data file, either absolute or relative to job directory where model is running.
 
-* key -- A sequence of strings giving the path to the desired node. Each separate key may be a single path element or may combine several path elements using forward slash (/) as the delimiter. The effective path will combine all of these.
+* key -- A sequence of strings or numbers giving the path to the desired node. Each separate key may be a single path element or may combine several path elements using forward slash (/) as the delimiter. The effective path will combine all of these. Slashes are expected only between path elements. In particular, a leading slash will not be interpreted as the root of an absolute path, but rather an empty string for the first key.
 
 ### Mnumber("filename","key",...) ###
 Returns value of a node in an "M" data file, interpreted as a number. If node is missing or conversion fails, the return value is 0. See Mmatrix for parameter details.
