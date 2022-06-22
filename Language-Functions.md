@@ -43,34 +43,34 @@ However, if your intention is to introduce one simulation cycle of delay in the 
     A = delay(B)
     C = A + 1
 
-### draw{shape}("filename",p,...,"mode") ###
+### draw{shape}("filename",p,...) ###
 Functions with the prefix "draw" produce 2D visualizations. Function calls which share the same filename write to the same image buffer. The current image is flushed to disk when $t advances, and the buffer is cleared to start the next visualization.
 
 * filename -- Format is determined by suffix. Video formats that support variable framerate will have the actual value of $t written in, possibly scaled to fit the format's preferred time base. Still image formats will result in a frame sequence, stored in a subdirectory with given name minus the suffix.
 
 * p -- Coordinates for the shape, specified by a vector with at least two rows. Origin is at upper-left. The first coordinate is horizontal position, increasing to the right. The second coordinate is vertical position, increasing downward. Both values are in [0,1]. 
 
-* mode -- Optional configuration.
-  - "raw" -- Interpet x and y as integer pixel location.
-  - "clear={RGB}" -- Initial color of blank image, specified as an integer. Can be hexadecimal. Default is black (0x000000).
-  - "size={width}x{height}" -- Size of image in pixels. If image is square, then height value may be omitted. Default is 1024. Note that for video formats, the size may be rounded up to the nearest multiple of 16 pixels.
-  - "single" -- Instead of an image sequence, output a single image that is the composite of relevant draw commands over the entire simulation.
+Keyword arguments
+* raw=1 -- Interpet x and y as integer pixel location.
+* clear={RGB} -- Initial color of blank image, specified as an integer. Can be hexadecimal. Default is black (0x000000).
+* size={width}x{height} -- Size of image in pixels. If image is square, then height value may be omitted. Default is 1024. Note that for video formats, the size may be rounded up to the nearest multiple of 16 pixels.
+* hold=1 -- Instead of an image sequence, output a single image that is the composite of relevant draw commands over the entire simulation.
 
-### drawBlock("filename",center,width,height,color,"mode") ###
+### drawBlock("filename",center,width,height,color) ###
 Draws a filled rectangle, with no separate stroke for the border.
 
 * width,height -- Size of block, scaled the same way as center. A value of 1 means full width of image. If mode is "raw", then values are in pixels rather than a portion of image width. Default value is 0, which produces the smallest possible block (a single pixel) regardless of scaling mode.
 
 * color -- RGB value specified as an integer. Can be hexadecimal. Default value is white (0xFFFFFF).
 
-### drawDisc("filename",center,radius,color,"mode") ###
+### drawDisc("filename",center,radius,color) ###
 Draws a filled circle, with no separate stroke for the border.
 
 * radius -- Size of circle, scaled the same way as center. A value of 1 means radius (not diameter) is full width of image. If mode is "raw", then radius is in pixels. Default value is 0, which produces the smallest possible disc (a single pixel) regardless of scaling mode.
 
 * color -- RGB value specified as an integer. Can be hexadecimal. Default value is white (0xFFFFFF).
 
-### drawSegment("filename",p1,p2,width,color,"mode") ###
+### drawSegment("filename",p1,p2,width,color) ###
 
 * p1,p2 -- Start and end points for line segment.
 
@@ -104,12 +104,14 @@ Returns a random draw from a Gaussian distribution with mean 0 and variance sigm
 
 * sigma – Scales the random value and determines dimensionality of the result. If sigma is a scalar, the result is a scalar. If sigma is a matrix, the result is effectively sigma*g, where g is vector of Gaussian draws with variance 1. If sigma is a vector, it is treated as the diagonal of a matrix. Default sigma is 1.<br>Notice that sigma is **not** the covariance of the distribution, but rather the square-root of the covariance.
 
-### grid(i,nx,ny,nz,"mode") ###
+### grid(i,nx,ny,nz) ###
 Returns a point in space as a 3-vector. Output is scaled to fit in a unit cube.
 
 * i -- The index of the current element. Typically this would be $index.
 * nx,ny,nz -- The number of elements along each dimension. Default is 1.
-* mode -- If set to "raw", returns a vector of integer indices rather than tessellating a unit cube. Used for finer control over the offset of the resulting coordinates, typically something of the form: $xyz=grid(...)&scaling+offset
+
+Keyword arguments
+* raw=1 -- Returns a vector of integer indices rather than tessellating a unit cube. Used for finer control over the offset of the resulting coordinates, typically something of the form: $xyz=grid(...)&scaling+offset
 
 In default mode, this function assumes you are tessellating a region of space by equal-sized blocks, and that each element is at the center of its block. Thus, grid($index,10) would produce x coordinates: 0.05,0.15,0.25...,0.95. (Without additional parameters, the y and z coordinate would both be 0.5.) You may multiply the output of grid() by a matrix or add an offset vector to obtain other patterns. If you wish to achieve a different ordering of the dimensions (for example z-major) then multiply by a permutation matrix.
 
@@ -129,16 +131,16 @@ Reads a 2D pixel raster from the file, and returns a matrix of the given color c
 
 * time -- In seconds, based on presentation time stamps in the video file. The first frame is fixed at time 0, and all subsequent frames are relative to that. Given two subsequent frames A and B, with presentation time stamps a and b, frame A will be returned for the entire period [a,b). This field is only used for video files.
 
-### input("filename",line,column,"mode") ###
+### input("filename",line,column) ###
 Retrieves a value from the named file, or from standard input (stdin) if filename is the empty string. This function is designed for streaming input, so it only reads the file in the forward direction. The stream must be formatted as a row of numbers separated by delimiter characters (one of space, tab, or comma) and terminated by the OS-specific combination of LF and CR characters. A column may be empty (a delimiter may be followed immediately by another delimiter), in which case the effective value is 0.
 
 * line -- indicates number of line terminations (CR/LF combinations) that must precede the current row of data. It starts at zero and increases monotonically. Passing a number less than or equal to the previous value retrieves the same line from the file (no movement). Passing a number greater than the previous value cause the system to read forward until the requested line is received. In general, the passed value will be truncated to the integer less than or equal to it. If you wish to retrieve a new line per time step of the simulation, pass round($t/$t').
 
 * column -- indicates position within the row of data. Must be in [0, columns-1]. If omitted or less than 0, returns a horizontal vector of all current values. If greater than columns-1, the last column will be returned. If there are no columns (or file could not be opened), return value is 0. The column position may also be specified with a string, in which case the system will try to match the name to parsed column headers. If this fails, the return value is 0.
 
-* mode -- A quoted string containing a comma-separated list of mode flags.
-  - "time" -- causes the line parameter to be interpreted as a number of seconds. If the input file has labeled columns, then a column named "$t" is used. Otherwise, the first column is used. The time value must increase monotonically. Returns values from the line closest to, but not greater than, the requested time. Column index will be interpreted as if the time column has been removed. If a vector is returned, it will not include time.
-  - "smooth" -- same behavior as "time", except the returned value will be interpolated between the two rows bracketing the requested time.
+Keyword arguments
+* time=1 -- causes the line parameter to be interpreted as a number of seconds. If the input file has labeled columns, then a column named "$t" is used. Otherwise, the first column is used. The time value must increase monotonically. Returns values from the line closest to, but not greater than, the requested time. Column index will be interpreted as if the time column has been removed. If a vector is returned, it will not include time.
+* smooth=1 -- same behavior as "time", except the returned value will be interpolated between the two rows bracketing the requested time.
 
 ### log(a) ###
 Returns the natural logarithm (base e) of a.
@@ -179,7 +181,7 @@ The n-norm of the matrix A as if it were unwound to a vector.
 
 Default is n=2.
 
-### output("filename",expression,column,"mode") ###
+### output("filename",expression,column) ###
 Writes the value of expression to an output stream. Also returns the value of expression, so a call to output() may be embedded in a larger expression. Output is organized as a table, where columns are separated by tabs, and rows end with the operating-system-specific combination of CR and LF. Each row contains all the values output in a given simulation cycle.
 
 The reference implementation (Internal backend) aims for sparsity. Columns headings are output in the cycle they first appear, so there may be several headers in the output file. $t is automatically added as the first column, and its presence (rather than a numeral) indicates a header row. Previously emitted column headings will not be repeated. Other backends may have different behavior. In general, they should output a header row at some point during the run, and include a time indication as the first column.
@@ -190,20 +192,20 @@ The reference implementation (Internal backend) aims for sparsity. Columns headi
 
 * column -- String or number which names a column in the table. If two different calls use the same column name, they may or may not be folded into a single column, depending on the backend. If "" or omitted, the associated column in the table gets an automatically-generated unique name based on part names and indices.
 
-* mode
-  - "raw" -- The column parameter is an integer which specifies position rather than name. The first position after the time column is numbered 0, the second position is numbered 1, and so on. In raw mode, no header is emitted.
-  - "color=<value>" -- Value is an HTML-style color number. Passed as a hint to plotting software. The plotter is expected to set the line color for the current column.
-  - "scale=<value>" -- Value is a UCUM unit string. Must have the same base SI units as the column data. Passed as a hint to plotting software. The plotter is expected to re-scale the values in the current column, and perhaps print the unit next to the series label. A series label would typically have the form: ColumnName (unit).
-  - "timeScale=<value>" -- Value is a UCUM unit string. Must have seconds as the base unit. Passed as a hint to plotting software. The plotter is expected to re-scale the time associated with each data point, and perhaps print the units on time axis. This flag only needs to specified once for a given output file, as it affects the display of all the data.
-  - "xmin=<value>" -- Set lower bound on horizontal axis (time). Passed as a hint to the plotter. Should not include units. Instead, treat as a multiple of "timeScale". It effectively refers to values on the horizontal axis after scaling. It is possible to specify conflicting values for xmin, and the plotter may choose one arbitrarily.
-  - "xmax=<value>" -- Set upper bound on horizontal axis (time). See comments on xmin.
-  - "ymin=<value>" -- Set lower bound on vertical axis. See comments on xmin. Treat as a multiple of "scale".
-  - "ymax=<value>" -- Set upper bound on vertical axis. See comments on ymin.
+The simplest form is a single parameter: output(expression). This writes expression to standard-out with an automatically-generated column name.
 
-The first parameter may be omitted. The last two parameters may also be omitted, though if mode is specified then column must also be specified. The simplest form is a single parameter: output(expression)
+Keyword arguments -- If several different output() statements reference the same file, then a keyword argument specified in one statement applies to all of them. It is good practice to only set these in one place. If conflicting values are specified in two different statements, only one will have an effect. Which one is arbitrary.
+* raw=1 -- The column parameter is an integer which specifies position rather than name. The first position after the time column is numbered 0, the second position is numbered 1, and so on. In raw mode, no header is emitted.
+* color -- Value is an HTML-style color number. Passed as a hint to plotting software. The plotter is expected to set the line color for the current column.
+* scale -- Value is a UCUM unit string. Must have the same base SI units as the column data. Passed as a hint to plotting software. The plotter is expected to re-scale the values in the current column, and perhaps print the unit next to the series label. A series label would typically have the form: ColumnName (unit).
+* timeScale -- Value is a UCUM unit string. Must have seconds as the base unit. Passed as a hint to plotting software. The plotter is expected to re-scale the time associated with each data point, and perhaps print the units on time axis. This flag only needs to specified once for a given output file, as it affects the display of all the data.
+* xmin -- Set lower bound on horizontal axis (time). Passed as a hint to the plotter. Should not include units. Instead, treat as a multiple of "timeScale". It effectively refers to values on the horizontal axis after scaling.
+* xmax -- Set upper bound on horizontal axis (time). See comments on xmin.
+* ymin -- Set lower bound on vertical axis. See comments on xmin. Treat as a multiple of "scale".
+* ymax -- Set upper bound on vertical axis. See comments on ymin.
 
-### pow(a,b,"mode") ###
-Normally written as a^b, but this form allows the optional mode flag to specify a hint for fixed-point arithmetic. If the first parameter is a matrix **A**, where **A**=**PLP**<sup>-1</sup> and **L** is a diagonal matrix of the eigenvalues of **A**, then the result is **PL**<sup>b</sup>**P**<sup>-1</sup>, where **L**<sup>b</sup> is computed by applying pow(_l_,b) to the individual elements _l_ of **L**.
+### pow(a,b) ###
+Normally written as a^b, but this form allows the optional keyword argument "median=value" to specify a hint for fixed-point arithmetic. If the first parameter is a matrix **A**, where **A**=**PLP**<sup>-1</sup> and **L** is a diagonal matrix of the eigenvalues of **A**, then the result is **PL**<sup>b</sup>**P**<sup>-1</sup>, where **L**<sup>b</sup> is computed by applying pow(_l_,b) to the individual elements _l_ of **L**.
 
 ### pulse(t,width,period,rise,fall) ###
 Outputs square-wave, sawtooth or triangular patterns over time. The shape is configurable. Each pulse follows this pattern: rise, top, fall, bottom. The wave starts at 0 and rises to 1 in a straight line over some amount time, possibly zero time. Then the wave stays at 1 for a time. Next it falls back to 0, and finally remains at 0 until the next pulse starts. 
