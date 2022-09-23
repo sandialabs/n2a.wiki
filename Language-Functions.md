@@ -48,12 +48,13 @@ Functions with the prefix "draw" produce 2D visualizations. Function calls which
 
 * filename -- Format is determined by suffix. Video formats that support variable framerate will have the actual value of $t written in, possibly scaled to fit the format's preferred time base. Still image formats will result in a frame sequence, stored in a subdirectory with given name minus the suffix.
 
-* p -- Coordinates for the shape, specified by a vector with at least two rows. Origin is at upper-left. The first coordinate is horizontal position, increasing to the right. The second coordinate is vertical position, increasing downward. Both values are in [0,1]. 
+* p -- Position of the shape, specified by a vector with at least two rows. Origin is at upper-left. The first coordinate is horizontal position, increasing to the right. The second coordinate is vertical position, increasing downward. Both values are in [0,1] unless the raw flag is specified.
 
 Keyword arguments
 * raw=1 -- Interpet x and y as integer pixel location.
 * clear={RGB} -- Initial color of blank image, specified as an integer. Can be hexadecimal. Default is black (0x000000).
-* size={width}x{height} -- Size of image in pixels. If image is square, then height value may be omitted. Default is 1024. Note that for video formats, the size may be rounded up to the nearest multiple of 16 pixels.
+* width={pixels} -- Size of image in pixels. If only one of height or width is specified, then the image is square. Default is 1024. Note that for video formats, each dimension may be rounded up to the nearest multiple of 16 pixels.
+* height={pixels} -- See above.
 * hold=1 -- Instead of an image sequence, output a single image that is the composite of relevant draw commands over the entire simulation.
 
 ### drawBlock("filename",center,width,height,color) ###
