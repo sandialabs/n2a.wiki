@@ -46,18 +46,18 @@ However, if your intention is to introduce one simulation cycle of delay in the 
 ### draw{shape}("filename",p,...) ###
 Functions with the prefix "draw" produce visualizations. Function calls which share the same filename write to the same image buffer. The current image is flushed to disk when $t advances, and the buffer is cleared to start the next visualization.
 
-Any changes to the default configuration of the buffer (such as size, background color or 3D projection matrix) must be specified by the first drawX() call. Subsequent changes will not take effect until the next cycle. It is not possible to predict or control which part evaluates first. One solution is to set the same arguments on every drawX(). Alternately, they can be set once in the top-level part. During the init cycle (and only then), there is a guarantee that the parent executes before any of its children. If needed, a generic call to draw() without specifying shape X will configure the buffer without making marks on it.
+There is a use for the generic draw() function with no shape. Any changes to the configuration of the canvas (such as size, background color or 3D projection matrix) must be specified by the first drawX() call. Subsequent changes will not take effect until the next cycle. It is not possible to predict or control which part evaluates first. One solution is to set the same arguments on every drawX(). Alternately, they can be set once in the top-level part. During the init cycle (and only then), there is a guarantee that the parent executes before any of its children. A generic call to draw() will configure the buffer without making marks on it. Within a single equation set, the compiler will attempt to order equations with generic draw() ahead of drawX() equations.
 
 * filename -- Format is determined by suffix. Video formats that support variable framerate will have the actual value of $t written in, possibly scaled to fit the format's preferred time base. Still image formats will result in a frame sequence, stored in a subdirectory with given name minus the suffix.
 
-* p -- Position of the shape, specified by a vector with at least two rows. Origin is at upper-left. The first coordinate is horizontal position, increasing to the right. The second coordinate is vertical position, increasing downward. Both values are in [0,1] unless the raw flag is specified.
+* p -- Position of the shape, specified by a vector with at least two rows. Origin is at upper-left. The first coordinate is horizontal position, increasing to the right. The second coordinate is vertical position, increasing downward. Both values are in [0,1] unless the raw flag is specified. For generic draw, p is ignored and should be omitted.
 
 Keyword arguments
 * raw=1 -- Interpret x and y as integer pixel location. Applies to individual drawX() calls rather than the canvas as a whole.
 * clear={RGB} -- Initial color of blank image, specified as an integer. Can be hexadecimal. Default is black (0x000000).
 * width={pixels} -- Size of image in pixels. If only one of height or width is specified, then the image is square. Default is 1024. Note that for some video formats, each dimension will be rounded up to the nearest multiple of 16 pixels.
 * height={pixels} -- See above.
-* hold=1 -- Instead of an image sequence, a single image accumulates marks over the entire simulation.
+* hold=1 -- Instead of an image sequence, a single image accumulates marks over multiple cycles.
 
 ### drawBlock("filename",center,width,height,color) ###
 Draws a filled rectangle, with no separate stroke for the border.
