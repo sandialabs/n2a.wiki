@@ -9,7 +9,7 @@
 |               | 3          | -        | Unary minus (makes a negative number) |
 |               |            | !        | Logical NOT; Matrix inversion |
 |               |            | ~        | Matrix transpose |
-| Left to Right | 4          | \*       | Multiply    |
+| Left to Right | 4          | \*       | Multiply; Whole-matrix multiply |
 |               |            | &        | Matrix elementwise multiply |
 |               |            | /        | Divide      |
 |               |            | %        | Modulo. Result has same sign as divisor. |
@@ -19,8 +19,8 @@
 |               |            | <=       | Less than or equal to |
 |               |            | >        | Greater than |
 |               |            | >=       | Greater than or equal to |
-|               | 7          | ==       | Equal to    |
-|               |            | !=       | Not equal to |
+|               | 7          | ==       | Equal to; Whole-matrix comparison (structure and elements must all match) |
+|               |            | !=       | Not equal to; Whole-matrix comparison |
 |               | 8          | &&       | Logical AND |
 |               | 9          | \|\|     | Logical OR  |
 |               | 10         | ,        | Separate expressions in a list, or elements in a row of a matrix. |
