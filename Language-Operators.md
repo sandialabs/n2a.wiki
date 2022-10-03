@@ -25,9 +25,9 @@
 |               | 9          | \|\|     | Logical OR  |
 |               | 10         | ,        | Separate expressions in a list, or elements in a row of a matrix. |
 |               | 11         | ;        | Separate rows in a matrix |
-| None          | 12         | =        | Defines a state variable |
-|               |            | =:       | Defines a temporary value |
-|               |            | =+       | Defines a state variable that accumulates the sum across multiple parts. Warning! This does _not_ have the same semantics as += in C++. |
+| None          | 12         | =        | Defines a variable. By default it is temporary unless the compiler determines that it should be state. |
+|               |            | =:       | Defines a state variable |
+|               |            | =+       | Defines a state variable that accumulates the sum across multiple parts. Warning: this does _not_ have the same semantics as += in C++. |
 |               |            | =*       | Accumulates the product |
 |               |            | =/       | Accumulates the quotient (product of reciprocals) |
 |               |            | =<       | Accumulates the minimum |
