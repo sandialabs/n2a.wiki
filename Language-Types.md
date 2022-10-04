@@ -2,7 +2,7 @@
 
 **matrix** – A 2D raster of numbers. Used primarily for specifying and manipulating coordinates. A matrix constant has the following format: [1,2,3; 4,5,6; ...]. Rows are separated by semicolons. Values within a single row are separated by commas. The column count in the matrix is determined by the longest row. Any unspecified values in a row are treated as zero. Access an element of a matrix variable with the form A(row,column), where "A" is the name. Access the first or only column with the form A(row).
 
-All binary operators on matrices are elementwise except as noted. Elementwise operators return a matrix with the same shape as the left operand. Missing elements in the right operand are given an identity value appropriate to the operator. Extra elements in the right operand are ignored.
+All binary operators on matrices are elementwise except [as noted](Language%20Operators). Elementwise operators return a matrix with the same shape as the left operand. Missing elements in the right operand are given an identity value appropriate to the operator. Extra elements in the right operand are ignored.
 
 **instance** – A pointer to a part as it exists at runtime. An "alias" in a connection is a variable of this type. Instances are ordered, such that all the relational operators (<,<=,==,!=,>=,>) have meaning. No other operators are allowed.
 
