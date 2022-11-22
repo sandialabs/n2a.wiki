@@ -48,16 +48,19 @@ Functions with the prefix "draw" produce visualizations. Function calls which sh
 
 There is a use for the generic draw() function with no shape. Any changes to the configuration of the canvas (such as size, background color or 3D projection matrix) must be specified by the first drawX() call. Subsequent changes will not take effect until the next cycle. It is not possible to predict or control which part evaluates first. One solution is to set the same arguments on every drawX(). Alternately, they can be set once in the top-level part. During the init cycle (and only then), there is a guarantee that the parent executes before any of its children. A generic call to draw() will configure the buffer without making marks on it. Within a single equation set, the compiler will attempt to order equations with generic draw() ahead of drawX() equations.
 
-* filename -- Format is determined by suffix. Video formats that support variable framerate will have the actual value of $t written in, possibly scaled to fit the format's preferred time base. Still image formats will result in a frame sequence, stored in a subdirectory with given name minus the suffix.
+* filename -- Format is determined by suffix. Video formats that support variable framerate will use the value of $t as timestamp. To specify a sequence of still images, include %d in the name. These will be stored in a subdirectory. For example, "frame%d.png" will be stored as jobDir/frame/0.png, 1.png, 2.png, and so on. When FFmpeg is available on your system, filename is fed directly as the URL for opening an output container, so a wide range of FFmpeg features become possible.
 
 * p -- Position of the shape, specified by a vector with at least two rows. Origin is at upper-left. The first coordinate is horizontal position, increasing to the right. The second coordinate is vertical position, increasing downward. Both values are in [0,1] unless the raw flag is specified. For generic draw, p is ignored and should be omitted.
 
 Keyword arguments
 * raw=1 -- Interpret x and y as integer pixel location. Applies to individual drawX() calls rather than the canvas as a whole.
+* hold=1 -- Instead of an image sequence, a single image accumulates marks over multiple cycles.
 * clear={RGB} -- Initial color of blank image, specified as an integer. Can be hexadecimal. Default is black (0x000000).
 * width={pixels} -- Size of image in pixels. If only one of height or width is specified, then the image is square. Default is 1024. Note that for some video formats, each dimension will be rounded up to the nearest multiple of 16 pixels.
 * height={pixels} -- See above.
-* hold=1 -- Instead of an image sequence, a single image accumulates marks over multiple cycles.
+* timeScale={multiplier} -- Rescales $t before converting it to a presentation time stamp (PTS). The default value of 0 causes the video to run at 24 simulation cycles per second, regardless of $t. Otherwise, the value must be positive. This sets the relationship between simtime and walltime when viewing the video, allowing you to slow events to a reasonable speed. If $t'=1ms, then timeScale=33 results in ~30fps video.
+* format={name} -- Specifies the container/file format, overriding the file suffix if present. Name follows FFmpeg convention.
+* codec={name} -- Specifies the encoding algorithm. Some containers support several different codecs. This overrides the default. Name follows FFmpeg convention.
 
 ### drawBlock("filename",center,width,height,color) ###
 Draws a filled rectangle, with no separate stroke for the border.
