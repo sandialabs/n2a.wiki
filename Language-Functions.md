@@ -124,18 +124,15 @@ In default mode, this function assumes you are tessellating a region of space by
 ### image("filename",color,time) ###
 Reads a 2D pixel raster from the file, and returns a matrix of the given color channel. Note that some video formats allow the number of pixels to vary between frames.
 
-* filename -- The image or video file may be one of several common formats. Each backend defines which formats it can support.
+* filename -- Follows FFmpeg URL conventions.
 
-* color -- Specifies the color channel. May be string or an integer index.
+* color -- String that names a color channel. Default is "Y".
+  - R, G, B -- Linear RGB space
+  - R', G', B' -- Non-linear RGB space with gamma=2.4. Roughly, R'=R^(1/2.4). Notice that these values are the closest to expressing human cone activity.
+  - X, Y, Z -- CIE XYZ space. (Linear)
+  - H, S, V -- Hue, saturation, value. (Linear)
 
-  - integer -- Starts at zero and refers to the color channels in a format-specific manner. If the image is hyperspectral, then the index may far exceed 3 or 4 and still refer to a legitimate channel.
-  - string -- Names a color channel. If the name is ambiguous, then the system picks the most likely color space for the channel name. The color space can also be specified explicitly by naming it, followed by a colon, followed by the name of the channel. For example, "RGB:G". If the channel name is ambiguous or unavailable, the system returns a monochrome value. Note that "Y" is the preferred channel name for monochrome.
-    + "R", "G", "B", "A" -- channels from RGB space, possibly including alpha.
-    + "Y", "U", "V" -- Respectively, the three channels in the YUV space used in most video.
-    + "X", "Y", "Z" -- CIE XYZ space.
-    + "H", "S", "V" -- Hue, saturation, value.
-
-* time -- In seconds, based on presentation time stamps in the video file. The first frame is fixed at time 0, and all subsequent frames are relative to that. Given two subsequent frames A and B, with presentation time stamps a and b, frame A will be returned for the entire period [a,b). This field is only used for video files.
+* time -- In seconds, based on presentation time stamp (PTS) in the video file. The first frame is the reference point for time 0, and all subsequent frames are relative to that. Given two subsequent frames A and B, with times a and b, frame A will be returned for the entire period [a,b). This field is only used for video files.
 
 ### input("filename",line,column) ###
 Retrieves a value from the named file, or from standard input (stdin) if filename is the empty string. This function is designed for streaming input, so it only reads the file in the forward direction. The stream must be formatted as a row of numbers separated by delimiter characters (one of space, tab, or comma) and terminated by the OS-specific combination of LF and CR characters. A column may be empty (a delimiter may be followed immediately by another delimiter), in which case the effective value is 0.
