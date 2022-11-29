@@ -128,11 +128,11 @@ Reads a 2D pixel raster from the file, and returns a matrix of the given color c
 
 * color -- String that names a color channel. Default is "Y".
   - R, G, B -- Linear RGB space
-  - R', G', B' -- Non-linear RGB space with gamma=2.4. Roughly, R'=R^(1/2.4). Notice that these values are the closest to expressing human cone activity.
-  - X, Y, Z -- CIE XYZ space. (Linear)
-  - H, S, V -- Hue, saturation, value. (Linear)
+  - R', G', B' -- Non-linear sRGB space
+  - X, Y, Z -- CIE XYZ space
+  - H, S, V -- Hue, saturation, value
 
-* time -- In seconds, based on presentation time stamp (PTS) in the video file. The first frame is the reference point for time 0, and all subsequent frames are relative to that. Given two subsequent frames A and B, with times a and b, frame A will be returned for the entire period [a,b). This field is only used for video files.
+* time -- In seconds, based on presentation time stamp (PTS) in the video file. The first frame is the reference point for time 0, and all subsequent frames are relative to that. Given two sequential frames A and B, with times a and b, frame A will be returned for the entire period [a,b). If time is omitted, the system will step to the next frame each simulation cycle. If this is a single still image, time is ignored. If this is an image sequence, frame period is assumed to be 1 second.
 
 ### input("filename",line,column) ###
 Retrieves a value from the named file, or from standard input (stdin) if filename is the empty string. This function is designed for streaming input, so it only reads the file in the forward direction. The stream must be formatted as a row of numbers separated by delimiter characters (one of space, tab, or comma) and terminated by the OS-specific combination of LF and CR characters. A column may be empty (a delimiter may be followed immediately by another delimiter), in which case the effective value is 0.
