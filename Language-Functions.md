@@ -1,11 +1,11 @@
 All backends are expected to support these functions, though exceptions may exist in practice. If a backend does support a function listed here, then it must follow the given semantics exactly. Any function not listed here has arbitrary semantics defined by the backend, and is less likely to be portable.
 
-Most "three letter" functions have the same meaning as typically defined by the C standard library. The semantics of real-valued functions (that is, R->R) are extended to act as a visitor on the elements of matrix. Thus, cos(**A**) is the same as cos(_a_) for all elements _a_ of **A**, and the return value is another matrix with the processed elements. Exceptions to this rule are noted below.
+Most "three letter" functions have the same meaning as typically defined by the C standard library. The semantics of real-valued functions (that is, R->R) are extended to act as a visitor on the elements of matrix. Thus, cos(**M**) is the same as cos(_m_) for all elements _m_ of **M**, and the return value is another matrix with the processed elements. Exceptions to this rule are noted below.
 
 All angles are in radians.
 
 ### A=connect(name,...) ###
-Declares that A is an instance of a connected part. The list of part names is a hint about what this connection expects. Connections may be made to any part that has the right structure, even if it is not listed.
+Declares that A is a reference to a connected part. The list of part names is a hint about what this connection expects. Connections may be made to any part that has the right structure, even if it is not listed. Connection references are typically named capital letters at the start of the alphabet, but they can be named anything.
 
 This is an abuse of notation rather than a true function. The compiler will issue an error if it encounters connect() in the final model. The user should replace connect() with the actual connection target.
 
@@ -18,8 +18,8 @@ Inverse of the tangent function. If two parameters are given, the resulting angl
 ### ceil(a) ###
 Returns the closest integer greater than or equal to a.
 
-### columns(A) ###
-Get the number of columns in matrix A.
+### columns(M) ###
+Get the number of columns in matrix M.
 
 ### cos(angle) ###
 Cosine of angle.
@@ -31,17 +31,17 @@ If no default is specified, then output is zero until first value becomes availa
 
 If no delta is specified, then this function returns the value immediately. This will prevent a one-step delay from being optimized away by the compiler. For example:
 
-    A = B
-    C = A + 1
+    a = b
+    c = a + 1
 
 gets optimized to
 
-    C = B + 1
+    c = b + 1
 
-However, if your intention is to introduce one simulation cycle of delay in the value of B, then you can write:
+However, if your intention is to introduce one simulation cycle of delay in the value of b, then you can write:
 
-    A = delay(B)
-    C = A + 1
+    a = delay(b)
+    c = a + 1
 
 ### draw{shape}("filename",p,...) ###
 Functions with the prefix "draw" produce visualizations. Function calls which share the same filename write to the same image buffer. The current image is flushed to disk when $t advances, and the buffer is cleared to start the next visualization.
@@ -100,7 +100,7 @@ A delta value of 0 means no simulation time should pass. If possible, the simula
   - "nonzero" -- An event is generated every cycle in which expression is nonzero, even if the value is not changing.
 
 ### exp(a) ###
-Raise the base of the natural logarithm to the power a, that is, e<sup>a</sup>. If the parameter is a matrix, then the result is **P**e<sup>**L**</sup>**P**<sup>-1</sup>, where **A**=**PLP**<sup>-1</sup>, **L** is a diagonal matrix of the eigenvalues of **A**, and exp(_l_) is applied to the individual elements of **L**.
+Raise the base of the natural logarithm to the power a, that is, e<sup>a</sup>.
 
 ### floor(a) ###
 Returns the closest integer less than or equal to a.
@@ -163,6 +163,8 @@ Returns number of children under a node in an "M" data file. If the node is empt
 ### Mmatrix("filename","key",...) ###
 Returns matrix from a node in an "M" data file. The immediate children of this node should be formatted as a sparse matrix, where the first level of keys are row indices and the second level of keys are column indices along with their values.
 
+This function supports accessing data directly from the metadata section of a model. "M" is the file format in which models are stored. It is a restricted form of YAML. Hierarchical structures are stored and manipulated in memory following the example of the [MUMPS programming language](https://en.wikipedia.org/wiki/MUMPS).
+
 * filename -- Path to the data file, either absolute or relative to job directory where model is running.
 
 * key -- A sequence of strings or numbers giving the path to the desired node. Each separate key may be a single path element or may combine several path elements using forward slash (/) as the delimiter. The effective path will concatenate all of these. Blank path elements between delimiters are ignored ("bob//sam" is treated the same as "bob/sam").
@@ -173,8 +175,8 @@ Returns value of a node in an "M" data file, interpreted as a number. If node is
 ### Mstring("filename","key",...) ###
 Returns value of a node in an "M" data file. If node is missing, the return value is "". See Mmatrix for parameter details.
 
-### norm(A,n) ###
-The n-norm of the matrix A as if it were unwound to a vector.
+### norm(M,n) ###
+The n-norm of the matrix M as if it were unwound to a vector.
 
 * 0 -- Counts the number of nonzero elements.
 * 1 -- "Manhattan distance"
@@ -208,7 +210,7 @@ Keyword arguments -- If several different output() statements reference the same
 * ymax -- Set upper bound on vertical axis. See comments on ymin.
 
 ### pow(a,b) ###
-Normally written as a^b, but this form allows the optional keyword argument "median=value" to specify a hint for fixed-point arithmetic. If the first parameter is a matrix **A**, where **A**=**PLP**<sup>-1</sup> and **L** is a diagonal matrix of the eigenvalues of **A**, then the result is **PL**<sup>b</sup>**P**<sup>-1</sup>, where **L**<sup>b</sup> is computed by applying pow(_l_,b) to the individual elements _l_ of **L**.
+Normally written as a^b, but this form allows the optional keyword argument "median=value" to specify a hint for fixed-point arithmetic.
 
 ### pulse(t,width,period,rise,fall) ###
 Outputs square-wave, sawtooth or triangular patterns over time. The shape is configurable. Each pulse follows this pattern: rise, top, fall, bottom. The wave starts at 0 and rises to 1 in a straight line over some amount time, possibly zero time. Then the wave stays at 1 for a time. Next it falls back to 0, and finally remains at 0 until the next pulse starts. 
@@ -226,8 +228,8 @@ Outputs square-wave, sawtooth or triangular patterns over time. The shape is con
 ### round(a) ###
 Returns the integer closest to a, with ties going to the integer closest to positive infinity.
 
-### rows(A) ###
-Get the number of rows in matrix A.
+### rows(M) ###
+Get the number of rows in matrix M.
 
 ### sat(a)<br/>sat(a,bound)<br/>sat(a,lower,upper) ###
 Saturation function. Equivalent to max(lower,min(upper,a)). When no additional arguments are given, lower=-1 and upper=1. When one additional argument is given, lower=-bound and upper=bound.
@@ -247,8 +249,8 @@ Returns a uniform distribution of random points contained within an ellipsoid. S
 
 * sigma – Scales the random value and determines dimensionality. The result is effectively sigma*u, where u is vector drawn uniformly from a spheroid of radius 1. If sigma is a vector, it is treated as the diagonal of a matrix. The dimensionality of the spheroid will match the number of nonzero elements in the vector. If sigma is a scalar, it is treated as a vector of 3 equal radii. Default is 1.
 
-### sumSquares(A) ###
-Equivalent to norm(A,2)^2, but omitting the idempotent square-root and square operations.
+### sumSquares(M) ###
+Equivalent to norm(M,2)^2, but omitting the idempotent square-root and square operations.
 
 ### tan(angle) ###
 Tangent of angle.
@@ -268,5 +270,5 @@ Returns a quantized value drawn uniformly from a range, calculated as lo+u*step 
 * hi -- Returned value does not exceed hi. It can only reach hi if hi==lo+u*step for some whole number u.
 * step -- Distance between return values. Default is 1.
 
-### unitmap(A,row,column) ###
-Maps the elements of A to a unit square, such that the requested row and column are both in [0,1]. This allows, for example, a neural network structure to be agnostic about the exact dimensions of an image. The matrix is treated as a set of rectangular samples that cover the unit square. This is related to the mapping given by grid(). The value at a given position is determined by bilinear interpolation between the four nearest neighbors in A. Along the edges of A, interpolation is between the two nearest elements. Likewise, any request outside the unit square is fulfilled by the nearest pair of elements.
+### unitmap(M,row,column) ###
+Maps the elements of M to a unit square, such that the requested row and column are both in [0,1]. This allows, for example, a neural network structure to be agnostic about the exact dimensions of an image. The matrix is treated as a set of rectangular samples that cover the unit square. This is related to the mapping given by grid(). The value at a given position is determined by bilinear interpolation between the four nearest neighbors in M. Along the edges of M, interpolation is between the two nearest elements. Likewise, any request outside the unit square is fulfilled by the nearest pair of elements.
