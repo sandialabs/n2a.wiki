@@ -1,4 +1,4 @@
-The following table defines all $ variables. Note: any entries that begin with “A” are attributes of a specific endpoint within the context of a specific connection. In practice, A would be the name of the endpoint within the connection’s equation set.
+The following table defines all $ variables. Entries that begin with “A.” are attributes of a reference within the context of a connection part. The name "A" is merely a stand-in for the actual reference variable.
 
 Several of these are semantically integers. However, to allow for dynamics at runtime, they may be set to non-integers, and will return non-integers. When the value is actually applied by the backend, it gets converted to one of the two closest integers in an unspecified manner. That is, it could be converted by ceil(), floor(), or round(), at the backend's discretion.
 
