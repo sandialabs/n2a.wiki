@@ -1,10 +1,13 @@
-Some metadata tags are reserved by either the GUI application or the various backends. This page is a registry of reserved tag names and their semantics. For backends, this page gives general conventions while leaving detailed information to the page associated with each backend. Some of these tags occur in several different contexts, such as a part or a variable. When the semantics vary between contexts, more than one description may be listed and each one will start by naming the context in parentheses.
+Some metadata tags are reserved by either the GUI application or the various backends. This page is a registry of reserved tag names and their semantics. For backends, this page gives general conventions while leaving detailed information to the page associated with each backend.
 
 * backend={backend name} -- Specifies which backend should execute the model. Default is "internal".
   * {backend name} -- Detailed configuration of a specific backend.
+    * part={part name} -- Indicates that this part gets special treatment, such as mapping to a prefab component. Once a backend is selected, it is free to interpret part names as it sees fit. This tag is not necessary unless the given backend specifically requires it. The optional name overrides the part name to ensure the backend finds the correct mapping.
+    * param={names} -- Indicates that this variable gets special treatment, such as mapping to a parameter of a prefab component. The optional name overrides the variable name. In some case (as specified by the backend) several mappings may be listed, separated by commas.
+    * ignore -- Prevents the backend from giving this item special treatment.
 * gui -- Tags that affect behavior of the GUI application.
-  * arrow -- String specifying arrow type: arrow, circle, circleFill.
-    * straight -- Flag indicating straight line rather than curved.
+  * arrow -- String specifying arrow type on a connection: arrow, circle, circleFill.
+    * straight -- Indicates straight line rather than curved.
   * bounds
     * x, y -- Position of component.
     * width, height -- Size when in closed state.
@@ -14,9 +17,9 @@ Some metadata tags are reserved by either the GUI application or the various bac
       * width, height -- Of parent box in NODE view.
   * category -- A comma-separated list of categories under which to list the part. These appear as folders on the left in the Models tab. A category may be specified as a sub-folder using the forward slash. For example: Base/Synapse puts the part in the Synapse folder inside the Base folder. Any depth of folder is possible.
   * icon -- String containing Base64-encoded image data, typically in PNG format. This specifies the image displayed next to the part in an equation tree or the canvas.
-  * order
+  * order -- Names of items inside a part, listed in the order they should appear in the GUI. Any other names appear in alphabetical order after these.
   * pin={pin name} -- All features associated with dataflow-style modeling store their information under this key. When the key exists but has no bindings specified, then it simply exposes this part as a pin of its containiner. Connections are exposed as inputs. Populations are exposed as outputs. If there are bindings specified, then an explicit name indicates that this part should also be exposed as a pin. If an input pin name ends with "#", then this is an "auto-pin". Auto-pins generate a new pin each time a connection is made to it. Those pins replace # with 1,2,3... This is useful when the number of inputs is not known ahead of time.
-    * alias
+    * alias -- Name of connection endpoint that gets exposed.
     * topic -- A category of information carried inside the pin. Each pin can hold several topics
     * type -- Indicates the data type for the pin. Used only by the Fugu backend.
     * pass={pin name} -- Sets up a pass-through on a connection part. With a pass-through, a connection to an output pin is forwarded to the input pin. In addition, any variables defined in the connection part override corresponding variables in the connection part that ultimately gets bound to the output pin. This allows, for example, to define a dataflow block that simply applies a weight matrix to the connection.
