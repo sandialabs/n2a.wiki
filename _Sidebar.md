@@ -3,5 +3,6 @@
 - [Getting Started](Getting%20Started)
 - [Language](Language)
 - [Backends](Backends)
+- [Metadata Tags](Metadata%20Tags)
 - [Developer HowTo](Developer%20HowTo)
 - [Export Control](Export%20Control)
