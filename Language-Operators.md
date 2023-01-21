@@ -25,9 +25,10 @@
 |               | 9          | \|\|     | Logical OR  |
 |               | 10         | ,        | Separate expressions in a list, or elements in a row of a matrix. |
 |               | 11         | ;        | Separate rows in a matrix |
-| None          | 12         | =        | Defines a variable. By default it is temporary unless the compiler determines that it should be state (saved and buffered). |
+| None          | 12         | =        | Defines a variable. By default it is temporary unless the compiler determines that it must be state (saved and buffered). |
 |               |            | =:       | Defines a variable and explicitly makes it state rather than temporary. |
-|               |            | =+       | Defines a state variable that accumulates the sum across multiple parts. This is a type of reduction operator. There is no corresponding =- operator because this would be ambiguous with an equation that starts with negation. |
+|               |            | =;       | Defines a variable and hints that it should be temporary, even if some criteria are not met (see [Language](Language) on evaluation order). The compiler will respect this if possible, but may still need to make it a state variable. |
+|               |            | =+       | Defines a state variable that accumulates the sum across multiple parts. This is a type of reduction operator. There is no corresponding =- operator because it would be ambiguous with an equation that starts with negation. |
 |               |            | =*       | Accumulates the product |
 |               |            | =/       | Accumulates the quotient (product of reciprocals) |
 |               |            | =<       | Accumulates the minimum |
