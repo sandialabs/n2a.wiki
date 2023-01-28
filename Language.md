@@ -33,35 +33,67 @@ Equations may be of roughly three basic types. A constant is known before execut
     b = a * v   # variable b
     v' = c * g  # differential equation v', which implicitly creates integrated value v
 
-An equation set describes how the state of a part changes at a given instant in time. All equations are evaluated at the same moment, in parallel. This implies that there is no ordering among the equations. One equation cannot build on the results of another at that instant in time. For example:
+The simulator determines how much time has transpired since the last evaluation. Any differential equations are integrated over that interval, and the results become visible at the start of the next time step.
+
+
+## Order of Evaluation ##
+
+A natural question people ask when looking at a set of equations is: Which one is evaluated first? This comes up, for example, if you are writing a simulation in [Matlab](https://www.mathworks.com/products/matlab.html). There, lines of an update function are executed top-to-bottom, and there is a very clear flow of values. The sequence of evaluation is less clear in a declarative language like [LEMS](http://lems.github.io/LEMS) or N2A.
+
+There are two general classes of variables: state and temporary. State variables are stored between simulation cycles. During evaluation they have a current value and a next value. Temporary variables are not stored between cycles. They have only a current value.
+
+The next value of a state variable does not become visible until after the current simulation step is completed. This implies that state variables are orderless. The result is the same regardless of which equation evaluates first. Any circular dependencies are naturally broken. For example:
+
+    a =: c + 1  # The colon indicate that this must be treated as state.
+    b =: a + 1
+    c =: b + 1
+
+| $t  | a   | b   | c   |
+| --- | --- | --- | --- |
+| 0   | 0   | 0   | 0   |
+| 1   | 1   | 1   | 1   |
+| 2   | 2   | 2   | 2   |
+
+Temporaries, on the other hand, do have a distinct order of evaluation. If a depends on c, then c is evaluated before a. If some variable has a cycle of dependencies that leads back to itself, then it cannot be temporary. The compiler automatically breaks cycles by choosing at least one variable in the cycle to be state. The compiler also tries to leave as many variables temporary as possible, because this reduces space cost and allows values to propagate through the equation set faster.
 
     a = c + 1
-    b = a + 1
+    b = a + 1  # Suppose the compiler selects b as the cycle-breaker.
     c = b + 1
 
-Suppose that before the cycle all three variables are 0. After the cycle, all three variables are 1. After the next cycle, all three variables are 2, and so on.
+| $t  | a   | b   | c   |
+| --- | --- | --- | --- |
+| 0   | 2   | 0   | 1   |
+| 1   | 5   | 3   | 4   |
+| 2   | 8   | 6   | 7   |
 
-The simulator determines how much time has transpired since the last evaluation. Any differential equations are integrated over that interval, and the results are available at the moment the equation set is processed.
+You can explicitly mark a variable as state, and thus control which one breaks the cycle:
+
+    a =: c + 1
+    b =  a + 1
+    c =  b + 1
+
+| $t  | a   | b   | c   |
+| --- | --- | --- | --- |
+| 0   | 0   | 1   | 2   |
+| 1   | 3   | 4   | 5   |
+| 2   | 6   | 7   | 8   |
+
+Certain variables are always treated as state. A derivative must be stored so it can be integrated later. An integrated value must be stored because the integration adds onto the previous value. A variable the gets referenced from outside the current equation set must be stored so that the value is available when the other equation set is evaluated. Given these rules, there generally are not any cycles left to be broken. If there are, the compiler tries to pick a variable with the largest number of cycles passing through it. This minimizes the number of variables that are forced to be state.
 
 
-## Multiline Equations ##
+## Conditional Equations ##
 
-The rule is "one variable, one equation". During a given update cycle, only one equation in a given part instance can change a variable. However, multiple instances from multiple part types can write the same variable in a given cycle.
+A variable can have a multi-part equation. Each part of the equation has a unique condition. During a given update cycle, only one of the conditional equations is applied.
 
-**Combining Operator** – A connection modifies values within the parts it connects. This implies that a variable may be modified by more than one equation set during a given update cycle. The connection may simply assign a value, but since all evaluation is unordered this may or may not be the final value of the variable. Alternately, the connection could add some amount to an accumulated value using the append operator "=+". Any variable touched by an append operator becomes a sum. A sum is set to 0 at the start of an update cycle and accumulates value from all equations that address it. Note in particular that the meaning of =+ is different from += in C-like programming languages. It _cannot_ be used as a shortcut for "a = a + b"!
-
-Combining operators are commonly called "reductions". They allow values to accumulate asynchronously, with the new value becoming visible after the host instance's update cycle. Other combining operators include product (=*), quotient (=/), minimum (=<) and maximum (=>).
-
-**Conditional Evaluation** – Sometimes an equation may take several different forms, depending on the state of other variables. Example:
-
-    sgn =  1 @ x > 0
-    sgn = -1 @ x < 0
-    sgn = 0
+    sgn =
+        1  @ x > 0
+        -1 @ x < 0
+        0   # default if no other condition is true
 
 In this example, x is a state variable somewhere else in the equation set, and we are determining its sign.
 
-The expression after the @ is evaluated for each line that defines the same variable. If several are non-zero, then one will be chosen in a simulator-specific fashion. Examples of choice methods include picking a different one at random during each cycle, or always executing the first one. Avoid relying on any particular choice method. It is best to ensure that the conditions are mutually exclusive. There are three weak guarantees about order:
-- Default -- At most one line may have an empty @ expression. The unconditional line will be evaluated last. If no such line exists, then it is possible for no equation to execute for the given variable during the current cycle.
+The expression after the @ is evaluated for each equation. If several are non-zero, then one will be chosen in a simulator-specific fashion. Examples of choice methods include picking a different one at random during each cycle, or always executing the first one. Avoid relying on any particular choice method. It is best to ensure that the conditions are mutually exclusive. There are three weak guarantees about order:
+- Default -- At most one line may have an empty condition. The unconditional line will be evaluated last. If no such line exists, then it is possible for no equation to execute for the given variable during the current cycle.
 - $init -- Any line containing $init in the @ expression will evaluate ahead of any line that does not. A line with "@$init" as the only condition will evaluate last of all the $init lines, effectively the default equation during the init cycle.
 - $connect -- Lines conditioned on $connect will evaluated ahead of lines conditioned on $init. A line conditioned only on $connect will be the default equation during connection tests.
 
@@ -77,20 +109,16 @@ Another use of @ is to evaluate equations at specific places or times in the sim
     b = 5  @ $xyz == [5;5;0]     # only at a certain place
 
     # Initialize c to 5, except at one place in the population.
-    # The first line is treated as the default during init,
-    # so the second line is given precedence.
-    c = 5 @ $init
-    c = 10 @ $init && $xyz == [2;1;0]
+    c =
+        5  @ $init                     # treated as default during init
+        10 @ $init && $xyz == [2;1;0]  # if true, takes precedence over the above line
 
-**Temporaries** – It is sometimes useful to define values that are not held in the state of a part. That is, you do not want to consume memory storing the value between updates. Instead you want to calculate it each time for use in other expressions. Using the temporary assignment operator "=:" keeps a variable out of the part’s state. Example:
 
-    a =: b + c
-    e =  a + d  # equivalent to b + c + d
-    g =  a + f  # equivalent to b + c + f
+## Reductions ##
 
-Temporaries can be thought of as local variables in an update function. They are evaluated only when they are referenced by other equations. A temporary is only evaluated once per cycle, and the value is not stored between cycles. Temporaries must not form a cyclic dependency among themselves, but they may have cyclic dependencies with state variables. Temporaries are not visible outside the local equation set, so other parts cannot reference them.
+A variable in a particular instance can be modified by equations in other instances, and there can be any number of these. For example, this can be used to sum the total amount of current coming into a neuron. The neuron instance holds a variable I, while all the synapse instances contribute some amount of current to I. Reductions are marked by placing the appropriate combination type after the equals sign. Valid combiners are: sum (=+), product (=*), quotient (=/), minimum (=<) and maximum (=>). Note that the meaning of =+ is different from += in C-like programming languages. It _cannot_ be used as a shortcut for "a = a + b"!
 
-A simulator backend should automatically find sub-expressions within the equation set and factor them out to minimize computation. Thus it is not necessary to identify temporaries solely for the sake of optimization.
+A reduction is always a state variable. Values are accumulated asynchronously. Specifically, at the end of a simulation cycle, the "next" value of an accumulator variable is set to an appropriate identity for the type of combiner. If the local instance sets the value of the accumulator, that value is treated as the first contribution during the coming time interval. Then other parts have an opportunity to combine their values into the accumulator. At the start of the next cycle, the accumulated value becomes visible.
 
 
 ## Combining Parts ##
@@ -108,9 +136,10 @@ In some cases, a variable may be defined in both the included set and the contai
 A model can override one or all the conditional equations associated with a given variable in a part that is inherited or included. Example
 
     # In model "Bob":
-    sgn =  1 @ x > 0
-    sgn = -1 @ x < 0
-    sgn = 0
+    sgn =
+        1  @ x > 0
+        -1 @ x < 0
+        0
 
     # In model "Sue":
     $inherit=Bob
@@ -118,16 +147,17 @@ A model can override one or all the conditional equations associated with a give
 
     # Sue's effective equation set after applying inheritance
     $inherit=Bob
-    sgn = 22 @ x > 0  # override
-    sgn = -1 @ x < 0
-    sgn = 0
+    sgn =
+        22 @ x > 0  # override
+        -1 @ x < 0
+        0
 
 Inheritance and inclusion make the construction of large models easy. The N2A software comes bundled with "Example Hodgkin-Huxley Cable", which illustrates these concepts. "Cell Hodgkin-Huxley" functions as both a point neuron and a Hodgkin-Huxley (HH) compartment. It inherits the base model "Compartment", which defines passive compartment equations. HH then includes two ion channels to give full dynamics. The example cable model includes the HH compartment and a voltage-coupling connection to make a complete model.
 
 
 ## Instantiation and Simulation ##
 
-This section describes a fairly specific procedure for simulation which is true mainly of the reference backend. The purpose is to make the intended semantics clear, rather than to overly constrain how other backends behave. Simulation is on a "best effort" basis. A simulator should always try to run its closest approximation of the written model. It should provide warnings when the model contains elements that can’t be simulated according to these expectations. A simulator should only terminate with an error if the model is truly impossible to run, even in some limited form.
+This section describes a fairly specific procedure for simulation which is true mainly of the reference backends. The purpose is to make the intended semantics clear, rather than to overly constrain how other backends behave. Simulation is on a "best effort" basis. A simulator should always try to run its closest approximation of the written model. It should provide warnings when the model contains elements that can’t be simulated according to these expectations. A simulator should only terminate with an error if the model is truly impossible to run, even in some limited form.
 
 N2A reserves some variables to have special meaning during the instantiation of parts. All reserved variables start with the dollar-sign ($). These variables never resolve up the containment hierarchy, but instead have well-defined default values.
 
@@ -154,7 +184,7 @@ The detailed procedure for generating new instances in a population is:
         Assign $index from pool of available numbers, else set $index = i
         Evaluate equations with $init=1
 
-At init time there is an exception to the orderless evaluation rule. Only during this first cycle, values assigned to variables are immediately visible, as if they were all temporaries. The compiler automatically sequences equations in dependency order to maximize spread of information through the set. The goal is to fully initialize the set in a single pass. However, cyclic dependencies could require more than one simulation step to initialize.
+At init time, the order of evaluation takes all dependencies into account, not just those of temporaries. The compiler automatically sequences equations to maximize spread of information through the set. The goal is to fully initialize the set in a single pass. However, cyclic dependencies may still require more than one step to fully initialize.
 
 The procedure for creating connections is:
 
