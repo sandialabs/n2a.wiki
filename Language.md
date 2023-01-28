@@ -155,6 +155,28 @@ A model can override one or all the conditional equations associated with a give
 Inheritance and inclusion make the construction of large models easy. The N2A software comes bundled with "Example Hodgkin-Huxley Cable", which illustrates these concepts. "Cell Hodgkin-Huxley" functions as both a point neuron and a Hodgkin-Huxley (HH) compartment. It inherits the base model "Compartment", which defines passive compartment equations. HH then includes two ion channels to give full dynamics. The example cable model includes the HH compartment and a voltage-coupling connection to make a complete model.
 
 
+## Connections ##
+
+A _connection_ is a special kind of part which makes references to other parts. Each reference has an alias in the local equation set that appears similar to a variable. These are analogous to pointer variables in C-like languages. A connection is able to read and write variables in the referenced parts. This allows it to move values between them and perform calculations. For example, a synapse is generally implemented as a connection. It has a reference to each neuron. It might compute current based on spike events in the pre-synaptic neuron, and apply those currents (via a reduction) to the post-synaptic neuron. The connection can have its own dynamics, so it can implement an arbitrarily complex synapse model.
+
+Connections are instantiated automatically by the simulator. Abstractly, the simulator iterates over all combinations of the respective populations and applies a predicate, expressed in the variable $p, to determine whether a given combination is actually connected. In practice, there are numerous optimizations to avoid exhaustively exploring the entire combinatorial space. For example, connection probability can be based on distance in space. Or the connections may be drawn from a sparse matrix, in which case only non-zero elements are even examined.
+
+Connection aliases are typically named capital letters from the start of the alphabet: A, B, and so on. This is only a convention. A alias can be any valid variable name. A connection can hold any number of aliases. An _endpoint_ is the part type / equation set that an alias refers to. At run-time, the endpoint is the specific instance of that part. Suppose there are three parts, "Synapse", "PreSynaptic" and "PostSynaptic". The aliases might look like this:
+
+    # in "Synapse"
+    A        =  PreSynaptic                # alias, the name of the part as it appears in the model
+    B        =  PostSynaptic               # alias
+    $p       =  exp(-norm(A.$xyz-B.$xyz))  # Gaussian connectivity
+    B.I      =+ current                    # reduction that accumulates current in an instance of "PostSynaptic"
+    current' =  leak_rate                  # local dynamics
+    current  =  peak_current @ event(A.spike)
+    # and so on ...
+
+Sometimes a connection has the same population as both of its endpoints. This raises the question of whether an individual instance can be connected to itself (an autapse), or only to its neighbors. To test whether both ends of a connection are the same instance, compare their aliases. For example:
+
+    $p = A!=B  # only true if A and B refer to different instances
+
+
 ## Instantiation and Simulation ##
 
 This section describes a fairly specific procedure for simulation which is true mainly of the reference backends. The purpose is to make the intended semantics clear, rather than to overly constrain how other backends behave. Simulation is on a "best effort" basis. A simulator should always try to run its closest approximation of the written model. It should provide warnings when the model contains elements that can’t be simulated according to these expectations. A simulator should only terminate with an error if the model is truly impossible to run, even in some limited form.
@@ -199,7 +221,3 @@ The procedure for creating connections is:
             Create new instance of connection
 
 The procedure repeats as necessary until every A has connections >= A.$min.
-
-Sometimes a population connects to itself. This raises the question of whether an individual instance can connect to itself (an autapse), or only to its neighbors. To test whether both ends of a connection are the same instance, compare their aliases. For example:
-
-    $p = A != B  # only true if A and B refer to different instances
