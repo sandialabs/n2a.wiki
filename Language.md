@@ -33,7 +33,7 @@ Equations may be of roughly three basic types. A constant is known before execut
     b = a * v   # variable b
     v' = c * g  # differential equation v', which implicitly creates integrated value v
 
-The simulator determines how much time has transpired since the last evaluation. Any differential equations are integrated over that interval, and the results become visible at the start of the next time step.
+The simulator determines how much time has transpired since the last evaluation. Any differential equations are integrated over that interval, and the results become visible at the start of pending evaluation step.
 
 
 ## Order of Evaluation ##
