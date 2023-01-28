@@ -54,7 +54,7 @@ The next value of a state variable does not become visible until after the curre
 | 1   | 1   | 1   | 1   |
 | 2   | 2   | 2   | 2   |
 
-Temporaries, on the other hand, do have a distinct order of evaluation. If a depends on c, then c is evaluated before a. If some variable has a cycle of dependencies that leads back to itself, then it cannot be temporary. The compiler automatically breaks cycles by choosing at least one variable in the cycle to be state. The compiler also tries to leave as many variables temporary as possible, because this reduces space cost and allows values to propagate through the equation set faster.
+Temporaries, on the other hand, do have a distinct order of evaluation. If a depends on c, then c is evaluated before a. If some variable has a cycle of dependencies that leads back to itself, then it cannot be temporary. The compiler automatically breaks cycles by choosing at least one variable in the cycle to be state. The compiler also tries to make as many variables temporary as possible, because this reduces space cost and allows values to propagate through the equation set faster.
 
     a = c + 1
     b = a + 1  # Suppose the compiler selects b as the cycle-breaker.
