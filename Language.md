@@ -90,10 +90,10 @@ A variable can have a multi-part equation. Each part of the equation has a uniqu
         -1 @ x < 0
         0   # default if no other condition is true
 
-In this example, x is a state variable somewhere else in the equation set, and we are determining its sign.
+In this example, x is a variable somewhere else in the equation set, and we are determining its sign.
 
 The expression after the @ is evaluated for each equation. If several are non-zero, then one will be chosen in a simulator-specific fashion. Examples of choice methods include picking a different one at random during each cycle, or always executing the first one. Avoid relying on any particular choice method. It is best to ensure that the conditions are mutually exclusive. There are three weak guarantees about order:
-- Default -- At most one line may have an empty condition. The unconditional line will be evaluated last. If no such line exists, then it is possible for no equation to execute for the given variable during the current cycle.
+- Default -- At most one line may have an empty condition. The unconditional line will be evaluated last. If no such line exists, then it is possible for no equation to execute for the given variable during the current cycle. In that case, the previous value is copied forward as next value.
 - $init -- Any line containing $init in the @ expression will evaluate ahead of any line that does not. A line with "@$init" as the only condition will evaluate last of all the $init lines, effectively the default equation during the init cycle.
 - $connect -- Lines conditioned on $connect will evaluated ahead of lines conditioned on $init. A line conditioned only on $connect will be the default equation during connection tests.
 
@@ -136,6 +136,8 @@ In some cases, a variable may be defined in both the included set and the contai
 A model can override one or all the conditional equations associated with a given variable in a part that is inherited or included. Example
 
     # In model "Bob":
+    a = 1
+    b = 2
     sgn =
         1  @ x > 0
         -1 @ x < 0
@@ -143,10 +145,15 @@ A model can override one or all the conditional equations associated with a give
 
     # In model "Sue":
     $inherit=Bob
+    b = 3
+    c = 4
     sgn = 22 @ x > 0
 
     # Sue's effective equation set after applying inheritance
     $inherit=Bob
+    a = 1
+    b = 3           # override
+    c = 4
     sgn =
         22 @ x > 0  # override
         -1 @ x < 0
@@ -172,9 +179,13 @@ Connection aliases are typically named capital letters from the start of the alp
     current  =  peak_current @ event(A.spike)
     # and so on ...
 
-Sometimes a connection has the same population as both of its endpoints. This raises the question of whether an individual instance can be connected to itself (an autapse), or only to its neighbors. To test whether both ends of a connection are the same instance, compare their aliases. For example:
+Sometimes a connection has the same population for both of its endpoints. This raises the question of whether an individual instance can be connected to itself (an autapse), or only to its neighbors. To test whether both ends of a connection are the same instance, compare their aliases. For example:
 
     $p = A!=B  # only true if A and B refer to different instances
+
+Aliases are ordered, so you can also write:
+
+    $p = A>B   # uni-directional connectivity with no self-connections
 
 
 ## Instantiation and Simulation ##
