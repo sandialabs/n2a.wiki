@@ -11,9 +11,9 @@ Some metadata tags are reserved by either the GUI application or the various bac
   * bounds
     * x, y -- Position of component.
     * width, height -- Size when in closed state.
-    * open -- Flag indicating open state of node.
+    * open -- Boolean indicating open/close state of node.
       * width, height -- Size when in open state.
-    * parent -- Boolean indicating open/close state when parent in NODE view.
+    * parent -- Boolean indicating open/close state when this node is the parent in NODE view.
       * width, height -- Of parent box in NODE view.
   * category -- A comma-separated list of categories under which to list the part. These appear as folders on the left in the Models tab. A category may be specified as a sub-folder using the forward slash. For example: Base/Synapse puts the part in the Synapse folder inside the Base folder. Any depth of folder is possible.
   * icon -- String containing Base64-encoded image data, typically in PNG format. This specifies the image displayed next to the part in an equation tree or the canvas.
