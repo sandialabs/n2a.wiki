@@ -36,7 +36,7 @@ Any new code should follow our preferred Java formatting style. To prepare Eclip
   * Select Window > Preferences > Java > Code Style > Formatter
   * Import n2a/style-java.xml (and accept it as the style)
 
-If you work on the C Backend, then follow similar steps to import n2a/style-cpp.xml
+If you work on the C Backend, then follow similar steps under C/C++ to import n2a/style-cpp.xml
 
 ## Building the distribution JAR ##
 
