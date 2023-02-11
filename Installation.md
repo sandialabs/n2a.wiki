@@ -5,6 +5,7 @@ You will need to install the following items:
 
 If you have a JRE installed, you should be able to launch the N2A jar by double-clicking it. Alternately, on the command line type: `java -jar n2a.jar`
 
+### For Linux
 Some Linux distros don't supply a desktop configuration for jar files. Without it, command-line is the only way to launch the app. To make jar files conveniently launchable, copy the following text into (for example) ~/.local/share/applications/java-jar.desktop:
 
     [Desktop Entry]
@@ -21,4 +22,4 @@ To make this launcher the default for jar files, you may also need to update (fo
 
     application/x-java-archive=java-jar.desktop;
 
-Alternately, your desktop environment may provide a GUI way to change file associations.
+Alternately, your desktop environment may provide a GUI way to permanently change file associations.
