@@ -38,7 +38,9 @@ Any new code should follow our preferred Java formatting style. To prepare Eclip
 
 If you work on the C Backend, then follow similar steps under C/C++ to import n2a/style-cpp.xml
 
-## Building the distribution JAR ##
+## External Resources ##
+
+### Initial DB ###
 
 The first time you build the jar, and any time you update the base set of models, it is necessary to insert a fresh zip of the models directory into the gov.sandia.n2a.db package. Using a command prompt:
 
@@ -49,6 +51,39 @@ Note that some Windows-based zip tools cannot handle Unicode characters in the f
 
 Copy the resulting initialDB.zip file into N2A/src/gov/sandia/n2a/db. In Eclipse, press F5 to refresh the db package.
 
+### NeuroML/LEMS ###
+
 The LEMS backend uses XML schema files (.xsd) from the LEMS and NeuroML distributions to determine order during export. The latest XSD for each of NeuroML and LEMS should be copied from their respective distributions and placed into N2A/src/gov/sandia/n2a/backend/neuroml. Note that the software can work without these files, but the resulting XML may not be strictly correct.
+
+### Spreadsheet Input ###
+
+MS Excel file input depends on two external software packages: miniz and pugixml. To add them, download the following items and put them in gov/sandia/n2a/backend/vensim/runtime
+
+https://pugixml.org -- Get the release zip, unpack, and place these files in runtime:
+
+    LICENSE.md --> update gov/sandia/n2a/ui/settings/licenses/pugixml
+    pugixml.cpp
+    pugixml.hpp
+    pugiconfig.hpp
+
+Uncomment the following defines in pugiconfig.hpp:
+
+    #define PUGIXML_COMPACT
+    #define PUGIXML_NO_XPATH
+    #define PUGIXML_NO_STL
+    #define PUGIXML_NO_EXCEPTIONS
+    #define PUGIXML_HEADER_ONLY
+
+https://github.com/richgel999/miniz -- Get the release zip, unpack, and place these files in runtime:
+
+    LICENSE --> update gov/sandia/n2a/ui/settings/licenses/miniz
+    miniz.c
+    miniz.h
+
+Uncomment the following define in miniz.h:
+
+    #define MINIZ_NO_ARCHIVE_WRITING_APIS
+
+## Building the distribution JAR ##
 
 To construct the jar, right-click on pom.xml and select Run As > Maven build. Enter "package" as the goal. The resulting jar will appear in n2a/target/N2A-{version}.jar.
