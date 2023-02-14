@@ -42,7 +42,7 @@ If you work on the C Backend, then follow similar steps under C/C++ to import n2
 
 ### Initial DB ###
 
-The first time you build the jar, and any time you update the base set of models, it is necessary to insert a fresh zip of the models directory into the gov.sandia.n2a.db package. Using a command prompt:
+The first time the app starts on a given host, it installs a set of base models and examples. These collections exist as separate projects https://github.com/frothga/n2a-repo-base and https://github.com/frothga/n2a-repo-local. These should be checked out under ~n2a/repos. They are embedded in the app as a zip file. Using the command line:
 
     cd ~/n2a/repos
     zip ../initialDB base/models/* base/references/* local/models/* local/references/*
@@ -51,13 +51,13 @@ Note that some Windows-based zip tools cannot handle Unicode characters in the f
 
 Copy the resulting initialDB.zip file into N2A/src/gov/sandia/n2a/db. In Eclipse, press F5 to refresh the db package.
 
-### NeuroML/LEMS ###
+### LEMS/NeuroML ###
 
 The LEMS backend uses XML schema files (.xsd) from the LEMS and NeuroML distributions to determine order during export. The latest XSD for each of NeuroML and LEMS should be copied from their respective distributions and placed into N2A/src/gov/sandia/n2a/backend/neuroml. Note that the software can work without these files, but the resulting XML may not be strictly correct.
 
 ### Spreadsheet Input ###
 
-MS Excel file input depends on two external software packages: miniz and pugixml. To add them, download the following items and put them in gov/sandia/n2a/backend/vensim/runtime
+MS Excel support is bundled with the Vensim backend. It depends on two external software packages: miniz and pugixml. To add them, download the following items and put them in gov/sandia/n2a/backend/vensim/runtime:
 
 https://pugixml.org -- Get the release zip, unpack, and place these files in runtime:
 
