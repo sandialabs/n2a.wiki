@@ -249,6 +249,19 @@ Returns a uniform distribution of random points contained within an ellipsoid. S
 
 * sigma – Scales the random value and determines dimensionality. The result is effectively sigma*u, where u is vector drawn uniformly from a spheroid of radius 1. If sigma is a vector, it is treated as the diagonal of a matrix. The dimensionality of the spheroid will match the number of nonzero elements in the vector. If sigma is a scalar, it is treated as a vector of 3 equal radii. Default is 1.
 
+### spreadsheet("filename","anchor",row,column) ###
+Retrieves data from a spreadsheet file, typically MS Excel.
+
+* filename -- Path to the data file, either absolute or relative to job directory where model is running.
+
+* anchor -- A standard cell reference string in the form {Sheet name}!{column letter}{row number}. For example, "Sales!B2". Specifies the reference point on which all retrieval operations are based. If omitted, then operations are based on cell A1 of the default sheet.
+
+* row,column -- Zero-based offset from anchor. Default is zero.
+
+Keyword arguments:
+* info={"rows", "columns", "rowsInColumn", "columnsInRow"} -- Instead of retrieving a cell value, this returns information about the available data. "rows" and "columns" refer to region starting at the anchor that encompasses all non-empty cells. "rowsInColumn" gives distance to the first empty cell in the column starting at the anchor. Likewise, "columnsInRow" returns distance to the first empty cell in the row starting at the anchor.
+* prefix -- Value is a string. Causes this function to return a string rather than a number. The return value consists of the prefix followed by a string version of the cell contents. Prefix may be "".
+
 ### sumSquares(M) ###
 Equivalent to norm(M,2)^2, but omitting the idempotent square-root and square operations.
 
