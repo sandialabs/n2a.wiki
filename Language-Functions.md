@@ -44,9 +44,9 @@ However, if your intention is to introduce one simulation cycle of delay in the 
     c = a + 1
 
 ### draw{shape}("filename",p,...) ###
-Functions with the prefix "draw" produce visualizations. Function calls which share the same filename write to the same image buffer. The current image is flushed to disk when $t advances, and the buffer is cleared to start the next visualization. If both 2D and 3D drawing functions are called during a given cycle, then the 2D marks overlay the 3D rendering on a single canvas.
+Functions with the prefix "draw" produce visualizations. Function calls which share the same filename write to the same image buffer. The current image is flushed to disk when $t advances, and the buffer is cleared to start the next visualization. If both 2D and 3D drawing functions are called during a given cycle, then the 2D marks overlay the 3D rendering.
 
-3D drawing follows the conventions of classic OpenGL. This includes how to position the camera, light the scene, and color objects. There are many online resources available (of widely varying quality) to explain these concepts. Default values are set up for rendering a neuron that is roughly 200um across, centered at the origin in the xy plane.
+3D drawing follows the conventions of classic OpenGL. This includes how to position the camera, light the scene, and color objects. There are many online resources (of widely varying quality) to explain these concepts. Default values are set up for rendering a medium-sized neuron centered at the origin with its major axes on the xy plane.
 
 There is a use for the generic draw() function with no shape. Any changes to the configuration of the canvas (such as size, background color or 3D projection matrix) must be specified by the first drawX() call. Subsequent changes will not take effect until the next cycle. It is not possible to predict or control which part evaluates first and thus which drawX() occurs first. One solution is to set the same arguments on every drawX(). Alternately, they can be set once in the top-level part. During the init cycle (and only then), there is a guarantee that the parent executes before any of its children. A generic call to draw() will configure the canvas without making marks on it. Within a single equation set, the compiler will attempt to order equations with generic draw() ahead of drawX() equations.
 
@@ -54,9 +54,9 @@ There is a use for the generic draw() function with no shape. Any changes to the
 
 * p -- Position of the shape, specified by a vector. For 2D drawing functions, origin is at upper-left. The first coordinate is horizontal position, increasing to the right. The second coordinate is vertical position, increasing downward. Both values are in [0,1] unless the raw flag is specified. For 3D drawing functions, the vector follows OpenGL conventions for world space. The raw flag does not apply to 3D coordinates. For generic draw, p is ignored and should be omitted.
 
-* color -- The color of the object being drawn. Default is opaque white. Most 2D drawing functions have this as a positional parameter. Most 3D drawing functions use keyword argument to specify material properties. In the simplest case, use "diffuse" to set the color.
+* color -- Of the object being drawn. Default is opaque white. Most 2D drawing functions have this as a positional parameter. Most 3D drawing functions use keyword arguments to specify material properties. In the simplest case, use "diffuse" to set the color.
 
-Color values can be expressed as either an integer or a vector. Integers can be written in decimal or hexadecimal. Format is ARGB. If alpha is omitted from an integer value, it is assumed by be fully opaque (A=255). If the backend uses 32-bit float to represent numbers, then it may not be possible to specify the alpha channel. It is safer in this case to use a vector. A color vector has up to 4 elements, ordered as RGBA, with values in [0,1]. If the 4th element is omitted, it assumed to be fully opaque (A=1).
+Color values can be expressed as either an integer or a vector. Integers can be written in decimal or hexadecimal. Format is ARGB. If alpha is omitted from an integer value, it is assumed by be fully opaque (A=255). If the backend uses single-precision float to represent numbers, then it may not be possible to specify the alpha channel. It is safer in this case to use a vector. A color vector has up to 4 elements, ordered as RGBA, with values in [0,1]. If the 4th element is omitted, it assumed to be fully opaque (A=1).
 
 Keyword arguments
 * raw=1 -- For 2D drawing functions, interpret position and scale as integer pixel values. Only affects the current drawX() call.
@@ -67,13 +67,13 @@ Keyword arguments
 * timeScale={multiplier} -- Rescales $t before converting it to a presentation time stamp (PTS). The default value of 0 causes the video to play at 24 frames per second, regardless of $t. Otherwise, the value must be positive. This sets the relationship between simtime and walltime when viewing the video, allowing you to slow playback to a reasonable speed. For example, with $t'=1ms and timeScale=33, the video plays at roughly 30 frames per second. That is, each millisecond of simtime occupies 33ms of walltime for the human watching the video.
 * format={name} -- Specifies the container/file format, overriding the file suffix if present. Name follows FFmpeg command-line convention.
 * codec={name} -- Specifies the encoding algorithm. Some containers support several different codecs. This overrides the default. Name follows FFmpeg command-line convention.
-* diffuse={color} -- Labertian reflection color of a 3D object. Default is opaque 80% gray, [0.8;0.8;0.8;1].
+* diffuse={color} -- Lambertian reflection color of a 3D object. Default is opaque 80% gray, [0.8;0.8;0.8;1].
 * ambient={color} -- Non-directional reflection color of a 3D object. This is in response to non-directional light in the scene. At least one light source has to be set up to emit this kind of light for this color to show up. Default is opaque 20% gray, [0.2;0.2;0.2;1].
-* emission={color} -- Amount of light the 3D object emits, regardless of light sources. This light will not be reflected by other objects because OpenGL does not do ray-tracing. See drawLight() for how to add light sources to a scene. Default is opaque black, [0;0;0;1].
-* specular={color} -- Shiny reflection color of a 3D object. Default is opaque black, [0;0;0;1]
-* shininess={factor} -- The exponent on the specular reflection value of a 3D object. Larger values produce a sharper bright spot. Default is 0.
-* view={matrix} -- The camera position. Strictly speaking, this is the inverse of the matrix that rotates and translates the camera into the world frame. In OpenGL terms, the model matrix is always identity, so only the view matrix is specified. Combines with projection matrix to give the full camera matrix. Default value is identity, equivalent to the camera looking down the negative z axis, with y up and x to the right.
-* projection={matrix} -- The deformation between the camera and clip coordinates. The full camera matrix = projection * view. Default value sets orthographic projection of a cube 200um across, centered at the origin.
+* emission={color} -- Amount of light the 3D object emits, regardless of incoming light. This can create a glow or fluorescent effect. This light will not be reflected by other objects. See drawLight() for how to add light sources to a scene. Default is opaque black, [0;0;0;1].
+* specular={color} -- Shiny reflection color of a 3D object. A general hint for use is that metals reflect in the same color as diffuse, while organic materials reflect white. Default is opaque black, [0;0;0;1]
+* shininess={scalar} -- The exponent on the specular reflection value of a 3D object. Larger values produce a sharper bright spot. Default is 0.
+* view={matrix} -- The camera position. Strictly speaking, this is the inverse of the matrix that rotates and translates the camera into the world frame. In OpenGL terms, the model matrix is always identity, so only the view matrix is specified. Combines with projection matrix to fully specify the camera. Default value is identity, equivalent to the camera looking down the negative z axis, with y up and x to the right.
+* projection={matrix} -- The deformation between the camera and clip coordinates. The full camera matrix = projection * view. Default value sets orthographic projection within a cube 100um across, centered at the origin.
 
 ### drawBlock("filename",center,width,height,color) ###
 Draws a filled rectangle, with no separate stroke for the border. See draw() for general description of drawing functions.
@@ -96,6 +96,24 @@ Keyword arguments
 Draws a filled circle, with no separate stroke for the border. See draw() for general description of drawing functions.
 
 * radius -- Size of circle, scaled the same way as center. A value of 1 means radius (not diameter) is full width of image. If mode is "raw", then radius is in pixels. Default value is 0, which produces the smallest possible disc (a single pixel) regardless of scaling mode.
+
+### drawLight("filename",index,position) ###
+Sets up a light source at the given position. See draw() for general description of drawing functions. Lights function similarly to basic canvas setup. They must be in place before any 3D objects are drawn. If a light is changed after the first 3D object is drawn, the change takes effect at the start of the next cycle. The default is a white point source.
+
+* index -- An integer value identifying the source. You can create any number of these, but only the first 8 are guaranteed to exist. The indices do not need to be contiguous.
+
+* position -- In world coordinates. Default is directly behind the camera on the positive z axis, [0;0;1].
+
+Keyword arguments
+* ambient={color} -- Color of non-directional light, reflected by the ambient surface property of 3D objects. Default is opaque black, [0;0;0;1].
+* diffuse={color} -- Color of directional light reflected by the diffuse surface property of 3D objects. Default is opaque white, [1;1;1;1].
+* specular={color} -- Color of directional light that produces shiny reflections on 3D objects. Default is opaque white, [1;1;1;1].
+* spotDirection={vector} -- The direction in which it shines. Default is along the negative z-axis, [0;0;-1]
+* spotExponent={scalar} -- How the light falls off as the angle increase between the object and the direction vector. Default is 0 (no falloff).
+* spotCutoff={angle in degrees} -- Hard limit on the angle between the object and the direction vector. This creates a cone, outside of which the light stops. Can be in [0,90]. If it is instead set to the special value 180, then this source produces parallel lighting over the entire scene, in the given direction, similar to sunlight. In other words, angle to light source is ignored. Default is 180.
+* attenuation0={scalar} -- Light can decrease power over distance according to the formula 1 / (a + b*r + c*r<sup>2</sup>). The "0" here refers to r<sup>0</sup>. Default is 1.
+* attenuation1={scalar} -- See above. This kind of fall off can occur from traveling through an absorbent material like air. Default is 0 (no attenuation).
+* attenuation2={scalar} -- See above. This kind of fall off occurs even in a vacuum, due to spreading the energy over an ever-increasing amount of area. Default is 0 (no attenuation).
 
 ### drawSegment("filename",p1,p2,width,color) ###
 Draws a line between two points. See draw() for general description of drawing functions.
