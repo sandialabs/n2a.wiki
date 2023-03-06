@@ -58,7 +58,7 @@ There is a use for the generic draw() function with no shape. Any changes to the
 
 Color values can be expressed as either an integer or a vector. Integers can be written in decimal or hexadecimal. Format is ARGB. If alpha is omitted from an integer value, it is assumed by be fully opaque (A=255). If the backend uses single-precision float to represent numbers, then it may not be possible to specify the alpha channel. It is safer in this case to use a vector. A color vector has up to 4 elements, ordered as RGBA, with values in [0,1]. If the 4th element is omitted, it assumed to be fully opaque (A=1).
 
-Keyword arguments for file format
+Keyword arguments for output file
 * format={name} -- Specifies the container/file format, overriding the file suffix if present. Name follows FFmpeg command-line convention.
 * codec={name} -- Specifies the encoding algorithm. Some containers support several different codecs. This overrides the default. Name follows FFmpeg command-line convention.
 * timeScale={multiplier} -- Rescales $t before converting it to a presentation time stamp (PTS). The default value of 0 causes the video to play at 24 frames per second, regardless of $t. Otherwise, the value must be positive. This sets the relationship between simtime and walltime when viewing the video, allowing you to slow playback to a reasonable speed. For example, with $t'=1ms and timeScale=33, the video plays at roughly 30 frames per second. That is, each millisecond of simtime occupies 33ms of walltime for the human watching the video.
