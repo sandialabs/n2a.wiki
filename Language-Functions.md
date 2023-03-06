@@ -58,8 +58,7 @@ There is a use for the generic draw() function with no shape. Any changes to the
 
 Color values can be expressed as either an integer or a vector. Integers can be written in decimal or hexadecimal. Format is ARGB. If alpha is omitted from an integer value, it is assumed by be fully opaque (A=255). If the backend uses single-precision float to represent numbers, then it may not be possible to specify the alpha channel. It is safer in this case to use a vector. A color vector has up to 4 elements, ordered as RGBA, with values in [0,1]. If the 4th element is omitted, it assumed to be fully opaque (A=1).
 
-Keyword arguments
-* raw=1 -- For 2D drawing functions, interpret position and scale as integer pixel values. Only affects the current drawX() call.
+Keyword arguments for canvas and file format
 * hold=1 -- Instead of an image sequence, a single image accumulates marks over multiple cycles. Any changes to canvas configuration are ignored until hold becomes zero again.
 * clear={color} -- Initial color of blank canvas. Default is transparent black. Transparency might not be represented in some image file formats.
 * width={pixels} -- Size of image in pixels. If only one of height or width is specified, then the image is square. Default is 1024. Note that for some video formats, each dimension will be rounded up to the nearest multiple of 16 pixels.
@@ -67,13 +66,16 @@ Keyword arguments
 * timeScale={multiplier} -- Rescales $t before converting it to a presentation time stamp (PTS). The default value of 0 causes the video to play at 24 frames per second, regardless of $t. Otherwise, the value must be positive. This sets the relationship between simtime and walltime when viewing the video, allowing you to slow playback to a reasonable speed. For example, with $t'=1ms and timeScale=33, the video plays at roughly 30 frames per second. That is, each millisecond of simtime occupies 33ms of walltime for the human watching the video.
 * format={name} -- Specifies the container/file format, overriding the file suffix if present. Name follows FFmpeg command-line convention.
 * codec={name} -- Specifies the encoding algorithm. Some containers support several different codecs. This overrides the default. Name follows FFmpeg command-line convention.
-* diffuse={color} -- Lambertian reflection color of a 3D object. Default is opaque 80% gray, [0.8;0.8;0.8;1].
+* view={matrix} -- The camera position. Strictly speaking, this is the inverse of the matrix that rotates and translates the camera into the world frame. In OpenGL terms, the model matrix is always identity, so only the view matrix is specified. Combines with projection matrix to fully specify the camera. Default value is identity, equivalent to the camera looking down the negative z axis, with y up and x to the right.
+* projection={matrix} -- The deformation between the camera and clip coordinates. The full camera matrix = projection * view. Default value sets orthographic projection within a cube 100um across, centered at the origin.
+
+Keyword arguments for current drawX() call
+* raw=1 -- For 2D drawing functions, interpret position and scale as integer pixel values.
 * ambient={color} -- Non-directional reflection color of a 3D object. This is in response to non-directional light in the scene. At least one light source has to be set up to emit this kind of light for this color to show up. Default is opaque 20% gray, [0.2;0.2;0.2;1].
+* diffuse={color} -- Lambertian reflection color of a 3D object. Default is opaque 80% gray, [0.8;0.8;0.8;1].
 * emission={color} -- Amount of light the 3D object emits, regardless of incoming light. This can create a glow or fluorescent effect. This light will not be reflected by other objects. See drawLight() for how to add light sources to a scene. Default is opaque black, [0;0;0;1].
 * specular={color} -- Shiny reflection color of a 3D object. A general hint for use is that metals (electrically-conductive materials) reflect in the same color as diffuse, while organic materials (non-conductive) reflect white. Default is opaque black, [0;0;0;1]
 * shininess={scalar} -- The exponent on the specular reflection value of a 3D object. Larger values produce a sharper bright spot. Default is 0.
-* view={matrix} -- The camera position. Strictly speaking, this is the inverse of the matrix that rotates and translates the camera into the world frame. In OpenGL terms, the model matrix is always identity, so only the view matrix is specified. Combines with projection matrix to fully specify the camera. Default value is identity, equivalent to the camera looking down the negative z axis, with y up and x to the right.
-* projection={matrix} -- The deformation between the camera and clip coordinates. The full camera matrix = projection * view. Default value sets orthographic projection within a cube 100um across, centered at the origin.
 
 ### drawBlock("filename",center,width,height,color) ###
 Draws a filled rectangle in 2D, with no separate stroke for the border. See draw() for general description of drawing functions.
