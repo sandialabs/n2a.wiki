@@ -80,17 +80,17 @@ Draws a filled rectangle in 2D, with no separate stroke for the border. See draw
 
 * width,height -- Size of block, scaled the same way as center. A value of 1 means full width of image. If mode is "raw", then values are in pixels rather than a portion of image width. Default value is 0, which produces the smallest possible block (a single pixel) regardless of scaling mode.
 
-### drawCylinder("filename",p0,r0,p1,r1) ###
+### drawCylinder("filename",p1,r1,p2,r2) ###
 Draws a cylinder in 3D. See draw() for general description of drawing functions. The start and end of the cylinder may be different sizes, and openings of the tube may be capped in different ways. This supports, for example, creating visualizations of a neuron soma and dendritic processes. Since the segments need to be chained end-to-end, you might set the start cap to none (open) and the end cap to rounded. This lets the cylinders fit together and make small bends without opening up a gap in the overall surface.
 
-* p0 -- Start position.
-* r0 -- Radius of cylinder at start. If zero, then draws a cone with the tip at p0.
-* p1 -- End position. Must be different than p0, or nothing will be drawn.
-* r1 -- Radius of cylinder at end. If zero, then draws a cone with the tip at p1. Default value is to match r0.
+* p1 -- Start position.
+* r1 -- Radius of cylinder at start. If zero, then draws a cone with the tip at p1.
+* p2 -- End position. Must be different than p1, or nothing will be drawn.
+* r2 -- Radius of cylinder at end. If zero, then draws a cone with the tip at p2. Default value is to match r1 (straight tube).
 
 Keyword arguments
-* cap0={0,1,2} -- Indicates how to fill the hole at the start of the cylinder. 0=open, 1=flat, 2=rounded.
-* cap1={0,1,2} -- Indicates how to fill the hole at the end of the cylinder.
+* cap1={0,1,2} -- Indicates how to fill the hole at the start of the cylinder. 0=open, 1=flat, 2=rounded. Default is 0.
+* cap2={0,1,2} -- Indicates how to fill the hole at the end of the cylinder. See above.
 
 ### drawDisc("filename",center,radius,color) ###
 Draws a filled circle in 2D, with no separate stroke for the border. See draw() for general description of drawing functions.
