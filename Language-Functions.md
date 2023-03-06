@@ -52,7 +52,7 @@ There is a use for the generic draw() function with no shape. Any changes to the
 
 * filename -- Format is determined by suffix. Video formats that support variable framerate will use the value of $t as timestamp. To specify a sequence of still images, include %d in the name. These will be stored in a subdirectory. For example, "frame%d.png" will be stored as jobDir/frame/0.png, 1.png, 2.png, and so on. When [FFmpeg](https://ffmpeg.org) is available on your system, filename is fed directly as the URL for opening an output container, so a wide range of FFmpeg features become possible.
 
-* p -- Position of the shape, specified by a vector. For 2D drawing functions, origin is at upper-left. The first coordinate is horizontal position, increasing to the right. The second coordinate is vertical position, increasing downward. Both values are in [0,1] unless the raw flag is specified. For 3D drawing functions, the vector follows OpenGL conventions for world space. The raw flag does not apply to 3D coordinates. For generic draw, p is ignored and should be omitted.
+* p -- Position of the shape, specified by a vector. For 2D drawing functions, origin is at upper-left. The first coordinate is horizontal position, increasing to the right. The second coordinate is vertical position, increasing downward. Both values are in [0,1] unless the raw flag is specified. For 3D drawing functions, the vector follows OpenGL conventions for world space. The raw flag does not apply to 3D coordinates. For generic draw(), p is ignored and should be omitted.
 
 * color -- Of the object being drawn. Default is opaque white. Most 2D drawing functions have this as a positional parameter. Most 3D drawing functions use keyword arguments to specify material properties. In the simplest case, use "diffuse" to set the color.
 
@@ -70,35 +70,35 @@ Keyword arguments
 * diffuse={color} -- Lambertian reflection color of a 3D object. Default is opaque 80% gray, [0.8;0.8;0.8;1].
 * ambient={color} -- Non-directional reflection color of a 3D object. This is in response to non-directional light in the scene. At least one light source has to be set up to emit this kind of light for this color to show up. Default is opaque 20% gray, [0.2;0.2;0.2;1].
 * emission={color} -- Amount of light the 3D object emits, regardless of incoming light. This can create a glow or fluorescent effect. This light will not be reflected by other objects. See drawLight() for how to add light sources to a scene. Default is opaque black, [0;0;0;1].
-* specular={color} -- Shiny reflection color of a 3D object. A general hint for use is that metals reflect in the same color as diffuse, while organic materials reflect white. Default is opaque black, [0;0;0;1]
+* specular={color} -- Shiny reflection color of a 3D object. A general hint for use is that metals (electrically-conductive materials) reflect in the same color as diffuse, while organic materials (non-conductive) reflect white. Default is opaque black, [0;0;0;1]
 * shininess={scalar} -- The exponent on the specular reflection value of a 3D object. Larger values produce a sharper bright spot. Default is 0.
 * view={matrix} -- The camera position. Strictly speaking, this is the inverse of the matrix that rotates and translates the camera into the world frame. In OpenGL terms, the model matrix is always identity, so only the view matrix is specified. Combines with projection matrix to fully specify the camera. Default value is identity, equivalent to the camera looking down the negative z axis, with y up and x to the right.
 * projection={matrix} -- The deformation between the camera and clip coordinates. The full camera matrix = projection * view. Default value sets orthographic projection within a cube 100um across, centered at the origin.
 
 ### drawBlock("filename",center,width,height,color) ###
-Draws a filled rectangle, with no separate stroke for the border. See draw() for general description of drawing functions.
+Draws a filled rectangle in 2D, with no separate stroke for the border. See draw() for general description of drawing functions.
 
 * width,height -- Size of block, scaled the same way as center. A value of 1 means full width of image. If mode is "raw", then values are in pixels rather than a portion of image width. Default value is 0, which produces the smallest possible block (a single pixel) regardless of scaling mode.
 
 ### drawCylinder("filename",p0,r0,p1,r1) ###
-Draws a cylindrical solid. See draw() for general description of drawing functions. The start and end of the cylinder may be different sizes.
+Draws a cylinder in 3D. See draw() for general description of drawing functions. The start and end of the cylinder may be different sizes, and openings of the tube may be capped in different ways. This supports, for example, creating visualizations of a neuron soma and dendritic processes. Since the segments need to be chained end-to-end, you might set the start cap to none (open) and the end cap to rounded. This lets the cylinders fit together and make small bends without opening up a gap in the overall surface.
 
 * p0 -- Start position.
-* r0 -- Radius of cylinder at start. If zero, then draws a cone with the tip at the start.
-* p1 -- End position. If exactly equal to p0, then draws a sphere of radius r0. See drawSphere() for a cleaner way to do this.
-* r1 -- Radius of cylinder at end. If zero, then draws a cone with the tip at the end. If omitted, then same as r0.
+* r0 -- Radius of cylinder at start. If zero, then draws a cone with the tip at p0.
+* p1 -- End position. Must be different than p0, or nothing will be drawn.
+* r1 -- Radius of cylinder at end. If zero, then draws a cone with the tip at p1. Default value is to match r0.
 
 Keyword arguments
 * cap0={0,1,2} -- Indicates how to fill the hole at the start of the cylinder. 0=open, 1=flat, 2=rounded.
 * cap1={0,1,2} -- Indicates how to fill the hole at the end of the cylinder.
 
 ### drawDisc("filename",center,radius,color) ###
-Draws a filled circle, with no separate stroke for the border. See draw() for general description of drawing functions.
+Draws a filled circle in 2D, with no separate stroke for the border. See draw() for general description of drawing functions.
 
 * radius -- Size of circle, scaled the same way as center. A value of 1 means radius (not diameter) is full width of image. If mode is "raw", then radius is in pixels. Default value is 0, which produces the smallest possible disc (a single pixel) regardless of scaling mode.
 
 ### drawLight("filename",index,position) ###
-Sets up a light source at the given position. See draw() for general description of drawing functions. Lights function similarly to basic canvas setup. They must be in place before any 3D objects are drawn. If a light is changed after the first 3D object is drawn, the change takes effect at the start of the next cycle. The default is a white point source.
+Sets up a light source at the given position in 3D. See draw() for general description of drawing functions. Lights function similarly to basic canvas setup. They must be in place before any 3D objects are drawn. If a light is changed after the first 3D object is drawn, the change takes effect at the start of the next cycle. The default is a white point source.
 
 * index -- An integer value identifying the source. You can create any number of these, but only the first 8 are guaranteed to exist. The indices do not need to be contiguous.
 
@@ -109,21 +109,21 @@ Keyword arguments
 * diffuse={color} -- Color of directional light reflected by the diffuse surface property of 3D objects. Default is opaque white, [1;1;1;1].
 * specular={color} -- Color of directional light that produces shiny reflections on 3D objects. Default is opaque white, [1;1;1;1].
 * spotDirection={vector} -- The direction in which it shines. Default is along the negative z-axis, [0;0;-1]
-* spotExponent={scalar} -- How the light falls off as the angle increase between the object and the direction vector. Default is 0 (no falloff).
-* spotCutoff={angle in degrees} -- Hard limit on the angle between the object and the direction vector. This creates a cone, outside of which the light stops. Can be in [0,90]. If it is instead set to the special value 180, then this source produces parallel lighting over the entire scene, in the given direction, similar to sunlight. In other words, angle to light source is ignored. Default is 180.
-* attenuation0={scalar} -- Light can decrease power over distance according to the formula 1 / (a + b*r + c*r<sup>2</sup>). The "0" here refers to r<sup>0</sup>. Default is 1.
+* spotExponent={scalar} -- A vector between the object and the light source with form some angle with the direction vector. This parameter determine how intensity falls off as a function of that angle. Default is 0 (no falloff).
+* spotCutoff={angle in degrees} -- Hard limit on the angle between the object and the direction vector. This creates a cone, outside of which the light stops. Can be in [0,90]. If it is instead set to the special value 180, then this source produces parallel lighting over the entire scene, in the given direction, similar to sunlight (or any light source at infinity). Default is 180.
+* attenuation0={scalar} -- Light can decrease power over distance according to the formula 1 / (a0 + a1*r + a2*r<sup>2</sup>). The "0" in the name refers to the exponent on r. Default value is 1 (no attenuation).
 * attenuation1={scalar} -- See above. This kind of fall off can occur from traveling through an absorbent material like air. Default is 0 (no attenuation).
 * attenuation2={scalar} -- See above. This kind of fall off occurs even in a vacuum, due to spreading the energy over an ever-increasing amount of area. Default is 0 (no attenuation).
 
 ### drawSegment("filename",p1,p2,width,color) ###
-Draws a line between two points. See draw() for general description of drawing functions.
+Draws a line between two points in 2D. See draw() for general description of drawing functions.
 
 * p1,p2 -- Start and end points for line segment.
 
 * width -- Total thickness of line, scaled the same way as p1 or p2. A value of 1 means full width of image. If mode is "raw", then width is in pixels. Default value is 0, which produces the thinnest possible line (a single pixel) regardless of scaling mode.
 
-### drawSphere("filename",center,radius,color) ###
-Draws a spherical solid. center and radius are both in 3D world space. See draw() for general description of drawing functions.
+### drawSphere("filename",center,radius) ###
+Draws a ball in 3D. See draw() for general description of drawing functions.
 
 ### event(expression,delta,"trigger") ###
 Indicates that expression satisfied the trigger condition at a time delta seconds in the past. This function has two effects. It wakes the instance in which it appears, and returns 1 during the first cycle following the delivery of the event. Returns 0 in all subsequent cycles, until another event is received.
