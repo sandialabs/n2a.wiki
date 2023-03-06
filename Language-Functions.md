@@ -50,39 +50,60 @@ There is a use for the generic draw() function with no shape. Any changes to the
 
 * filename -- Format is determined by suffix. Video formats that support variable framerate will use the value of $t as timestamp. To specify a sequence of still images, include %d in the name. These will be stored in a subdirectory. For example, "frame%d.png" will be stored as jobDir/frame/0.png, 1.png, 2.png, and so on. When [FFmpeg](https://ffmpeg.org) is available on your system, filename is fed directly as the URL for opening an output container, so a wide range of FFmpeg features become possible.
 
-* p -- Position of the shape, specified by a vector. For 2D drawing functions, origin is at upper-left. The first coordinate is horizontal position, increasing to the right. The second coordinate is vertical position, increasing downward. Both values are in [0,1] unless the raw flag is specified. For 3D drawing functions, the vector follows OpenGL conventions. For generic draw, p is ignored and should be omitted.
+* p -- Position of the shape, specified by a vector. For 2D drawing functions, origin is at upper-left. The first coordinate is horizontal position, increasing to the right. The second coordinate is vertical position, increasing downward. Both values are in [0,1] unless the raw flag is specified. For 3D drawing functions, the vector follows OpenGL conventions for world space. The raw flag does not apply to 3D coordinates. For generic draw, p is ignored and should be omitted.
+
+* color -- The color of the object being drawn. Default is opaque white. Most 2D drawing functions have this as a positional parameter. Most 3D drawing functions use keyword argument to specify material properties, following OpenGL conventions. In the simplest case, use "diffuse" to set the color.
+
+Color values can be expressed as either an integer or a vector. Integers can be written in decimal or hexadecimal. Format is ARGB. If alpha is omitted from an integer value, it is assumed by be fully opaque (A=255). If the backend uses 32-bit float to represent numbers, then it may not be possible to specify the alpha channel. It is safer in this case to use a vector. A color vector has up to 4 elements, ordered as RGBA, with values in [0,1]. If the 4th element is omitted, it assumed to be fully opaque (A=1).
 
 Keyword arguments
 * raw=1 -- For 2D drawing functions, interpret position and scale as integer pixel values. Only affects the current drawX() call.
 * hold=1 -- Instead of an image sequence, a single image accumulates marks over multiple cycles. Any changes to canvas configuration are ignored until hold becomes zero again.
-* clear={RGB} -- Initial color of blank canvas, specified as an integer. Can be hexadecimal. Default is black (0x000000).
+* clear={color} -- Initial color of blank canvas. Default is transparent black. Transparency might not be represented in some image file formats.
 * width={pixels} -- Size of image in pixels. If only one of height or width is specified, then the image is square. Default is 1024. Note that for some video formats, each dimension will be rounded up to the nearest multiple of 16 pixels.
 * height={pixels} -- See above.
 * timeScale={multiplier} -- Rescales $t before converting it to a presentation time stamp (PTS). The default value of 0 causes the video to play at 24 frames per second, regardless of $t. Otherwise, the value must be positive. This sets the relationship between simtime and walltime when viewing the video, allowing you to slow playback to a reasonable speed. For example, with $t'=1ms and timeScale=33, the video plays at roughly 30 frames per second. That is, each millisecond of simtime occupies 33ms of walltime for the human watching the video.
 * format={name} -- Specifies the container/file format, overriding the file suffix if present. Name follows FFmpeg command-line convention.
 * codec={name} -- Specifies the encoding algorithm. Some containers support several different codecs. This overrides the default. Name follows FFmpeg command-line convention.
+* diffuse={color} -- Labertian reflection color of a 3D object. Default is opaque 80% gray, [0.8;0.8;0.8;1].
+* ambient={color} -- Non-directional reflection color of a 3D object. This is in response to non-directional light in the scene. At least one light source has to be set up to emit this kind of light for this color to show up. Default is opaque 20% gray, [0.2;0.2;0.2;1].
+* emission={color} -- Amount of light the 3D object emits, regardless of light sources. This light will not be reflected by other objects because OpenGL does not do ray-tracing. See drawLight() for how to add light sources to a scene. Default is opaque black, [0;0;0;1].
+* specular={color} -- Shiny reflection color of a 3D object. Default is opaque black, [0;0;0;1]
+* shininess={factor} -- The exponent on the specular reflection value of a 3D object. Larger values produce a sharper bright spot. Default is 0.
+* view={matrix} -- The camera position, following OpenGL conventions. Strictly speaking, this is the inverse of the matrix that rotates and translates the camera into the world frame. In OpenGL terms, the model matrix is always identity, so only the view matrix is specified. Combines with projection matrix to give the full camera matrix. Default value is identity, equivalent to the camera looking down the negative z axis, with y up and x to the right.
+* projection={matrix} -- The deformation between the camera and clip coordinates, following OpenGL conventions. The full camera matrix = projection * view. Default value is identity.
 
 ### drawBlock("filename",center,width,height,color) ###
-Draws a filled rectangle, with no separate stroke for the border.
+Draws a filled rectangle, with no separate stroke for the border. See draw() for general description of drawing functions.
 
 * width,height -- Size of block, scaled the same way as center. A value of 1 means full width of image. If mode is "raw", then values are in pixels rather than a portion of image width. Default value is 0, which produces the smallest possible block (a single pixel) regardless of scaling mode.
 
-* color -- RGB value specified as an integer. Can be hexadecimal. Default value is white (0xFFFFFF).
+### drawCylinder("filename",p0,r0,p1,r1) ###
+Draws a cylindrical solid. See draw() for general description of drawing functions. The start and end of the cylinder may be different sizes.
+
+* p0 -- Start position.
+* r0 -- Radius of cylinder at start. If zero, then draws a cone with the tip at the start.
+* p1 -- End position. If exactly equal to p0, then draws a sphere of radius r0. See drawSphere() for a cleaner way to do this.
+* r1 -- Radius of cylinder at end. If zero, then draws a cone with the tip at the end. If omitted, then same as r0.
+
+Keyword arguments
+* cap0={0,1,2} -- Indicates how to fill the hole at the start of the cylinder. 0=open, 1=flat, 2=rounded.
+* cap1={0,1,2} -- Indicates how to fill the hole at the end of the cylinder.
 
 ### drawDisc("filename",center,radius,color) ###
-Draws a filled circle, with no separate stroke for the border.
+Draws a filled circle, with no separate stroke for the border. See draw() for general description of drawing functions.
 
 * radius -- Size of circle, scaled the same way as center. A value of 1 means radius (not diameter) is full width of image. If mode is "raw", then radius is in pixels. Default value is 0, which produces the smallest possible disc (a single pixel) regardless of scaling mode.
 
-* color -- RGB value specified as an integer. Can be hexadecimal. Default value is white (0xFFFFFF).
-
 ### drawSegment("filename",p1,p2,width,color) ###
+Draws a line between two points. See draw() for general description of drawing functions.
 
 * p1,p2 -- Start and end points for line segment.
 
 * width -- Total thickness of line, scaled the same way as p1 or p2. A value of 1 means full width of image. If mode is "raw", then width is in pixels. Default value is 0, which produces the thinnest possible line (a single pixel) regardless of scaling mode.
 
-* color -- RGB value specified as an integer. Can be hexadecimal. Default is white (0xFFFFFF).
+### drawSphere("filename",center,radius,color) ###
+Draws a spherical solid. center and radius are both in 3D world space. See draw() for general description of drawing functions.
 
 ### event(expression,delta,"trigger") ###
 Indicates that expression satisfied the trigger condition at a time delta seconds in the past. This function has two effects. It wakes the instance in which it appears, and returns 1 during the first cycle following the delivery of the event. Returns 0 in all subsequent cycles, until another event is received.
