@@ -102,7 +102,7 @@ Sets up a light source at the given position in 3D. See draw() for general descr
 
 * index -- An integer value identifying the source. You can create any number of these, but only the first 8 are guaranteed to exist. The indices do not need to be contiguous.
 
-* mode -- String that indicates the kind of light. "spot" emits a cone of light from the given position in the given direction. "point" emits in all directions from the given position. "sun" is an infinite distance away, so all the rays are parallel in the given direction. In this case position doesn't matter. Default is "sun".
+* mode -- String indicating the kind of light. "spot" emits a cone of light from the given position in the given direction. "point" emits in all directions from the given position. "sun" is an infinite distance away, so all the rays are parallel in the given direction. In this case position doesn't matter. Default is "sun".
 
 Keyword arguments
 * position={vector} -- In world coordinates. Default is directly behind the camera on the positive z axis, [0;0;1].
