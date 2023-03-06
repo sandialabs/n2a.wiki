@@ -58,18 +58,20 @@ There is a use for the generic draw() function with no shape. Any changes to the
 
 Color values can be expressed as either an integer or a vector. Integers can be written in decimal or hexadecimal. Format is ARGB. If alpha is omitted from an integer value, it is assumed by be fully opaque (A=255). If the backend uses single-precision float to represent numbers, then it may not be possible to specify the alpha channel. It is safer in this case to use a vector. A color vector has up to 4 elements, ordered as RGBA, with values in [0,1]. If the 4th element is omitted, it assumed to be fully opaque (A=1).
 
-Keyword arguments for canvas and file format
+Keyword arguments for file format
+* format={name} -- Specifies the container/file format, overriding the file suffix if present. Name follows FFmpeg command-line convention.
+* codec={name} -- Specifies the encoding algorithm. Some containers support several different codecs. This overrides the default. Name follows FFmpeg command-line convention.
+* timeScale={multiplier} -- Rescales $t before converting it to a presentation time stamp (PTS). The default value of 0 causes the video to play at 24 frames per second, regardless of $t. Otherwise, the value must be positive. This sets the relationship between simtime and walltime when viewing the video, allowing you to slow playback to a reasonable speed. For example, with $t'=1ms and timeScale=33, the video plays at roughly 30 frames per second. That is, each millisecond of simtime occupies 33ms of walltime for the human watching the video.
+
+Keyword arguments for canvas setup
 * hold=1 -- Instead of an image sequence, a single image accumulates marks over multiple cycles. Any changes to canvas configuration are ignored until hold becomes zero again.
 * clear={color} -- Initial color of blank canvas. Default is transparent black. Transparency might not be represented in some image file formats.
 * width={pixels} -- Size of image in pixels. If only one of height or width is specified, then the image is square. Default is 1024. Note that for some video formats, each dimension will be rounded up to the nearest multiple of 16 pixels.
 * height={pixels} -- See above.
-* timeScale={multiplier} -- Rescales $t before converting it to a presentation time stamp (PTS). The default value of 0 causes the video to play at 24 frames per second, regardless of $t. Otherwise, the value must be positive. This sets the relationship between simtime and walltime when viewing the video, allowing you to slow playback to a reasonable speed. For example, with $t'=1ms and timeScale=33, the video plays at roughly 30 frames per second. That is, each millisecond of simtime occupies 33ms of walltime for the human watching the video.
-* format={name} -- Specifies the container/file format, overriding the file suffix if present. Name follows FFmpeg command-line convention.
-* codec={name} -- Specifies the encoding algorithm. Some containers support several different codecs. This overrides the default. Name follows FFmpeg command-line convention.
 * view={matrix} -- The camera position. Strictly speaking, this is the inverse of the matrix that rotates and translates the camera into the world frame. In OpenGL terms, the model matrix is always identity, so only the view matrix is specified. Combines with projection matrix to fully specify the camera. Default value is identity, equivalent to the camera looking down the negative z axis, with y up and x to the right.
 * projection={matrix} -- The deformation between the camera and clip coordinates. The full camera matrix = projection * view. Default value sets orthographic projection within a cube 100um across, centered at the origin.
 
-Keyword arguments for current drawX() call
+Keyword arguments for specific drawX() call
 * raw=1 -- For 2D drawing functions, interpret position and scale as integer pixel values.
 * ambient={color} -- Non-directional reflection color of a 3D object. This is in response to non-directional light in the scene. At least one light source has to be set up to emit this kind of light for this color to show up. Default is opaque 20% gray, [0.2;0.2;0.2;1].
 * diffuse={color} -- Lambertian reflection color of a 3D object. Default is opaque 80% gray, [0.8;0.8;0.8;1].
@@ -99,16 +101,16 @@ Draws a filled circle in 2D, with no separate stroke for the border. See draw() 
 
 * radius -- Size of circle, scaled the same way as center. A value of 1 means radius (not diameter) is full width of image. If mode is "raw", then radius is in pixels. Default value is 0, which produces the smallest possible disc (a single pixel) regardless of scaling mode.
 
-### drawLight("filename",index,"mode") ###
+### drawLight("filename",index) ###
 Sets up a light source at the given position in 3D. See draw() for general description of drawing functions. Lights function similarly to basic canvas setup. They must be in place before any 3D objects are drawn. If a light is changed after the first 3D object is drawn, the change takes effect at the start of the next cycle. If no lights are explicitly specified, then a single default light is created automatically.
+
+Lights can be configured in roughly four ways, based on how direction and position are handled. An ambient light provides non-directional illumination in the scene. This is created by setting the ambient color to something besides black. Any light can have an ambient component. A "sun" light is positioned at infinity, so only the direction matters, not location. All rays in the scene are parallel. A "spot" light emits a cone from its position in a given direction, and the light may also dim with distance from the center of the cone. A point light shines in all directions. It's similar to a spotlight but without falloff or a limiting cone. All four configurations can be created with various combinations of the keyword arguments. The default is a point light.
 
 * index -- An integer value identifying the source. You can create any number of these, but only the first 8 are guaranteed to exist. The indices do not need to be contiguous.
 
-* mode -- String indicating the kind of light. "spot" emits a cone of light from the given position in the given direction. "point" emits in all directions from the given position. "sun" is an infinite distance away, so all the rays are parallel in the given direction. In this case position doesn't matter. Default is "sun".
-
 Keyword arguments
-* position={vector} -- In world coordinates. Default is directly behind the camera on the positive z axis, [0;0;1].
-* direction={vector} -- The direction in which it shines. Default is along the negative z-axis, [0;0;-1]
+* position={vector or 0} -- In world coordinates. If this is instead set to the scalar 0, then this is a sun lamp shining from infinity, and only direction matters. Default is [0;0;1].
+* direction={vector} -- Where a spotlight or sun are pointing. Default is along the negative z-axis, [0;0;-1]
 * ambient={color} -- Color of non-directional light, reflected by the ambient surface property of 3D objects. Default is opaque black, [0;0;0;1].
 * diffuse={color} -- Color of directional light reflected by the diffuse surface property of 3D objects. Default is opaque white, [1;1;1;1].
 * specular={color} -- Color of directional light that produces shiny reflections on 3D objects. Default is opaque white, [1;1;1;1].
