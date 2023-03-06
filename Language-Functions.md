@@ -73,10 +73,10 @@ Keyword arguments for canvas setup
 
 Keyword arguments for specific drawX() call
 * raw=1 -- For 2D drawing functions, interpret position and scale as integer pixel values.
-* ambient={color} -- Non-directional reflection color of a 3D object. This is in response to non-directional light in the scene. At least one light source has to be set up to emit this kind of light for this color to show up. Default is opaque 20% gray, [0.2;0.2;0.2;1].
-* diffuse={color} -- Lambertian reflection color of a 3D object. Default is opaque 80% gray, [0.8;0.8;0.8;1].
+* ambient={color} -- Non-directional color of a 3D object. This is in response to non-directional light in the scene. At least one light source has to be set up to emit this kind of light for this color to show up. Default is opaque 20% gray, [0.2;0.2;0.2;1].
+* diffuse={color} -- The main color of a 3D object. Reflects light based on angle and distance from source. Default is opaque 80% gray, [0.8;0.8;0.8;1].
 * emission={color} -- Amount of light the 3D object emits, regardless of incoming light. This can create a glow or fluorescent effect. This light will not be reflected by other objects. See drawLight() for how to add light sources to a scene. Default is opaque black, [0;0;0;1].
-* specular={color} -- Shiny reflection color of a 3D object. A general hint for use is that metals (electrically-conductive materials) reflect in the same color as diffuse, while organic materials (non-conductive) reflect white. Default is opaque black, [0;0;0;1]
+* specular={color} -- Shiny reflection color of a 3D object. A good rule-of-thumb is that metals (electrically conductive) reflect the same color as diffuse, while organic materials (non-conductive) reflect white. Default is opaque black, [0;0;0;1]
 * shininess={scalar} -- The exponent on the specular reflection value of a 3D object. Larger values produce a sharper bright spot. Default is 0.
 
 ### drawBlock("filename",center,width,height,color) ###
