@@ -97,21 +97,22 @@ Draws a filled circle in 2D, with no separate stroke for the border. See draw() 
 
 * radius -- Size of circle, scaled the same way as center. A value of 1 means radius (not diameter) is full width of image. If mode is "raw", then radius is in pixels. Default value is 0, which produces the smallest possible disc (a single pixel) regardless of scaling mode.
 
-### drawLight("filename",index,position) ###
-Sets up a light source at the given position in 3D. See draw() for general description of drawing functions. Lights function similarly to basic canvas setup. They must be in place before any 3D objects are drawn. If a light is changed after the first 3D object is drawn, the change takes effect at the start of the next cycle. The default is a white point source.
+### drawLight("filename",index,"mode") ###
+Sets up a light source at the given position in 3D. See draw() for general description of drawing functions. Lights function similarly to basic canvas setup. They must be in place before any 3D objects are drawn. If a light is changed after the first 3D object is drawn, the change takes effect at the start of the next cycle. If no lights are explicitly specified, then a single default light is created automatically.
 
 * index -- An integer value identifying the source. You can create any number of these, but only the first 8 are guaranteed to exist. The indices do not need to be contiguous.
 
-* position -- In world coordinates. Default is directly behind the camera on the positive z axis, [0;0;1].
+* mode -- String that indicates the kind of light. "spot" emits a cone of light from the given position in the given direction. "point" emits in all directions from the given position. "sun" is an infinite distance away, so all the rays are parallel in the given direction. In this case position doesn't matter. Default is "sun".
 
 Keyword arguments
+* position={vector} -- In world coordinates. Default is directly behind the camera on the positive z axis, [0;0;1].
+* direction={vector} -- The direction in which it shines. Default is along the negative z-axis, [0;0;-1]
 * ambient={color} -- Color of non-directional light, reflected by the ambient surface property of 3D objects. Default is opaque black, [0;0;0;1].
 * diffuse={color} -- Color of directional light reflected by the diffuse surface property of 3D objects. Default is opaque white, [1;1;1;1].
 * specular={color} -- Color of directional light that produces shiny reflections on 3D objects. Default is opaque white, [1;1;1;1].
-* spotDirection={vector} -- The direction in which it shines. Default is along the negative z-axis, [0;0;-1]
-* spotExponent={scalar} -- A vector between the object and the light source with form some angle with the direction vector. This parameter determine how intensity falls off as a function of that angle. Default is 0 (no falloff).
-* spotCutoff={angle in degrees} -- Hard limit on the angle between the object and the direction vector. This creates a cone, outside of which the light stops. Can be in [0,90]. If it is instead set to the special value 180, then this source produces parallel lighting over the entire scene, in the given direction, similar to sunlight (or any light source at infinity). Default is 180.
-* attenuation0={scalar} -- Light can decrease power over distance according to the formula 1 / (a0 + a1*r + a2*r<sup>2</sup>). The "0" in the name refers to the exponent on r. Default value is 1 (no attenuation).
+* spotExponent={scalar} -- A vector between the object and the light will form an angle with the direction vector. This parameter determines how intensity falls off as a function of that angle. This causes a spotlight to soften as the object moves away from the center of the cone. Default is 0 (no falloff).
+* spotCutoff={angle in degrees} -- Hard limit on the angle between the object and the direction vector. This creates a cone, outside of which the light stops. Can be in [0,90], or 180 to disable cutoff checking. Default is 180.
+* attenuation0={scalar} -- Light can decrease power over distance according to the formula 1 / (a<sub>0</sub> + a<sub>1</sub>r + a<sub>2</sub>r<sup>2</sup>). Default value is 1 (no attenuation).
 * attenuation1={scalar} -- See above. This kind of fall off can occur from traveling through an absorbent material like air. Default is 0 (no attenuation).
 * attenuation2={scalar} -- See above. This kind of fall off occurs even in a vacuum, due to spreading the energy over an ever-increasing amount of area. Default is 0 (no attenuation).
 
