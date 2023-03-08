@@ -54,7 +54,7 @@ There is a use for the generic draw() function with no shape. Any changes to the
 
 * p -- Position of the shape, specified by a vector. For 2D drawing functions, origin is at upper-left. The first coordinate is horizontal position, increasing to the right. The second coordinate is vertical position, increasing downward. Both values are in [0,1] unless the raw flag is specified. For 3D drawing functions, the vector follows OpenGL conventions for world space. The raw flag does not apply to 3D coordinates. For generic draw(), p is ignored and should be omitted.
 
-* color -- Of the object being drawn. Default is opaque white. Most 2D drawing functions have this as a positional parameter. Most 3D drawing functions use keyword arguments to specify material properties. In the simplest case, use "diffuse" to set the color.
+* color -- Of the object being drawn. Most 2D drawing functions have this as a positional parameter. Default for 2D objects is opaque white. Most 3D drawing functions use keyword arguments to specify material properties. In the simplest case, use "diffuse" to specify the object color.
 
 Color values can be expressed as either an integer or a vector. Integers can be written in decimal or hexadecimal. Format is ARGB. If alpha is omitted from an integer value, it is assumed by be fully opaque (A=255). If the backend uses single-precision float to represent numbers, then it may not be possible to specify the alpha channel. It is safer in this case to use a vector. A color vector has up to 4 elements, ordered as RGBA, with values in [0,1]. If the 4th element is omitted, it assumed to be fully opaque (A=1).
 
@@ -73,10 +73,10 @@ Keyword arguments for canvas setup
 
 Keyword arguments for specific drawX() call
 * raw=1 -- For 2D drawing functions, interpret position and scale as integer pixel values.
-* ambient={color} -- Non-directional color of a 3D object. This is in response to non-directional light in the scene. At least one light source has to be set up to emit this kind of light for this color to show up. Default is opaque 20% gray, [0.2;0.2;0.2;1].
-* diffuse={color} -- The main color of a 3D object. Reflects light based on angle and distance from source. Default is opaque 80% gray, [0.8;0.8;0.8;1].
-* emission={color} -- Amount of light the 3D object emits, regardless of incoming light. This can create a glow or fluorescent effect. This light will not be reflected by other objects. See drawLight() for how to add light sources to a scene. Default is opaque black, [0;0;0;1].
-* specular={color} -- Shiny reflection color of a 3D object. A good rule-of-thumb is that metals (electrically conductive) reflect the same color as diffuse, while organic materials (non-conductive) reflect white. Default is opaque black, [0;0;0;1]
+* ambient={color} -- Non-directional color of a 3D object. This is in response to non-directional light in the scene. At least one light source has to be set up to emit this kind of light for this color to show up. Default is 20% gray, [0.2;0.2;0.2].
+* diffuse={color} -- The main color of a 3D object. Reflects light based on angle and distance from source. This is the only material property that accepts a transparency component. Default is 80% gray at full opacity, [0.8;0.8;0.8;1].
+* emission={color} -- Amount of light the 3D object emits, regardless of incoming light. This can create a glow or fluorescent effect. This light will not be reflected by other objects. See drawLight() for how to add light sources to a scene. Default is black, [0;0;0].
+* specular={color} -- Shiny reflection color of a 3D object. A good rule-of-thumb is that metals (electrically conductive) reflect the same color as diffuse, while organic materials (non-conductive) reflect white. Default is black, [0;0;0]
 * shininess={scalar} -- The exponent on the specular reflection value of a 3D object. Larger values produce a sharper bright spot. Default is 0.
 
 ### drawBlock("filename",center,width,height,color) ###
@@ -114,9 +114,9 @@ Keyword arguments
 * active={0 or 1} -- Turns the light on or off. Default is 1 (on). This argument is only needed if you want to disable a light created by a previous call to drawLight().
 * position={vector or 0} -- In world coordinates. If this is instead set to the scalar 0, then this is a sun lamp shining from infinity, and only direction matters. Default is [0;0;1].
 * direction={vector} -- Where a spotlight or sun are pointing. Default is along the negative z-axis, [0;0;-1]
-* ambient={color} -- Color of non-directional light, reflected by the ambient surface property of 3D objects. Default is opaque black, [0;0;0;1].
-* diffuse={color} -- Color of directional light reflected by the diffuse surface property of 3D objects. Default is opaque white, [1;1;1;1].
-* specular={color} -- Color of directional light that produces shiny reflections on 3D objects. Default is opaque white, [1;1;1;1].
+* ambient={color} -- Color of non-directional light, reflected by the ambient surface property of 3D objects. Default is black, [0;0;0].
+* diffuse={color} -- Color of directional light reflected by the diffuse surface property of 3D objects. Default is white, [1;1;1].
+* specular={color} -- Color of directional light that produces shiny reflections on 3D objects. Default is white, [1;1;1].
 * spotExponent={scalar} -- A vector between the object and the light will form an angle with the direction vector. This parameter determines how intensity falls off as a function of that angle. This causes a spotlight to soften as the object moves away from the center of the cone. Default is 0 (no falloff).
 * spotCutoff={angle in degrees} -- Hard limit on the angle between the object and the direction vector. This creates a cone, outside of which the light stops. Can be in [0,90], or 180 to disable cutoff checking. Default is 180.
 * attenuation0={scalar} -- Light can decrease power over distance according to the formula 1 / (a<sub>0</sub> + a<sub>1</sub>r + a<sub>2</sub>r<sup>2</sup>). Default value is 1 (no attenuation).
