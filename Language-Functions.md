@@ -78,11 +78,13 @@ Keyword arguments for specific drawX() call
 * emission={color} -- Amount of light the 3D object emits, regardless of incoming light. This can create a glow or fluorescent effect. This light will not be reflected by other objects. See drawLight() for how to add light sources to a scene. Default is black, [0;0;0].
 * specular={color} -- Shiny reflection color of a 3D object. A good rule-of-thumb is that metals (electrically conductive) reflect the same color as diffuse, while organic materials (non-conductive) reflect white. Default is black, [0;0;0]
 * shininess={scalar} -- The exponent on the specular reflection value of a 3D object. Larger values produce a sharper bright spot. Default is 0.
+* model={matrix} -- A matrix that projects the 3D base object into the world, following the model-view-projection convention in OpenGL. The model matrix can include modifications to shape such as scaling and rotation. While it can also include translation, 3D drawing functions also take translation as a positional argument. This is applied last. Since transformations are applied right to left, this is equivalent to `glTranslate(...)*model`.
 
-### drawBlock("filename",center,width,height,color) ###
-Draws a filled rectangle in 2D, with no separate stroke for the border. See draw() for general description of drawing functions.
+### drawCube("filename",center) ###
+Draws a cube in 3D. See draw() for general description of drawing functions. The base cube is centered at the origin with a width of 1 along each axis.
 
-* width,height -- Size of block, scaled the same way as center. A value of 1 means full width of image. If mode is "raw", then values are in pixels rather than a portion of image width. Default value is 0, which produces the smallest possible block (a single pixel) regardless of scaling mode.
+Keyword arguments
+* model -- Produces different dimensions and orientations.
 
 ### drawCylinder("filename",p1,r1,p2,r2) ###
 Draws a cylinder in 3D. See draw() for general description of drawing functions. The start and end of the cylinder may be different sizes, and openings of the tube may be capped in different ways. This supports, for example, creating visualizations of a neuron soma and dendritic processes. Since the segments need to be chained end-to-end, you might set the start cap to none (open) and the end cap to rounded. This lets the cylinders fit together and make small bends without opening up a gap in the overall surface.
@@ -97,6 +99,8 @@ Keyword arguments
 * cap2={0,1,2} -- Indicates how to fill the hole at the end of the cylinder. See above.
 * steps={count} -- How many sides the tube should have. This controls level of effort and quality of the rendering. Default is 6.
 * stepsCap={count} -- How many rings should the hemisphere on the end have. This controls level of effort and quality of the rendering. Default is steps/4. A value of 0 produces a cone.
+
+Note that drawCylinder() does not accept "model" as a keyword argument, since the shape is fully specified by positional arguments.
 
 ### drawDisc("filename",center,radius,color) ###
 Draws a filled circle in 2D, with no separate stroke for the border. See draw() for general description of drawing functions.
@@ -132,6 +136,18 @@ Draws a line between two points in 2D. See draw() for general description of dra
 
 ### drawSphere("filename",center,radius) ###
 Draws a ball in 3D. See draw() for general description of drawing functions.
+
+* radius -- Specifies uniform scaling. This is applied after the given model matrix and before translation to the given center.
+
+Keyword arguments
+* steps -- Number of subdivision levels to use. 0 means basic icosphere, a 12-face polyhedron. Each level after that adds one subdivision. This cuts the edges in half with new vertices. One step of subdivision creates 4 new faces to replace each previous face. Be careful! The number of faces is 12*4<sup>steps</sup>, so steps=10 is about 12 million faces. Default is 1 (48 faces).
+Keyword arguments
+* model -- This enables you to turn the sphere into an ellipse at some orientation. For example: `model=glRotate(45,0,0,1)*glScale(1,2,1)`. This will make a sphere elongated along the y axis, then rotated 45 degrees around the z axis.
+
+### drawSquare("filename",center,width,height,color) ###
+Draws a filled rectangle in 2D, with no separate stroke for the border. See draw() for general description of drawing functions.
+
+* width,height -- Size of block, scaled the same way as center. A value of 1 means full width of image. If mode is "raw", then values are in pixels rather than a portion of image width. Default value is 0, which produces the smallest possible block (a single pixel) regardless of scaling mode.
 
 ### event(expression,delta,"trigger") ###
 Indicates that expression satisfied the trigger condition at a time delta seconds in the past. This function has two effects. It wakes the instance in which it appears, and returns 1 during the first cycle following the delivery of the event. Returns 0 in all subsequent cycles, until another event is received.
