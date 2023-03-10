@@ -2,7 +2,7 @@ All backends are expected to support these functions, though exceptions may exis
 
 Most "three letter" functions have the same meaning as typically defined by the C standard library. The semantics of real-valued functions (that is, R->R) are extended to act as a visitor on the elements of matrix. Thus, cos(**M**) is the same as cos(_m_) for all elements _m_ of **M**, and the return value is another matrix with the processed elements. Exceptions to this rule are noted below.
 
-All angles are in radians.
+All angles are in radians unless noted otherwise.
 
 ### A=connect(name,...) ###
 Declares that A is a reference to a connected part. The list of part names is a hint about what this connection expects. Connections may be made to any part that has the right structure, even if it is not listed. Connection references are typically named capital letters at the start of the alphabet, but they can be named anything.
@@ -46,9 +46,9 @@ However, if your intention is to introduce one simulation cycle of delay in the 
 ### draw{shape}("filename",p,...) ###
 Functions with the prefix "draw" produce visualizations. Function calls which share the same filename write to the same image buffer. The current image is flushed to disk when $t advances, and the buffer is cleared to start the next visualization. If both 2D and 3D drawing functions are called during a given cycle, then the 2D marks overlay the 3D rendering.
 
-3D drawing follows the conventions of classic OpenGL. This includes how to position the camera, light the scene, and color objects. There are many online resources (of widely varying quality) to explain these concepts. Default values are set up for rendering a medium-sized neuron centered at the origin with its major axes on the xy plane.
+3D drawing follows the conventions of classic OpenGL. This includes how to position the camera, light the scene, and color objects. There are many online resources (of widely varying quality) to explain these concepts. Default values are set up for rendering a medium-sized neuron centered at the origin with its major axes on the xy plane. Also note the gl* functions. These generate 4x4 transformation matrices that are useful for configuring 3D draw functions.
 
-There is a use for the generic draw() function with no shape. Any changes to the configuration of the canvas (such as size, background color or 3D projection matrix) must be specified by the first drawX() call. Subsequent changes will not take effect until the next cycle. It is not possible to predict or control which part evaluates first and thus which drawX() occurs first. One solution is to set the same arguments on every drawX(). Alternately, they can be set once in the top-level part. During the init cycle (and only then), there is a guarantee that the parent executes before any of its children. A generic call to draw() will configure the canvas without making marks on it. Within a single equation set, the compiler will attempt to order equations with generic draw() ahead of drawX() equations.
+There is a use for the generic draw() function with no shape. The canvas configuration (such as size, background color or 3D projection matrix) becomes locked after the first drawX() call. Subsequent changes are held until the next cycle starts. It is not possible to predict or control which part evaluates first and thus which drawX() occurs first. One solution is to set the same canvas arguments on every drawX(), but this tedious. The real issue is how to configure the canvas properly in cycle 0. During the init cycle (and only then), there is a guarantee that the parent executes before any of its children. A generic call to draw() will configure the canvas without making marks on it. Within a single equation set, the compiler will attempt to order equations with generic draw() ahead of drawX() equations.
 
 * filename -- Format is determined by suffix. Video formats that support variable framerate will use the value of $t as timestamp. To specify a sequence of still images, include %d in the name. These will be stored in a subdirectory. For example, "frame%d.png" will be stored as jobDir/frame/0.png, 1.png, 2.png, and so on. When [FFmpeg](https://ffmpeg.org) is available on your system, filename is fed directly as the URL for opening an output container, so a wide range of FFmpeg features become possible.
 
@@ -68,7 +68,7 @@ Keyword arguments for canvas setup
 * clear={color} -- Initial color of blank canvas. Default is transparent black. Transparency might not be represented in some image file formats.
 * width={pixels} -- Size of image in pixels. If only one of height or width is specified, then the image is square. Default is 1024. Note that for some video formats, each dimension will be rounded up to the nearest multiple of 16 pixels.
 * height={pixels} -- See above.
-* view={matrix} -- The camera position. Strictly speaking, this is the inverse of the matrix that rotates and translates the camera into the world frame. Combines with projection matrix to fully specify the camera. Default value is identity, equivalent to the camera looking down the negative z axis, with y up and x to the right.
+* view={matrix} -- The camera position. Strictly speaking, this is the inverse of the matrix that rotates and translates the camera into the world frame. Combines with projection matrix to fully specify the camera. Default value is identity, equivalent to the camera looking along the negative z axis, with y up and x to the right.
 * projection={matrix} -- The deformation between the camera and clip coordinates. The full camera matrix = projection * view. Default value sets orthographic projection within a cube 100um across, centered at the origin. This is comparable to seeing through a microscope.
 
 Keyword arguments for specific drawX() call
