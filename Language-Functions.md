@@ -78,13 +78,13 @@ Keyword arguments for specific drawX() call
 * emission={color} -- Amount of light the 3D object emits, regardless of incoming light. This can create a glow or fluorescent effect. This light will not be reflected by other objects. See drawLight() for how to add light sources to a scene. Default is black, [0;0;0].
 * specular={color} -- Shiny reflection color of a 3D object. A good rule-of-thumb is that metals (electrically conductive) reflect the same color as diffuse, while organic materials (non-conductive) reflect white. Default is black, [0;0;0]
 * shininess={scalar} -- The exponent on the specular reflection value of a 3D object. Larger values produce a sharper bright spot. Default is 0.
-* model={matrix} -- A matrix that projects the 3D base object into the world, following the model-view-projection convention in OpenGL. The model matrix can include modifications to shape such as scaling and rotation. While it can also include translation, 3D drawing functions also take translation as a positional argument. This is applied last. Since transformations are applied right to left, this is equivalent to `glTranslate(p)*model`.
+* model={matrix} -- A matrix that projects the 3D base object into the world, following the model-view-projection convention in OpenGL. The model matrix can include modifications to shape such as scaling and rotation. While this matrix can move the object, 3D drawing functions also respect the position argument. This is applied last. Since transformations are applied right to left, this is equivalent to `glTranslate(p)*model`.
 
 ### drawCube("filename",center) ###
 Draws a cube in 3D. See draw() for general description of drawing functions. The base cube is centered at the origin with a width of 1 along each axis.
 
 Keyword arguments
-* model -- Produces different dimensions and orientations. Because the base cube is 1 unit on a side, a call to glScale() gives exactly the sizes specified.
+* model -- Produces different width, height, depth and orientation.
 
 ### drawCylinder("filename",p1,r1,p2,r2) ###
 Draws a cylinder in 3D. See draw() for general description of drawing functions. The start and end of the cylinder may be different sizes, and openings of the tube may be capped in different ways. This supports, for example, creating visualizations of a neuron soma and dendritic processes. Since the segments need to be chained end-to-end, you might set the start cap to none (open) and the end cap to rounded. This lets the cylinders fit together and make small bends without opening up a gap in the overall surface.
@@ -126,6 +126,12 @@ Keyword arguments
 * attenuation0={scalar} -- Light can decrease power over distance according to the formula 1 / (a<sub>0</sub> + a<sub>1</sub>r + a<sub>2</sub>r<sup>2</sup>). Default value is 1 (no attenuation).
 * attenuation1={scalar} -- See above. This kind of fall off can occur from traveling through an absorbent material like air. Default is 0 (no attenuation).
 * attenuation2={scalar} -- See above. This kind of fall off occurs even in a vacuum, due to spreading the energy over an ever-increasing amount of area. Default is 0 (no attenuation).
+
+### drawPlane("filename",center) ###
+Draws a flat square in 3D. See draw() for general description of drawing functions. The base object is in the x-y plane, centered at the origin, facing along the positive z axis, with a width and height of 1.
+
+Keyword arguments
+* model -- Produces different width, height and orientation.
 
 ### drawSegment("filename",p1,p2,width,color) ###
 Draws a line between two points in 2D. See draw() for general description of drawing functions.
