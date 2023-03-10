@@ -52,7 +52,7 @@ There is a use for the generic draw() function with no shape. Any changes to the
 
 * filename -- Format is determined by suffix. Video formats that support variable framerate will use the value of $t as timestamp. To specify a sequence of still images, include %d in the name. These will be stored in a subdirectory. For example, "frame%d.png" will be stored as jobDir/frame/0.png, 1.png, 2.png, and so on. When [FFmpeg](https://ffmpeg.org) is available on your system, filename is fed directly as the URL for opening an output container, so a wide range of FFmpeg features become possible.
 
-* p -- Position of the shape, specified by a vector. For 2D drawing functions, origin is at upper-left. The first coordinate is horizontal position, increasing to the right. The second coordinate is vertical position, increasing downward. Both values are in [0,1] unless the raw flag is specified. For 3D drawing functions, the vector follows OpenGL conventions for world space. The raw flag does not apply to 3D coordinates. For generic draw(), p is ignored and should be omitted.
+* p -- Position of the shape, specified by a vector. For 2D drawing functions, origin is at upper-left. The first coordinate is horizontal position, increasing to the right. The second coordinate is vertical position, increasing downward. Both values are in [0,1] unless the raw flag is specified. For 3D drawing functions, the vector follows OpenGL conventions for world space. The default value for 3D is the origin, [0;0;0]. The raw flag does not apply to 3D coordinates. For generic draw(), p is ignored and should be omitted.
 
 * color -- Of the object being drawn. Most 2D drawing functions have this as a positional parameter. Default for 2D objects is opaque white. Most 3D drawing functions use keyword arguments to specify material properties. In the simplest case, use "diffuse" to specify the object color.
 
@@ -78,13 +78,13 @@ Keyword arguments for specific drawX() call
 * emission={color} -- Amount of light the 3D object emits, regardless of incoming light. This can create a glow or fluorescent effect. This light will not be reflected by other objects. See drawLight() for how to add light sources to a scene. Default is black, [0;0;0].
 * specular={color} -- Shiny reflection color of a 3D object. A good rule-of-thumb is that metals (electrically conductive) reflect the same color as diffuse, while organic materials (non-conductive) reflect white. Default is black, [0;0;0]
 * shininess={scalar} -- The exponent on the specular reflection value of a 3D object. Larger values produce a sharper bright spot. Default is 0.
-* model={matrix} -- A matrix that projects the 3D base object into the world, following the model-view-projection convention in OpenGL. The model matrix can include modifications to shape such as scaling and rotation. While it can also include translation, 3D drawing functions also take translation as a positional argument. This is applied last. Since transformations are applied right to left, this is equivalent to `glTranslate(...)*model`.
+* model={matrix} -- A matrix that projects the 3D base object into the world, following the model-view-projection convention in OpenGL. The model matrix can include modifications to shape such as scaling and rotation. While it can also include translation, 3D drawing functions also take translation as a positional argument. This is applied last. Since transformations are applied right to left, this is equivalent to `glTranslate(p)*model`.
 
 ### drawCube("filename",center) ###
 Draws a cube in 3D. See draw() for general description of drawing functions. The base cube is centered at the origin with a width of 1 along each axis.
 
 Keyword arguments
-* model -- Produces different dimensions and orientations.
+* model -- Produces different dimensions and orientations. Because the base cube is 1 unit on a side, a call to glScale() gives exactly the sizes specified.
 
 ### drawCylinder("filename",p1,r1,p2,r2) ###
 Draws a cylinder in 3D. See draw() for general description of drawing functions. The start and end of the cylinder may be different sizes, and openings of the tube may be capped in different ways. This supports, for example, creating visualizations of a neuron soma and dendritic processes. Since the segments need to be chained end-to-end, you might set the start cap to none (open) and the end cap to rounded. This lets the cylinders fit together and make small bends without opening up a gap in the overall surface.
@@ -100,7 +100,7 @@ Keyword arguments
 * steps={count} -- How many sides the tube should have. This controls level of effort and quality of the rendering. Default is 6.
 * stepsCap={count} -- How many rings should the hemisphere on the end have. This controls level of effort and quality of the rendering. Default is steps/4. A value of 0 produces a cone.
 
-Note that drawCylinder() does not accept "model" as a keyword argument, since the shape is fully specified by positional arguments.
+Does not accept "model" as a keyword argument, since the shape is fully specified by positional arguments.
 
 ### drawDisc("filename",center,radius,color) ###
 Draws a filled circle in 2D, with no separate stroke for the border. See draw() for general description of drawing functions.
@@ -137,12 +137,11 @@ Draws a line between two points in 2D. See draw() for general description of dra
 ### drawSphere("filename",center,radius) ###
 Draws a ball in 3D. See draw() for general description of drawing functions.
 
-* radius -- Specifies uniform scaling. This is applied after the given model matrix and before translation to the given center.
+* radius -- Specifies uniform scaling. This is applied after the given model matrix and before translation to the given center. Default is 1.
 
 Keyword arguments
 * steps -- Number of subdivision levels to use. 0 means basic icosphere, a 12-face polyhedron. Each level after that adds one subdivision. This cuts the edges in half with new vertices. One step of subdivision creates 4 new faces to replace each previous face. Be careful! The number of faces is 12*4<sup>steps</sup>, so steps=10 is about 12 million faces. Default is 1 (48 faces).
-Keyword arguments
-* model -- This enables you to turn the sphere into an ellipse at some orientation. For example: `model=glRotate(45,0,0,1)*glScale(1,2,1)`. This will make a sphere elongated along the y axis, then rotated 45 degrees around the z axis.
+* model -- This enables you to turn the sphere into an ellipse at some orientation. For example: `model=glRotate(45,0,0,1)*glScale(1,2,1)` will make a sphere elongated on the y axis then rotated 45 degrees around the z axis.
 
 ### drawSquare("filename",center,width,height,color) ###
 Draws a filled rectangle in 2D, with no separate stroke for the border. See draw() for general description of drawing functions.
@@ -174,6 +173,67 @@ Returns the closest integer less than or equal to a.
 Returns a random draw from a Gaussian distribution with mean 0 and variance sigma<sup>2</sup>. See uniform().
 
 * sigma – Scales the random value and determines dimensionality of the result. If sigma is a scalar, the result is a scalar. If sigma is a matrix, the result is effectively sigma*g, where g is vector of Gaussian draws with variance 1. If sigma is a vector, it is treated as the diagonal of a matrix. Default sigma is 1.<br>Notice that sigma is **not** the covariance of the distribution, but rather the square-root of the covariance.
+
+### glFrustum(left,right,bottom,top,near,far) ###
+Returns a 4x4 perspective projection matrix. Equivalently, the matrix specifies a frustum of space that gets reshaped into a unit cube around the camera. The frustum is defined in the camera's local coordinate frame (view space rather than world space). This is a convenience function for creating the projection matrix. See the [OpenGL man page](https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glFrustum.xml) for how the matrix is generated.
+
+* left,right -- Position of clip planes on the x axis.
+
+* top,bottom -- Position of clip planes on the y axis.
+
+* near,far -- Position of clip planes on the z axis. Must both be positive. (This violates the convention that the camera looks along the negative z axis, but this is how OpenGL has done it for decades.)
+
+### glLookAt(eye,center,up) ###
+Returns a 4x4 matrix that will position the camera at "eye", looking toward "center", with vertical axis aligned with "up". This is a convenience function for creating the view matrix. See the [OpenGL man page](https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/gluLookAt.xml) for how the matrix is generated.
+
+* eye -- Location of the camera as a 3-vector.
+
+* center -- Location to look at, as a 3-vector.
+
+* up -- A direction vector that the vertical axis of the camera should align with. It doesn't have to be exactly perpendicular to the direction the camera points, because this function will perform some normalizations (cross products) to produce an orthonormal frame.
+
+### glOrtho(left,right,bottom,top,near,far) ###
+Returns a 4x4 matrix that defines a rectangular region of space visible to the camera. This region gets reshaped to a unit cube around the camera. The rectangle is defined in the camera's local coordinate frame (view space rather than world space). This is a convenience function for creating the projection matrix. See the [OpenGL man page](https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glOrtho.xml) for how the matrix is generated.
+
+* left,right -- Position of sides on the x axis.
+
+* bottom,top -- Position of sides on the y axis.
+
+* near,far -- Position of sides on the z axis. Negative numbers are closer to viewer. (This violates the convention that the camera points toward the negative z axis, but this is how OpenGL has defined the function for decades.)
+
+### glPerspective(fovy,aspect,near,far) ###
+Returns a 4x4 projection matrix. Equivalently, the matrix specifies a frustum of space that gets reshaped into a unit cube around the camera. The frustum is defined in the camera's local coordinate frame (view space rather than world space). This is a convenience function for creating the projection matrix. See the [OpenGL man page](https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/gluPerspective.xml) for how the matrix is generated.
+
+* fovy -- The viewing angle in degrees.
+
+* aspect -- The ratio width/height, where width and height are usually the pixel size of the canvas.
+
+* near -- Distance from camera to the near clip plane. Must be positive.
+
+* far -- Distance from camera to the far clip plane. Must be positive.
+
+### glRotate(angle,axis)<br/>glRotate(angle,x,y,z) ###
+Returns a 4x4 matrix that rotates objects around the given axis following the right-hand rule. That is, if you grasp the axis with your right hand such that your thumb points in the direction of the vector, then a positive number rotates in the direction your fingers curl. This is a convenience function for creating the model matrix. See the [OpenGL man page](https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glRotate.xml) for how the matrix is generated.
+
+* angle -- In degrees.
+
+* axis -- A 3-vector.
+
+* x,y,z -- The axis as individual components.
+
+### glScale(scales)<br/>glScale(sx,sy,sz) ###
+Returns a 4x4 matrix that changes the size of an object along each of the 3 principle directions. The scaling along each axis need not be the same as the others. This is a convenience function for creating the model matrix. See the [OpenGL man page](https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glScale.xml) for how the matrix is generated.
+
+* scales -- A 3-vector of the scale along each axis.
+
+* sx,sy,sz -- The scales as individual components.
+
+### glTranslate(position)<br/>glTranslate(x,y,z) ###
+Returns a 4x4 matrix that shifts the position of an object. This is a convenience function for creating the model matrix. See the [OpenGL man page](https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glTranslate.xml) for how the matrix is generated.
+
+* position -- A 3-vector.
+
+* x,y,z -- The position as individual components.
 
 ### grid(i,nx,ny,nz) ###
 Returns a point in space as a 3-vector. Output is scaled to fit in a unit cube.
