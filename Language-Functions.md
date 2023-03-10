@@ -175,16 +175,16 @@ Returns a random draw from a Gaussian distribution with mean 0 and variance sigm
 * sigma – Scales the random value and determines dimensionality of the result. If sigma is a scalar, the result is a scalar. If sigma is a matrix, the result is effectively sigma*g, where g is vector of Gaussian draws with variance 1. If sigma is a vector, it is treated as the diagonal of a matrix. Default sigma is 1.<br>Notice that sigma is **not** the covariance of the distribution, but rather the square-root of the covariance.
 
 ### glFrustum(left,right,bottom,top,near,far) ###
-Returns a 4x4 perspective projection matrix. Equivalently, the matrix specifies a frustum of space that gets reshaped into a unit cube around the camera. The frustum is defined in the camera's local coordinate frame (view space rather than world space). This is a convenience function for creating the projection matrix. See the [OpenGL man page](https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glFrustum.xml) for how the matrix is generated.
+Returns a 4x4 perspective projection matrix. The frustum is defined in the camera's local coordinate frame (view space rather than world space). This prepares a value for the "projection" argument of 3D draw(). See the [OpenGL man page](https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glFrustum.xml) for how the matrix is generated.
 
-* left,right -- Position of clip planes on the x axis.
+* left,right -- The edges of the near plane on the x axis.
 
-* top,bottom -- Position of clip planes on the y axis.
+* top,bottom -- The edges of the near plane on the y axis.
 
-* near,far -- Position of clip planes on the z axis. Must both be positive. (This violates the convention that the camera looks along the negative z axis, but this is how OpenGL has done it for decades.)
+* near,far -- Distance to the near and far planes along the z axis. Both planes have the same shape described by the {left,right,top,bottom} parameters, except the far plane is larger in area because it is projected from the near plane. Both values are positive.
 
 ### glLookAt(eye,center,up) ###
-Returns a 4x4 matrix that will position the camera at "eye", looking toward "center", with vertical axis aligned with "up". This is a convenience function for creating the view matrix. See the [OpenGL man page](https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/gluLookAt.xml) for how the matrix is generated.
+Returns a 4x4 matrix that will position the camera at "eye", looking toward "center", with vertical axis aligned with "up". This prepares a value for the "view" argument of 3D draw(). See the [OpenGL man page](https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/gluLookAt.xml) for how the matrix is generated.
 
 * eye -- Location of the camera as a 3-vector.
 
@@ -193,16 +193,16 @@ Returns a 4x4 matrix that will position the camera at "eye", looking toward "cen
 * up -- A direction vector that the vertical axis of the camera should align with. It doesn't have to be exactly perpendicular to the direction the camera points, because this function will perform some normalizations (cross products) to produce an orthonormal frame.
 
 ### glOrtho(left,right,bottom,top,near,far) ###
-Returns a 4x4 matrix that defines a rectangular region of space visible to the camera. This region gets reshaped to a unit cube around the camera. The rectangle is defined in the camera's local coordinate frame (view space rather than world space). This is a convenience function for creating the projection matrix. See the [OpenGL man page](https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glOrtho.xml) for how the matrix is generated.
+Returns a 4x4 orthographic projection matrix that defines a rectangular region of space visible to the camera. The rectangle is defined in the camera's local coordinate frame (view space rather than world space). This prepares a value for the "projection" argument of 3D draw(). See the [OpenGL man page](https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glOrtho.xml) for how the matrix is generated.
 
 * left,right -- Position of sides on the x axis.
 
 * bottom,top -- Position of sides on the y axis.
 
-* near,far -- Position of sides on the z axis. Negative numbers are closer to viewer. (This violates the convention that the camera points toward the negative z axis, but this is how OpenGL has defined the function for decades.)
+* near,far -- Position of sides on the z axis. Negative numbers are behind viewer. (This violates the convention that the camera points toward the negative z axis, but this is how OpenGL has defined the function for decades.)
 
 ### glPerspective(fovy,aspect,near,far) ###
-Returns a 4x4 projection matrix. Equivalently, the matrix specifies a frustum of space that gets reshaped into a unit cube around the camera. The frustum is defined in the camera's local coordinate frame (view space rather than world space). This is a convenience function for creating the projection matrix. See the [OpenGL man page](https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/gluPerspective.xml) for how the matrix is generated.
+Returns a 4x4 perspective projection matrix. The frustum is defined in the camera's local coordinate frame (view space rather than world space). This prepares a value for the "projection" argument of 3D draw(). See the [OpenGL man page](https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/gluPerspective.xml) for how the matrix is generated.
 
 * fovy -- The viewing angle in degrees.
 
@@ -213,7 +213,7 @@ Returns a 4x4 projection matrix. Equivalently, the matrix specifies a frustum of
 * far -- Distance from camera to the far clip plane. Must be positive.
 
 ### glRotate(angle,axis)<br/>glRotate(angle,x,y,z) ###
-Returns a 4x4 matrix that rotates objects around the given axis following the right-hand rule. That is, if you grasp the axis with your right hand such that your thumb points in the direction of the vector, then a positive number rotates in the direction your fingers curl. This is a convenience function for creating the model matrix. See the [OpenGL man page](https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glRotate.xml) for how the matrix is generated.
+Returns a 4x4 matrix that rotates objects around the given axis following the right-hand rule. That is, if you grasp the axis with your right hand such that your thumb points in the direction of the vector, then a positive number rotates in the direction your fingers curl. This prepares a value for the "model" argument of 3D draw(). See the [OpenGL man page](https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glRotate.xml) for how the matrix is generated.
 
 * angle -- In degrees.
 
@@ -222,14 +222,14 @@ Returns a 4x4 matrix that rotates objects around the given axis following the ri
 * x,y,z -- The axis as individual components.
 
 ### glScale(scales)<br/>glScale(sx,sy,sz) ###
-Returns a 4x4 matrix that changes the size of an object along each of the 3 principle directions. The scaling along each axis need not be the same as the others. This is a convenience function for creating the model matrix. See the [OpenGL man page](https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glScale.xml) for how the matrix is generated.
+Returns a 4x4 matrix that changes the size of an object along each of the 3 principle directions. The scaling along each axis need not be the same as the others. This prepares a value for the "model" argument of 3D draw(). See the [OpenGL man page](https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glScale.xml) for how the matrix is generated.
 
 * scales -- A 3-vector of the scale along each axis.
 
 * sx,sy,sz -- The scales as individual components.
 
 ### glTranslate(position)<br/>glTranslate(x,y,z) ###
-Returns a 4x4 matrix that shifts the position of an object. This is a convenience function for creating the model matrix. See the [OpenGL man page](https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glTranslate.xml) for how the matrix is generated.
+Returns a 4x4 matrix that shifts the position of an object. This prepares a value for the "model" argument of 3D draw(). See the [OpenGL man page](https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glTranslate.xml) for how the matrix is generated.
 
 * position -- A 3-vector.
 
