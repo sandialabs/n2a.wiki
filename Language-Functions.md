@@ -84,7 +84,7 @@ Keyword arguments for specific drawX() call
 Draws a cube in 3D. See draw() for general description of drawing functions. The base cube is centered at the origin with a width of 1 along each axis.
 
 Keyword arguments
-* model -- Produces different width, height, depth and orientation.
+* model -- Produces different width, height, depth and orientation. For example: `model=glRotate(-10,0,0,1)*glScale(4,9,1)` will produce a Monolith (per "2001 A Space Odyssey") that's leaning a bit to the right (assuming camera at default position).
 
 ### drawCylinder("filename",p1,r1,p2,r2) ###
 Draws a cylinder in 3D. See draw() for general description of drawing functions. The start and end of the cylinder may be different sizes, and openings of the tube may be capped in different ways. This supports, for example, creating visualizations of a neuron soma and dendritic processes. Since the segments need to be chained end-to-end, you might set the start cap to none (open) and the end cap to rounded. This lets the cylinders fit together and make small bends without opening up a gap in the overall surface.
@@ -146,7 +146,7 @@ Draws a ball in 3D. See draw() for general description of drawing functions.
 * radius -- Specifies uniform scaling. This is applied after the given model matrix and before translation to the given center. Default is 1.
 
 Keyword arguments
-* steps -- Number of subdivision levels to use. 0 means basic icosphere, a 12-face polyhedron. Each level after that adds one subdivision. This cuts the edges in half with new vertices. One step of subdivision creates 4 new faces to replace each previous face. Be careful! The number of faces is 12*4<sup>steps</sup>, so steps=10 is about 12 million faces. Default is 1 (48 faces).
+* steps -- Number of subdivision levels to use. 0 means basic icosphere, a 20-face polyhedron. Each level after that adds one subdivision. This cuts the edges in half with new vertices. One step of subdivision creates 4 new faces to replace each previous face. Be careful! The number of faces is 20*4<sup>steps</sup>, so steps=10 is about 20 million faces. Default is 1 (80 faces).
 * model -- This enables you to turn the sphere into an ellipse at some orientation. For example: `model=glRotate(45,0,0,1)*glScale(1,2,1)` will make a sphere elongated on the y axis then rotated 45 degrees around the z axis.
 
 ### drawSquare("filename",center,width,height,color) ###
