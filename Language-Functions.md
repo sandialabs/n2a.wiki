@@ -121,7 +121,7 @@ Keyword arguments
 * ambient={color} -- Color of non-directional light, reflected by the ambient surface property of 3D objects. Default is black, [0;0;0].
 * diffuse={color} -- Color of directional light reflected by the diffuse surface property of 3D objects. Default is white, [1;1;1].
 * specular={color} -- Color of directional light that produces shiny reflections on 3D objects. Default is white, [1;1;1].
-* spotExponent={scalar} -- A vector between the object and the light will form an angle with the direction vector. This parameter determines how intensity falls off as a function of that angle. This causes a spotlight to soften as the object moves away from the center of the cone. Default is 0 (no falloff).
+* spotExponent={scalar} -- A vector from the light to the object will form an angle with the direction vector. This parameter determines how intensity falls off as a function of that angle. This causes a spotlight to soften as the object moves away from the center of the cone. Default is 0 (no falloff).
 * spotCutoff={angle in degrees} -- Hard limit on the angle between the object and the direction vector. This creates a cone, outside of which the light stops. Can be in [0,90], or 180 to disable cutoff checking. Default is 180.
 * attenuation0={scalar} -- Light can decrease power over distance according to the formula 1 / (a<sub>0</sub> + a<sub>1</sub>r + a<sub>2</sub>r<sup>2</sup>). Default value is 1 (no attenuation).
 * attenuation1={scalar} -- See above. This kind of fall off can occur from traveling through an absorbent material like air. Default is 0 (no attenuation).
