@@ -47,7 +47,9 @@ The next value of a state variable does not become visible until after the curre
     a =: c + 1  # The colon indicate that this must be treated as state.
     b =: a + 1
     c =: b + 1
-Values during the first few simulation cycles:
+
+Suppose all variables are initialized to zero. (How to do that is covered later.) Values during the first few simulation cycles:
+
 | $t  | a   | b   | c   |
 | --- | --- | --- | --- |
 | 0   | 0   | 0   | 0   |
@@ -62,9 +64,10 @@ Temporaries, on the other hand, do have a distinct order of evaluation. If a dep
 
 | $t  | a   | b   | c   |
 | --- | --- | --- | --- |
-| 0   | 2   | 0   | 1   |
-| 1   | 5   | 3   | 4   |
-| 2   | 8   | 6   | 7   |
+| 0   | 0   | 0   | 0   |
+| 1   | 2   | 0   | 1   |
+| 2   | 5   | 3   | 4   |
+| 3   | 8   | 6   | 7   |
 
 You can explicitly mark a variable as state, and thus control which one breaks the cycle:
 
@@ -74,9 +77,10 @@ You can explicitly mark a variable as state, and thus control which one breaks t
 
 | $t  | a   | b   | c   |
 | --- | --- | --- | --- |
-| 0   | 0   | 1   | 2   |
-| 1   | 3   | 4   | 5   |
-| 2   | 6   | 7   | 8   |
+| 0   | 0   | 0   | 0   |
+| 1   | 0   | 1   | 2   |
+| 2   | 3   | 4   | 5   |
+| 3   | 6   | 7   | 8   |
 
 Certain variables are always treated as state. A derivative must be stored so it can be integrated later. An integrated value must be stored because the integration adds onto the previous value. A variable that gets referenced from outside the current equation set must be stored so that the value is available when the other equation set is evaluated. Given these rules, there generally are not any cycles left to be broken. If there are, the compiler tries to pick a variable with the largest number of cycles passing through it. This minimizes the number of variables that are forced to be state.
 
