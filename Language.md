@@ -48,7 +48,7 @@ The next value of a state variable does not become visible until after the curre
     b =: a + 1
     c =: b + 1
 
-Suppose all variables are initialized to zero. (How to do that is covered later.) Values during the first few simulation cycles:
+Suppose all variables are initialized to zero. (Details of initialization are covered later. The default value is zero, but in this case some extra work is required. For simplicity, those equations are omitted here.) Values during the first few simulation cycles:
 
 | $t  | a   | b   | c   |
 | --- | --- | --- | --- |
