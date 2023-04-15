@@ -5,6 +5,11 @@ Some metadata tags are reserved by either the GUI application or the various bac
     * part={part name} -- Indicates that this part gets special treatment, such as mapping to a prefab component. Once a backend is selected, it is free to interpret part names as it sees fit. This tag is not necessary unless the given backend specifically requires it. The optional name overrides the part name to ensure the backend finds the correct mapping.
     * param={names} -- Indicates that this variable gets special treatment, such as mapping to a parameter of a prefab component. The optional name overrides the variable name. In some case (as specified by the backend) several mappings may be listed, separated by commas.
     * ignore -- Prevents the backend from giving this item special treatment.
+  * all -- Configurations that all backends should follow, if possible.
+    * event={before,during,after} -- Event-delivery mode. If an event is scheduled to arrive at exactly the same moment as a simulation step, this mode determines which gets done first. "before" means that equations associated with the event are evaluated before the simulation step. Likewise, "after" means the simulation step is executed first, then equations associated with the event are evaluated. "during" means that the associated equations are evaluated as part of the simulation step.
+    * fastExit -- When the top-level part dies, shut down the simulation without going through formal destruction of all the sub-parts. This can save time that would otherwise be spent freeing many small objects, but it also skips evaluation of equations that might be useful for the final result of the simulation.
+    * ignore -- See "ignore" above.
+    * integrator={Euler,RungeKutta} -- Indicates the desired method to integrate derivatives each simulation step. "RungeKutta" is expected to be RK4. There are of course many other integration methods. These will be added as the repertoire of backends grows. If nothing is specified, the simulator uses its default integration method.
 * gui -- Tags that affect behavior of the GUI application.
   * arrow -- String specifying arrow type on a connection: arrow, circle, circleFill.
     * straight -- Indicates straight line rather than curved.
@@ -39,4 +44,20 @@ Some metadata tags are reserved by either the GUI application or the various bac
   * tasksPerNode
   * cpusPerNode
   * gpusPerNode
-* notes -- Documentation for the item. This will sometimes be shown as a tool-tip when the mouse hovers over the item. Synonyms are "note" and "description".
+  * study={list} -- See "study" below. Causes the study to iterate over different hosts.
+* notes -- Documentation for the item. This will sometimes be shown as a tool-tip when the mouse hovers over the item. Synonyms include "note" and "description".
+* param={UI hint} -- Marks a variable to be displayed when filter mode is set to Parameter. The UI hint is optional. Hint types include:
+  * a comma-separated list of options -- These are presented in the UI as a drop-down list.
+  * [lo,hi,step] -- Presented in the UI as a slider. step may be omitted.
+  * "flag" -- Presented in the UI as a checkbox (boolean).
+  * "watch" -- Makes the variable show up in Parameter mode, but not have any editable value. This allows the user the mark the variable to be watched.
+* poll -- Under $p, indicates the maximum amount of time allowed for one complete pass through all latent connections. Less than 0 disables polling, even if the model logically requires it. 0 means a complete pass every simulation step. Greater than 0 indicates number of seconds. Default value is 1 second. This does not specify how evenly the work is distributed. It may all be done in a single busrt at the last moment, or spread over multiple simulation cycles. See $p in [Special variables](Language%20Special%20Variables).
+* study -- For models, indicates special treatment when executed in multi-run mode. There are several different types of studies, including parameter sweeps and optimization. The exact type depends on the overall combination of sub-keys.
+  * group -- A list of group names and their types.
+    * {name}={type} -- Type indicates how the group is iterated. "latin" or "permute" indicates to use latin-hypercubed permutation on the members of the group.
+  * optimizer={name} -- Specifies which algorithm to use.
+  * seed={value} -- Random seed for the study itself, as distinct from the seed for a given simulation.
+* study={range} -- For variables, indicates special treatment when executed in mulit-run mode.
+  * group={name} -- Indicates membership in a set of variables that iterate over a set of values in lock-step, as opposed to permutation of all possible combinations.
+  * loss -- Indicates that this variable contains the value to be minimized by the optimizer.
+  * optimize -- Indicates that this is a free variable that the optimizer should adjust. Starts at the default value assigned to the variable.
