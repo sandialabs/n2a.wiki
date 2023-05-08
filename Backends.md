@@ -1,4 +1,4 @@
-Each simulator supported by N2A has an associated "backend" module that generates configuration files and starts/monitors the simulation. To specify the backend for a given run of a model, add a line to the $metadata section associated directly with the part to be simulated:
+Each simulator supported by N2A has an associated "backend" module that generates configuration files and starts/monitors the simulation. To specify the backend for a given run of a model, add a line to the $meta section associated directly with the part to be simulated:
 
 `backend=name`
 
