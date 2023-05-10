@@ -56,7 +56,7 @@ There is a use for the generic draw() function with no shape. The canvas configu
 
 * color -- Of the object being drawn. Most 2D drawing functions have this as a positional parameter. Default for 2D objects is opaque white. Most 3D drawing functions use keyword arguments to specify material properties. In the simplest case, use "diffuse" to specify the object color.
 
-Color values can be expressed as either an integer or a vector. Integers can be written in decimal or hexadecimal. Format is RGB: 8 bits per color channel, with red in the most significant position, occupying the lower 24 bits of the integer. An integer color is fully opaque. A color vector has up to 4 elements, ordered as RGBA, with values in [0,1]. If the 4th element is omitted, it assumed to be fully opaque (A=1).
+Color values can be expressed as either an integer or a vector. Integers can be written in decimal or hexadecimal. Format is RGB: 8 bits per color channel, occupying the lower 24 bits of the integer, with red in the most significant position. An integer color is fully opaque. A color vector has up to 4 elements, ordered as RGBA, with values in [0,1]. If the 4th element is omitted, it assumed to be fully opaque (A=1).
 
 Keyword arguments for output file
 * format={name} -- Specifies the container/file format, overriding the file suffix if present. Name follows FFmpeg command-line convention.
@@ -78,7 +78,7 @@ Keyword arguments for specific drawX() call
 * emission={color} -- Amount of light the 3D object emits, regardless of incoming light. This can create a glow or fluorescent effect. This light will not be reflected by other objects. See drawLight() for how to add light sources to a scene. Default is black, [0;0;0].
 * specular={color} -- Shiny reflection color of a 3D object. A good rule-of-thumb is that metals (electrically conductive) reflect the same color as diffuse, while organic materials (non-conductive) reflect white. Default is black, [0;0;0]
 * shininess={scalar} -- The exponent on the specular reflection value of a 3D object. Larger values produce a sharper bright spot. Default is 0.
-* model={matrix} -- A matrix that projects the 3D base object into the world, following the model-view-projection convention in OpenGL. The model matrix can include modifications to shape such as scaling and rotation. While this matrix can move the object, 3D drawing functions also respect the position argument. This is applied last. Since transformations are applied right to left, this is equivalent to `glTranslate(p)*model`.
+* model={matrix} -- A matrix that projects the 3D base object into the world, following the model-view-projection convention in OpenGL. The model matrix can include modifications to shape such as scaling and rotation. While this matrix can move the object, 3D drawing functions also respect the position argument. This is applied last. Since transformations are applied right to left, this is equivalent to `glTranslate(p)*model`. If p is zero or omitted, then model is applied without change.
 
 ### drawCube("filename",center) ###
 Draws a cube in 3D. See draw() for general description of drawing functions. The base cube is centered at the origin with a width of 1 along each axis.
