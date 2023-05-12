@@ -53,36 +53,15 @@ Copy the resulting initialDB.zip file into N2A/src/gov/sandia/n2a/db. In Eclipse
 
 ### LEMS/NeuroML ###
 
-The LEMS backend uses XML schema files (.xsd) from the LEMS and NeuroML distributions to determine order during export. The latest XSD for each of NeuroML and LEMS should be copied from their respective distributions and placed into N2A/src/gov/sandia/n2a/backend/neuroml. Note that the software can work without these files, but the resulting XML may not be strictly correct.
+The LEMS backend uses XML schema files (.xsd) from the LEMS and NeuroML distributions to determine order during export. Copies of the relevant files are included in this repository. These may be optionally updated following the instructions in gov/sandia/n2a/backend/neuroml/ExportNeuroML.java
 
 ### Spreadsheet Input ###
 
-MS Excel support is bundled with the Vensim backend. It depends on two external software packages: miniz and pugixml. To add them, download the following items and put them in gov/sandia/n2a/backend/vensim/runtime:
+The C backend can read Microsoft Excel files. It depends on two external software packages: miniz and pugixml. Copies of the relevant files are included in this repository. These may be optionally updated following the instructions in gov/sandia/n2a/backend/vensim/runtime/spreadsheet.tcc
 
-https://pugixml.org -- Get the release zip, unpack, and place these files in runtime:
+### OpenGL ###
 
-    LICENSE.md --> update gov/sandia/n2a/ui/settings/licenses/pugixml
-    pugixml.cpp
-    pugixml.hpp
-    pugiconfig.hpp
-
-Uncomment the following defines in pugiconfig.hpp:
-
-    #define PUGIXML_COMPACT
-    #define PUGIXML_NO_XPATH
-    #define PUGIXML_NO_STL
-    #define PUGIXML_NO_EXCEPTIONS
-    #define PUGIXML_HEADER_ONLY
-
-https://github.com/richgel999/miniz -- Get the release zip, unpack, and place these files in runtime:
-
-    LICENSE --> update gov/sandia/n2a/ui/settings/licenses/miniz
-    miniz.c
-    miniz.h
-
-Uncomment the following define in miniz.h:
-
-    #define MINIZ_NO_ARCHIVE_WRITING_APIS
+The C backend supports 3D graphics via OpenGL. This requires several header files from the Khronos Group. Copies of the relevant files are included in this repository. These may be optionally updated following the instructions in gov/sandia/n2a/backend/c/runtime/holder.h
 
 ## Building the distribution JAR ##
 
