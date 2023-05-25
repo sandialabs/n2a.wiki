@@ -1,4 +1,3 @@
-- [Home](Home)
 - [Installation](Installation)
 - [Getting Started](Getting%20Started)
 - [Language](Language)
