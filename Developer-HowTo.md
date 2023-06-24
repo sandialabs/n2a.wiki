@@ -28,7 +28,7 @@ After you set up Eclipse, prepare a workspace with the source code. The followin
 
 The language parser files must be generated before Eclipse can build the project. Right-click on pom.xml and select Run As > Maven generate-sources.
 
-The first time the app starts on a given host, it installs a set of base models and examples. These collections exist as separate projects https://github.com/sandialabs/n2a-repo-base and https://github.com/sandialabs/n2a-repo-local. These should be checked out under ~/n2a/repos, where ~ refers to your home directory. They are embedded in the app as a zip file. Using the command line:
+The first time the app starts on a given host, it installs a set of base models and examples. These collections exist as separate projects https://github.com/sandialabs/n2a-repo-base and https://github.com/sandialabs/n2a-repo-local. These should be checked out under ~/n2a/repos as "base" and "local" respectively. They are embedded in the app as a zip file. Using the command line:
 
     cd ~/n2a/repos
     zip ../initialDB base/models/* base/references/* local/models/* local/references/*
