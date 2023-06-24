@@ -28,7 +28,20 @@ After you set up Eclipse, prepare a workspace with the source code. The followin
 
 The language parser files must be generated before Eclipse can build the project. Right-click on pom.xml and select Run As > Maven generate-sources.
 
+The first time the app starts on a given host, it installs a set of base models and examples. These collections exist as separate projects https://github.com/sandialabs/n2a-repo-base and https://github.com/sandialabs/n2a-repo-local. These should be checked out under ~/n2a/repos, where ~ refers to your home directory. They are embedded in the app as a zip file. Using the command line:
+
+    cd ~/n2a/repos
+    zip ../initialDB base/models/* base/references/* local/models/* local/references/*
+
+Note that some Windows-based zip tools cannot handle Unicode characters in the file names. It is best to create this file using the Unix-based zip program.
+
+Copy the resulting ~/n2a/initialDB.zip file into the source tree at n2a/N2A/src/gov/sandia/n2a/db. In Eclipse, press F5 to refresh the db package.
+
 To launch N2A, right-click on gov.sandia.n2a.Main.java and select Run As > Java Application. A new run configuration will be created, which can be subsequently accessed via the green play button in the toolbar.
+
+## Building the distribution JAR ##
+
+To construct the jar, right-click on pom.xml and select Run As > Maven build. Enter "package" as the goal. The resulting jar will appear in n2a/N2A/target/N2A-{version}.jar.
 
 ## Coding Style ##
 
@@ -39,17 +52,6 @@ Any new code should follow our preferred Java formatting style. To prepare Eclip
 If you work on the C Backend, then follow similar steps under C/C++ to import n2a/style-cpp.xml
 
 ## External Resources ##
-
-### Initial DB ###
-
-The first time the app starts on a given host, it installs a set of base models and examples. These collections exist as separate projects https://github.com/frothga/n2a-repo-base and https://github.com/frothga/n2a-repo-local. These should be checked out under ~n2a/repos. They are embedded in the app as a zip file. Using the command line:
-
-    cd ~/n2a/repos
-    zip ../initialDB base/models/* base/references/* local/models/* local/references/*
-
-Note that some Windows-based zip tools cannot handle Unicode characters in the file names. It is best to create this file using the Unix-based zip program.
-
-Copy the resulting initialDB.zip file into N2A/src/gov/sandia/n2a/db. In Eclipse, press F5 to refresh the db package.
 
 ### LEMS/NeuroML ###
 
@@ -62,7 +64,3 @@ The C backend can read Microsoft Excel files. It depends on two external softwar
 ### OpenGL ###
 
 The C backend supports 3D graphics via OpenGL. This requires several header files from the Khronos Group. Copies of the relevant files are included in this repository. These may be optionally updated following the instructions in gov/sandia/n2a/backend/c/runtime/holder.h
-
-## Building the distribution JAR ##
-
-To construct the jar, right-click on pom.xml and select Run As > Maven build. Enter "package" as the goal. The resulting jar will appear in n2a/target/N2A-{version}.jar.
