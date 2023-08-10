@@ -172,7 +172,7 @@ A _connection_ is a special kind of part which makes references to other parts. 
 
 Connections are instantiated automatically by the simulator. Abstractly, the simulator iterates over all combinations of the respective populations and applies a predicate, expressed in the variable $p, to determine whether a given combination is actually connected. In practice, there are numerous optimizations to avoid exhaustively exploring the entire combinatorial space. For example, connection probability can be based on distance in space. Or the connections may be drawn from a sparse matrix, in which case only non-zero elements are even examined.
 
-Connection aliases are typically named capital letters from the start of the alphabet: A, B, and so on. This is only a convention. A alias can be any valid variable name. A connection can hold any number of aliases, making it unary, binary, ternary, etc. An _endpoint_ is the part that an alias refers to. At run-time, the endpoint is the specific instance of that part. Suppose there are three parts, "Synapse", "PreSynaptic" and "PostSynaptic". The aliases might look like this:
+Connection aliases are typically named capital letters from the start of the alphabet: A, B, and so on. This is only a convention. An alias can be any valid variable name. A connection can hold any number of aliases, making it unary, binary, ternary, etc. An _endpoint_ is the part that an alias refers to. At run-time, the endpoint is the specific instance of that part. Suppose there are three parts, "Synapse", "PreSynaptic" and "PostSynaptic". The aliases might look like this:
 
     # in "Synapse"
     A        =  PreSynaptic                # alias, bound using the name of the part as it appears in the model
