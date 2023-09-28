@@ -48,7 +48,7 @@ Some metadata tags are reserved by either the GUI application or the various bac
 * notes -- Documentation for the item. This will sometimes be shown as a tool-tip when the mouse hovers over the item. Synonyms include "note" and "description".
 * param={UI hint} -- Marks a variable to be displayed when filter mode is set to Parameter. The UI hint is optional. Hint types include:
   * a comma-separated list of options -- These are presented in the UI as a drop-down list.
-  * [lo:hi:step] -- Presented in the UI as a slider. Step is optional. If present, it sets the increments on the slider.
+  * [lo,hi,step] -- Presented in the UI as a slider. Step is optional. If present, it sets the increments on the slider.
   * "flag" -- Presented in the UI as a checkbox (boolean).
   * "watch" -- Makes the variable show up in Parameter mode, but not have any editable value. This allows the user the mark the variable to be watched.
 * poll -- Under $p, indicates the maximum amount of time allowed for one complete pass through all latent connections. Less than 0 disables polling, even if the model logically requires it. 0 means a complete pass every simulation step. Greater than 0 indicates number of seconds. Default value is 1 second. This does not specify how evenly the work is distributed. It may all be done in a single busrt at the last moment, or spread over multiple simulation cycles. See $p in [Special variables](Language%20Special%20Variables).
@@ -61,7 +61,7 @@ Some metadata tags are reserved by either the GUI application or the various bac
   * toleranceF={value} -- Stop optimizing when loss variable changes less than this amount.
   * toleranceX={value} -- Stop optimizing when free variables change less than this amount.
   * toleranceG={value} -- Stop optimizing when gradient becomes less than this amount.
-* study={range} -- For variables, indicates special treatment when executed in mulit-run mode. Range can be blank, a comma-separated list, or [lo,hi,step]. step may be omitted. Default step is 1. lo may be omitted. Default for lo is 0. Sub-keys include:
+* study={range} -- For variables, indicates special treatment when executed in mulit-run mode. Range can be blank, a comma-separated list, or [lo,hi,step]. Step may be omitted. Default step is 1. Lo may be omitted. Default for lo is 0. Sub-keys include:
   * count={number} -- How many times to iterate over this variable. Useful when the overall study configuration contains some randomly-generated values.
   * group={name} -- Indicates membership in a set of variables that iterate over a set of values in lock-step, as opposed to all possible combinations.
   * loss -- Indicates that this variable contains the value to be minimized by the optimizer.
