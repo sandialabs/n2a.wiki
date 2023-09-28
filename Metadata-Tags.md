@@ -48,7 +48,7 @@ Some metadata tags are reserved by either the GUI application or the various bac
 * notes -- Documentation for the item. This will sometimes be shown as a tool-tip when the mouse hovers over the item. Synonyms include "note" and "description".
 * param={UI hint} -- Marks a variable to be displayed when filter mode is set to Parameter. The UI hint is optional. Hint types include:
   * a comma-separated list of options -- These are presented in the UI as a drop-down list.
-  * [lo,hi,step] -- Presented in the UI as a slider. step may be omitted.
+  * [lo:hi:step] -- Presented in the UI as a slider. Step is optional. If present, it sets the increments on the slider.
   * "flag" -- Presented in the UI as a checkbox (boolean).
   * "watch" -- Makes the variable show up in Parameter mode, but not have any editable value. This allows the user the mark the variable to be watched.
 * poll -- Under $p, indicates the maximum amount of time allowed for one complete pass through all latent connections. Less than 0 disables polling, even if the model logically requires it. 0 means a complete pass every simulation step. Greater than 0 indicates number of seconds. Default value is 1 second. This does not specify how evenly the work is distributed. It may all be done in a single busrt at the last moment, or spread over multiple simulation cycles. See $p in [Special variables](Language%20Special%20Variables).
