@@ -22,7 +22,7 @@ N2A does not have a concept of defined interfaces or private variables, so "expo
 
 ### Metadata Tags ###
 
-Metadata entries have the form name=value. In a few cases, tags function as a boolean. Their very presence indicates that a certain condition is true, so no value is necessary. These are pointed out in the associated explanation.
+Metadata entries have the form name=value. In a few cases, tags function as a boolean. Their very presence indicates that a certain condition is true, so no value is necessary. These are pointed out in the associated explanation. The following appear as top-level tags:
 
 * description -- Captures the text of the "description" XML attribute. In some cases, "note" or "notes" will also get exported to "description".
 * neuroLexID -- Captures XML attribute of same name in NeuroML files.
@@ -34,8 +34,8 @@ The remaining tags appear under "backend.lems".
 * annotation -- Captures the NeuroML annotation element.
 * attachments -- Captures the LEMS Attachments element. Entries under this node take the form
   - name=partName,componentType -- "name" is the XML attribute identifying the attachment collection. "partName" is the N2A part id. "componentType" is the LEMS ComponentType id, only used if the export type is ambiguous.
-  - name.min -- Captures the XML "min" attribute.
-  - name.max -- Captures the XML "max" attribute.
+    * min -- Captures the XML "min" attribute.
+    * max -- Captures the XML "max" attribute.
 * children -- Captures the LEMS Children element. Entries under this node take a form similar to attachments.
 * dimension -- The dimension of a variable when it is the target of a reduction (ie: has a "select" attribute).
 * expose=name -- Flags that this variable should have an associated exposure element. "name" is only specified if different than than variable name.
