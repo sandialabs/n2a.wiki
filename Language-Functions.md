@@ -352,13 +352,13 @@ Outputs square-wave, sawtooth or triangular patterns over time. The shape is con
 
 * t = Time value within context of the pulse function. Time 0 is the start of the pulse. Negative values produce 0 as output.
 
-* width = Duration of the top portion of the wave. Default is infinity.
+* width = Duration of the top portion of the wave. Default is infinity. Negative values are treated as 0.
 
 * period = Time between start of each pulse. Zero or negative means the pulse is one-shot (no repeat). For positive values, a new pulse starts at each time period*n, where n is a non-negative integer. Default is 0.
 
-* rise = Duration of rise from 0 to 1. Default is 0.
+* rise = Duration of rise from 0 to 1. Default is 0. Negative values are treated as 0.
 
-* fall = Duration of drop from 1 to 0. Default is 0.
+* fall = Duration of drop from 1 to 0. Default is 0. Negative values are treated as 0.
 
 ### round(a) ###
 Returns the integer closest to a, with ties going to the integer closest to positive infinity.
