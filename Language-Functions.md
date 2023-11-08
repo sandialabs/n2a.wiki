@@ -295,6 +295,13 @@ Return the least positive of the given values.
 ### Mcount("filename","key",...) ###
 Returns number of children under a node in an "M" data file. If the node is empty or missing, returns 0. See Mmatrix for parameter details.
 
+### Mkey("filename",index,"key",...) ###
+Returns the key of a child node in an "M" data file. See Mmatrix for parameter details. The combination of Mcount and Mkey make is possible to enumerate the children of a node, even when they have arbitrary keys.
+
+* key -- Specifies the path to the parent node.
+
+* index -- An integer that specifies position in the sequence of child nodes. Children are sorted in M order. Specifically, all keys with numeric values sort ahead of all alpha keys. Numeric keys are further sorted by numeric values, while alpha keys are sorted by standard character-code order. If index is not in [0, count-1], the return value is "".
+
 ### Mmatrix("filename","key",...) ###
 Returns matrix from a node in an "M" data file. The immediate children of this node should be formatted as a sparse matrix, where the first level of keys are row indices and the second level of keys are column indices along with their values.
 
@@ -302,7 +309,10 @@ This function supports accessing data directly from the metadata section of a mo
 
 * filename -- Path to the data file, either absolute or relative to job directory where model is running.
 
-* key -- A sequence of strings or numbers giving the path to the desired node. Each separate key may be a single path element or may combine several path elements using forward slash (/) as the delimiter. The effective path will concatenate all of these. Blank path elements between delimiters are ignored ("bob//sam" is treated the same as "bob/sam").
+* key -- A sequence of strings or numbers giving the path to the desired node. Each separate key may be a single path element or may combine several path elements using a delimiter. The effective path will concatenate all of these. Blank path elements between delimiters are ignored ("bob..sam" is treated the same as "bob.sam").
+
+Keyword arguments:
+* delimiter="character" -- Sets the delimiter for splitting path elements. Default is "."
 
 ### Mnumber("filename","key",...) ###
 Returns value of a node in an "M" data file, interpreted as a number. If node is missing or conversion fails, the return value is 0. See Mmatrix for parameter details.
