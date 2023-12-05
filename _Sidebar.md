@@ -2,6 +2,7 @@
 - [Getting Started](Getting%20Started)
 - [Language](Language)
 - [Backends](Backends)
+- [Command-line Arguments](Command-line%20Arguments)
 - [Metadata Tags](Metadata%20Tags)
 - [Developer HowTo](Developer%20HowTo)
 - [Export Control](Export%20Control)
