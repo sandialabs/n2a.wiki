@@ -7,7 +7,7 @@ The app normally starts up a graphical user interface (GUI) that supports editin
 * -**import** -- Reads in the specified file and adds it to the primary repository. The format is determined automatically from the file contents and file name suffix.
 * -**install** -- Unpacks the C and Python backend code into ~n2a/backend. This includes utility classes that you can use in other software projects, particularly for accessing model and output files.
 * -model={name} -- Specifies the model to run, study, import or export. In the case of import, if not specified, then the model name is derived from the file name.
-* -param={path} -- Read a file of command-line arguments. Each argument is on a separate line. The contents of the file are not subject to shell parsing, so it allows more freedom to use certain characters.
+* -param={path} -- Read either a model file or a Dakota configuration file. The model file is used to set up a run with overridden model elements. The Dakota file is used to set up a study.
 * -plugin={name} -- Specifies a plugin class for explicit loading. Use a separate -plugin argument for each class. Note that any jar files in ~n2a/plugins will be loaded automatically using Java SPI, so they do not need to be listed.
 * -pluginDir={path} -- Adds a directory to the plugin search path. Use a separate -pluginDir argument for each directory.
 * -**run** -- Runs a simulation in headless mode. The given model must exist in the current repository structure. Treats the current working directory as the job directory.
