@@ -263,9 +263,9 @@ Reads a 2D pixel raster from the file, and returns a matrix of the given color c
 
 * color -- String that names a color channel. Default is "Y".
   - R, G, B -- Linear sRGB space
-  - R', G', B' -- Non-linear sRGB space
-  - X, Y, Z -- CIE XYZ space (linear)
-  - H, S, V, L -- Hue, saturation, value, lightness. Based on linear sRGB.
+  - R', G', B' -- Non-linear sRGB space with gamma=2.4
+  - X, Y, Z -- CIE XYZ space
+  - H, S, V -- Hue, saturation, value. Based on linear sRGB.
 
 * time -- In seconds, based on presentation time stamp (PTS) in the video file. The first frame is the reference point for time 0, and all subsequent frames are relative to that. Given two sequential frames A and B, with times a and b, frame A will be returned for the entire period [a,b). If time is omitted, the system will step to the next frame each simulation cycle. If this is a single still image, time is ignored. If this is an image sequence, frame period is assumed to be 1 second.
 
