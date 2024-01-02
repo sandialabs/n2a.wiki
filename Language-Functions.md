@@ -141,9 +141,9 @@ Draws a line between two points in 2D. See draw() for general description of dra
 * width -- Total thickness of line, scaled the same way as p1 or p2. A value of 1 means full width of image. If mode is "raw", then width is in pixels. Default value is 0, which produces the thinnest possible line (a single pixel) regardless of scaling mode.
 
 ### drawSphere("filename",center,radius) ###
-Draws a ball in 3D. See draw() for general description of drawing functions.
+Draws a ball in 3D. See draw() for general description of drawing functions. Center and shape can be specified by any combination of the positional parameters and the model matrix. These are applied as: `glTranslate(center)*model*glScale(radius)`. However, it is simpler to use only one method or the other.
 
-* radius -- Specifies uniform scaling. This is applied after the given model matrix and before translation to the given center. Default is 1.
+* radius -- Specifies uniform scaling. Default is 1.
 
 Keyword arguments
 * steps -- Number of subdivision levels to use. 0 means basic icosphere, a 20-face polyhedron. Each level after that adds one subdivision. This cuts the edges in half with new vertices. One step of subdivision creates 4 new faces to replace each previous face. Be careful! The number of faces is 20*4<sup>steps</sup>, so steps=10 is about 20 million faces. Default is 1 (80 faces).
