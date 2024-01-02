@@ -81,7 +81,9 @@ Keyword arguments for specific drawX() call
 * model={matrix} -- A matrix that projects the 3D base object into the world, following the model-view-projection convention in OpenGL. The model matrix can include modifications to shape such as scaling and rotation. While this matrix can move the object, 3D drawing functions also respect the position argument. This is applied last. Since transformations are applied right to left, this is equivalent to `glTranslate(p)*model`. If position is zero or omitted, then the model matrix is applied without change.
 
 ### drawCube("filename",center) ###
-Draws a cube in 3D. See draw() for general description of drawing functions. The base cube is centered at the origin with a width of 1 along each axis.
+Draws a cube in 3D. See draw() for general description of drawing functions. The base cube is centered at the origin with a width of 1 along each axis. For example, one edge has vertices at (0.5;0.5;0.5) and (0.5;0.5;-0.5).
+
+* center -- Optional translation. Default is (0;0;0). This is redundant with the model matrix. Parameters are applied as `glTranslate(center)*model`.
 
 Keyword arguments
 * model -- Produces different width, height, depth and orientation. For example: `model=glRotate(-10,0,0,1)*glScale(4,9,1)` will produce a Monolith (per "2001 A Space Odyssey") that's leaning a bit to the right (assuming camera at default position).
@@ -100,7 +102,7 @@ Keyword arguments
 * steps={count} -- How many sides the tube should have. This controls level of effort and quality of the rendering. Default is 6.
 * stepsCap={count} -- How many rings should the hemisphere on the end have. This controls level of effort and quality of the rendering. Default is steps/4. A value of 0 produces a cone.
 
-Does not accept "model" as a keyword argument, since the shape is fully specified by positional arguments.
+Currently does not accept "model" as a keyword argument, since the shape is fully specified by positional arguments.
 
 ### drawDisc("filename",center,radius,color) ###
 Draws a filled circle in 2D, with no separate stroke for the border. See draw() for general description of drawing functions.
@@ -130,6 +132,8 @@ Keyword arguments
 ### drawPlane("filename",center) ###
 Draws a flat square in 3D. See draw() for general description of drawing functions. The base object is in the x-y plane, centered at the origin, facing along the positive z axis, with a width and height of 1.
 
+* center -- Optional translation. Default is [0;0;0]. This is redundant with the model matrix. Parameters are applied as `glTranslate(center)*model`.
+
 Keyword arguments
 * model -- Produces different width, height and orientation.
 
@@ -141,9 +145,11 @@ Draws a line between two points in 2D. See draw() for general description of dra
 * width -- Total thickness of line, scaled the same way as p1 or p2. A value of 1 means full width of image. If mode is "raw", then width is in pixels. Default value is 0, which produces the thinnest possible line (a single pixel) regardless of scaling mode.
 
 ### drawSphere("filename",center,radius) ###
-Draws a ball in 3D. See draw() for general description of drawing functions. Center and shape can be specified by any combination of the positional parameters and the model matrix. These are applied as: `glTranslate(center)*model*glScale(radius)`. However, it is simpler to use only one method or the other.
+Draws a ball in 3D. See draw() for general description of drawing functions.
 
-* radius -- Specifies uniform scaling. Default is 1.
+* center -- Optional translation. Default is [0;0;0]. This is redundant with the model matrix. Parameters are applied as `glTranslate(center)*model*glScale(radius)`.
+
+* radius -- Optional uniform scaling. Default is 1. See above for how parameters are applied.
 
 Keyword arguments
 * steps -- Number of subdivision levels to use. 0 means basic icosphere, a 20-face polyhedron. Each level after that adds one subdivision. This cuts the edges in half with new vertices. One step of subdivision creates 4 new faces to replace each previous face. Be careful! The number of faces is 20*4<sup>steps</sup>, so steps=10 is about 20 million faces. Default is 1 (80 faces).
