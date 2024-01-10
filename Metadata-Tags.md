@@ -14,7 +14,9 @@ Tags that appear on the top-level model or component:
     * integrator={Euler,RungeKutta} -- Indicates the desired method to integrate derivatives each simulation step. "RungeKutta" is expected to be RK4. There are of course many other integration methods. These will be added as the repertoire of backends grows. If nothing is specified, the simulator uses its default integration method.
 * gui -- Tags that affect behavior of the GUI application.
   * category -- A comma-separated list of categories under which to list the part. These appear as folders on the left in the Models tab. A category may be specified as a sub-folder using the forward slash. For example: Base/Synapse puts the part in the Synapse folder inside the Base folder. Any depth of folder is possible.
+  * dropin -- Indicates that we are meant to modify another component via inclusion. For example, a calcium channel in a compartment model. During drag-n-drop, the GUI inserts a sub-component rather than a peer of the drop target. See mixin for related functionality.
   * icon -- String containing Base64-encoded image data, typically in PNG format. This specifies the image displayed next to the part in the component library.
+  * mixin -- Indicates that this component is meant to modify another component via multiple inheritance. During drag-n-drop, the GUI inserts our class name ahead of any others in $inherit. 
   * pin={pin name} -- All features associated with dataflow-style modeling store their information under this key. See description of pin for parts.
     * {in/out} -- Describes the input pin block and the output pin block for this component. These are actually two separate keys, but they have the same structure.
       * {pin name} -- Indicates which pin in the block this item describes.
