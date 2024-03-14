@@ -322,7 +322,7 @@ This function supports accessing data directly from the metadata section of a mo
 
 Keyword arguments:
 * delimiter="character" -- Sets the delimiter for splitting path elements. Default is "."
-* inherit="path" -- Activates $inherit processing on the data file. When the file is opened for the first time, and if this flag is present, then any node that has $inherit as a child key will be collated with other data files. This is similar to how inheritance works for models. "path" may supply files and directories that will be used like a repository. Path elements are separated by forward slashes. Multiple paths can be specified, separated by colon. For example, "../../data/dir:../../misc/file". If path is the empty string or 1, then this feature is activated and the current working directory is used as the repo.
+* inherit="path" -- Activates $inherit processing on the data file. When the file is opened for the first time, and if path is a non-empty string, then any node that has $inherit as a child key will be collated with other data files. This is similar to how inheritance works for models. "path" may supply both files and directories that will be used like a repository. Path elements are separated by forward slashes. Multiple paths can be specified, separated by colon. For example, "../../data/dir:../../misc/file".
 
 ### Mnumber("filename","key",...) ###
 Returns value of a node in an "M" data file, interpreted as a number. If node is missing or conversion fails, the return value is 0. See Mmatrix for parameter details.
