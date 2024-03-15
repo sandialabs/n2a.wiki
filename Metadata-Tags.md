@@ -106,6 +106,6 @@ Tags that appear on variables:
 * watch -- Flag that indicates this variable should have an output() statement generated for it automatically. This happens at compile time.
 
 Metadata tags can themselves participate in the parameter user interface and in studies, in a way similar to variables. Certain subtags activate these behaviors:
-* study -- Notice that seed.study.count and host.study are specific examples of this. Most other tags can also participate in the study variation process.
+* study -- Notice that seed.study.count and host.study are specific examples of this. Most other tags can also participate in the study variation process. However, study is not recursive. You can't apply variation to study itself or its sub-tags.
 * param
 * notes
