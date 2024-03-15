@@ -105,7 +105,7 @@ Tags that appear on variables:
   * optimize -- Indicates that this is a free variable that the optimizer should adjust. Starts at the default value assigned to the variable.
 * watch -- Flag that indicates this variable should have an output() statement generated for it automatically. This happens at compile time.
 
-Metadata tags can also participate in the parameter user interface and in studies. Certain subtags under a tag can activate these behaviors, with semantics similar to those for a variable. Recognized tags are:
-* study -- Notice that seed.study.count and host.study are specific examples of this. It is also possible to vary other metadata values.
+Metadata tags can themselves participate in the parameter user interface and in studies, in a way similar to variables. Certain subtags activate these behaviors:
+* study -- Notice that seed.study.count and host.study are specific examples of this. Most other tags can also participate in the study variation process.
 * param
 * notes
