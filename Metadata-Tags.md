@@ -33,7 +33,7 @@ Tags that appear on the top-level model or component:
   * cpusPerNode
   * gpusPerNode
   * study={list} -- See "study" below. Causes the study to iterate over different hosts.
-  * file -- Subkeys provide a list of files to copy from local system before starting remote job. These go beyond the files normally transmitted by the backend. For example, there may be a data file that must be present for the job to run properly.
+  * files -- Subkeys provide a list of files to copy from local system before starting remote job. These go beyond the files normally transmitted by the backend. For example, there may be a data file that must be present for the job to run properly.
     * {local path}={remote path} -- Path is relative to the local job directory, but can also be absolute. Remote path is relative to remote job directory, but can also be absolute. Remote path is optional. If omitted, then remote path is the same as local path. Forward slash is always a valid separator, regardless of which OS is involved.
 * seed -- Sets the random seed for a simulation. Value is an integer. When absent, a different seed will be generated for each run of the model. The seed for a given simulation is reported as part of the summary information in the Runs tab, so it should be possible to reproduce a given simulation by copying this value into metadata. In practice, it is extremely difficult to produce exactly the same simulation twice, particularly if it uses multiple threads.
   * study.count -- For studies (see below), run this many simulations with different seeds. Overrides any value given by the parent tag.
