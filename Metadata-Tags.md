@@ -101,6 +101,7 @@ Tags that appear on variables:
 * study={range} -- Indicates special treatment when executed in mulit-run mode. Range can be blank, a comma-separated list, or [lo,hi,step]unit. Step may be omitted. Default step is 1. Unit may be omitted. If present, the string is appended to the current value before the model is parsed. Sub-keys include:
   * count={number} -- How many times to iterate over this variable. Useful when the overall study configuration contains some randomly-generated values.
   * group={name} -- Indicates membership in a set of variables that iterate over a set of values in lock-step, as opposed to all possible combinations.
+  * start={value} -- Initial value for optimization. If absent, the optimizer will try to get this from the variable directly. If the variable lacks a direct assignment, then the start value is zero.
   * loss -- Indicates that this variable contains the value to be minimized by the optimizer.
   * max={value} -- Variable should not exceed this. Somewhat redundant with [lo,hi].
   * min={value} -- Variable should not be less than this.
