@@ -45,7 +45,7 @@ Tags that appear on the top-level model or component:
   * optimizer={name} -- Specifies which algorithm to use.
   * plugin
     * {plugin name} -- Flag that enables the named extension. Plugins modify each sample job before it runs. Keys that appear below this level can provide additional information. Notice that an inherited plugin setup can be disabled by specifying {plugin name}=0.
-  * seed={value} -- Random seed for the study itself, as distinct from the seed for a given simulation.
+  * seed={value} -- Random seed for the study itself, as distinct from the seed for a given simulation. For example, this seeds the random number for generating sample points in parameter space. If seed is not specified, a different seed will be set each time the study runs.
   * toleranceF={value} -- Stop optimizing when loss variable changes less than this amount.
   * toleranceX={value} -- Stop optimizing when free variables change less than this amount.
   * toleranceG={value} -- Stop optimizing when gradient becomes less than this amount.
