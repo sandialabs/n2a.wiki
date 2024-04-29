@@ -350,12 +350,12 @@ The reference implementation (Internal backend) aims for sparsity. Columns headi
 
 * expression -- Evaluated to a real number and printed in the specified column. Also returned as the result of this function. The expression must evaluate to a real number. In particular, strings are forbidden. If a matrix is passed, then each of its elements is emitted as a separate column, with (r,c) appended to the base column name.
 
-* column -- String or number which names a column in the table. If two different calls use the same column name, they may or may not be folded into a single column, depending on the backend. If "" or omitted, the associated column in the table gets an automatically-generated unique name based on part names and indices.
+* column -- A string which names a column in the table, or an integer column index. Non-integer numbers will be truncated. If two different calls use the same column name, they may or may not be folded into a single column, depending on the backend. If value is "" or omitted, the associated column in the table gets an automatically-generated unique name based on part names and indices.
 
 The simplest form is a single parameter: output(expression). This writes expression to standard-out with an automatically-generated column name.
 
 Keyword arguments -- If several different output() statements reference the same file, then a keyword argument specified in one statement applies to all of them. It is good practice to only set these in one place. If conflicting values are specified in two different statements, only one will have an effect. Which one is arbitrary.
-* raw=1 -- The column parameter is an integer which specifies position rather than name. The first position after the time column is numbered 0, the second position is numbered 1, and so on. In raw mode, no header is emitted.
+* raw=1 -- No header is emitted, and column numbering skips the time column. The first position after the time column is numbered 0, the second position is numbered 1, and so on.
 * color={string or number} -- Value is an HTML-style color name or number. Passed as a hint to plotting software. The plotter is expected to set the line color for the current column.
 * hue={number} -- Value is a color angle in [0,1], following the convention of the HSL or HSV color space. Behaves similarly to "color" above. The plotter is expected to supply appropriate saturation and brightness values.
 * scale -- Value is a UCUM unit string. Must have the same base SI units as the column data. Passed as a hint to plotting software. The plotter is expected to re-scale the values in the current column, and perhaps print the unit next to the series label. A series label would typically have the form: ColumnName (unit).
