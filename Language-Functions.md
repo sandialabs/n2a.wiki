@@ -358,6 +358,8 @@ Keyword arguments -- If several different output() statements reference the same
 * raw=1 -- No header is emitted, and column numbering skips the time column. The first position after the time column is numbered 0, the second position is numbered 1, and so on.
 * color={string or number} -- Value is an HTML-style color name or number. Passed as a hint to plotting software. The plotter is expected to set the line color for the current column.
 * hue={number} -- Value is a color angle in [0,1], following the convention of the HSL or HSV color space. Behaves similarly to "color" above. The plotter is expected to supply appropriate saturation and brightness values.
+* width -- Line stroke width for the given column. 0 means the narrowest line possible.
+* dash={list of numbers, separated by colons} -- Defines a dash pattern as a sequence of lengths: mark, skip, mark, skip ...
 * scale -- UCUM unit string. Must have the same base SI units as the column data. Passed as a hint to plotting software. The plotter is expected to re-scale the values in the current column.
 * timeScale -- UCUM unit string. Must have seconds as the base unit. Passed as a hint to plotting software. The plotter is expected to re-scale the time associated with each data point, and perhaps print the units on time axis. This flag only needs to specified once for a given output file, as it affects the display of all the data.
 * title -- Of the overall plot.
