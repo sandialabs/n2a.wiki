@@ -173,7 +173,7 @@ Indicates that expression satisfied the trigger condition at a time delta second
 Default if delta is unspecified is to process the event in the next regularly scheduled cycle for this part (no-care). You can also specify no-care with any negative number.  
 A delta value of 0 means no simulation time should pass. If possible, the simulator will insert a cycle 0 seconds after the current one.
 
-* trigger -- A string which indicates which kind of change to monitor for. Default is "rise".
+* trigger -- A constant string which indicates which kind of change to monitor for. Default is "rise".
   - "rise" -- Trigger an event when the value of expression changes from 0 to nonzero.
   - "fall" -- Trigger when the value goes from nonzero to 0.
   - "change" -- Any difference in value, of any magnitude or sign.
