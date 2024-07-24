@@ -162,7 +162,7 @@ Draws a filled rectangle in 2D, with no separate stroke for the border. See draw
 
 ### equal(A,B) ###
 
-Tests for matrix equality. Only true if A and B have the same shape and every corresponding element is equal.
+Tests for matrix equality. Only true if A and B have the same shape and every corresponding element is equal. This function exists so that operator== can remain consistent with other operators on matrices. In particular, operator== returns a matrix of boolean values resulting from elementwise comparison, whereas equal() returns a scalar boolean for the overall comparison.
 
 ### event(expression,delta,"trigger") ###
 Indicates that expression satisfied the trigger condition at a time delta seconds in the past. This function has two effects. It wakes the instance in which it appears, and returns 1 during the first cycle following the delivery of the event. Returns 0 in all subsequent cycles, until another event is received.
