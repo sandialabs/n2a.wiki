@@ -25,11 +25,11 @@ Get the number of columns in matrix M.
 Cosine of angle.
 
 ### delay(value,delta,default) ###
-Uses a buffer to delay input value for delta seconds. Outputs the default value until a delayed value becomes available. After that, the output remains at the last available value until another one arrives. Not the same as an exponential delay. Rather, this function uses storage proportional to the number of simulation steps spanned by delta, and returns exactly the same value as was input.
+Uses a buffer to delay input value for delta seconds. Outputs the default value until a delayed value becomes available. After that, the output remains at the last available value until another one arrives. Not the same as an exponential delay. Rather, this function uses storage proportional to the number of simulation steps spanned by delta, and returns the original input value exactly.
 
 If no default is specified, then output is zero until first value becomes available.
 
-If no delta is specified, then delay is one simulation cycle, regardless of duration.
+If no delta is specified, then delay is one simulation cycle. This allows the user to be agnostic about the current time step size.
 
 ### draw{shape}("filename",p,...) ###
 Functions with the prefix "draw" produce visualizations. Function calls which share the same filename write to the same image buffer. The current image is flushed to disk when $t advances, and the buffer is cleared to start the next visualization. If both 2D and 3D drawing functions are called during a given cycle, then the 2D marks overlay the 3D rendering.
