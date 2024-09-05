@@ -6,4 +6,4 @@ All binary operators on matrices are elementwise except [as noted](Language%20Op
 
 **reference** – Points to a part instance as it exists at runtime. Any part that defines one or more references is called a "connection". Instances are ordered, such that all the relational operators (<,<=,==,!=,>=,>) on references have meaning. No other operators are allowed.
 
-**string** – Text appearing "inside quote marks". Strings are capable of limited operations. They can be compared with the relational operators (<,<=,==,!=,>=,>). The addition operator (+) concatenates two strings. Strings may also be added with numbers. For example, "thing"+3 will become "thing3".
+**string** – Text appearing "inside quote marks". Strings are capable of limited operations. They can be compared with the relational operators (<,<=,==,!=,>=,>). The addition operator (+) concatenates two strings. Strings may also be concatenated with numbers. For example, "thing "+2 will become "thing 2".
