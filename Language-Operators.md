@@ -20,7 +20,7 @@
 |               |            | <=           | Less than or equal to |
 |               |            | >            | Greater than |
 |               |            | >=           | Greater than or equal to |
-|               | 7          | ==           | Equal to. For matrices, returns a matrix indicating the result of elementwise comparison. For a scalar indicating whole-matrix equality, use the function equal(A,B). |
+|               | 7          | ==           | Equal to. For matrices, returns a matrix indicating the result of elementwise comparison. To get back a single scalar value indicating whole-matrix equality, use the function equal(A,B). |
 |               |            | !=           | Not equal to |
 |               | 8          | &&           | Logical AND |
 |               | 9          | \|\|         | Logical OR  |
