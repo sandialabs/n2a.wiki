@@ -1,7 +1,7 @@
 The app normally starts up a graphical user interface (GUI) that supports editing and running models. In some circumstances, you may want to use the app as a command-line utility without starting up the GUI. Once the utility work is completed, the app exits. If you specify more than one utility function, only the last one will be executed. The utility functions are indicated in **bold** below. Other options modify the app behavior when running either the GUI or a utility function.
 
 * -csv -- For -run, converts output into standard comma-sparated-value (CSV) format. For -study, outputs list of completed jobs in CSV format.
-* -**export** -- Writes a specified model to disk. You can also specify format and destination file.
+* -**export** -- Converts a model to some other format and writes it to a file. You must use -model to specify the model. You may also specify -format and -file.
 * -format={name} -- Specifies the file format for export or import. In the case of export, if this argument is not given but the file is specified, then the format is derived from the file suffix. If neither are given, the app will default to its own internal format. In the case of import, this parameter can override the automatic format detection.<br>The following is a list of formats currently built into the app. Format names are long-form strings, including space characters. Case is ignored.
   - BibTeX
   - C binary
