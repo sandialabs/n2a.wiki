@@ -39,7 +39,7 @@ These tags appear on the top level model under "backend.c":
 * tls -- Enable thread-local storage for the simulation object. This allows multiple simulations to run in the same process. Please avoid using this feature, since it is cleaner and more efficient to run a separate process for each simulation.
 * type={int,float,double} -- Indicates basic numeric type for variables. int generates fixed-point code, and involves additional tags.
 
-These tags appear on parts:
+These tags appear on parts under "backend.c":
 
 * cli -- Overrides setting of "cli" for this part and all its children. If a child also sets "cli", it further overrides this one.
 
