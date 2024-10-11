@@ -30,7 +30,7 @@ _If you are running on Windows_, you can use either the Visual Studio compiler (
 
 These tags appear under "backend.c":
 
-* cli -- Flag to activate or suppress command-line interface. In CLI mode, extra C code is emitted to read command-line parameters and assign their values to variables in the model. Only variables that also have the tag "param" are enabled. However, setting cli on an individual variable overrides this. CLI must be enabled on the top-level model for the feature to operate. It can then be enabled/disabled in individual sub-parts and variables.
+* cli -- Flag to activate or suppress command-line interface. In CLI mode, extra C code is emitted to read command-line parameters and assign their values to variables in the model. To activate this feature, "cli" must be set at the top level of the model. Then, any variables that also have the tag "param" are enabled. However, setting "cli" on a variable overrides this. Setting "cli" on a sub-part affects all nodes below it in the tree, down to the next explicit "cli".
 * debug -- Builds code in debug mode rather than release mode.
 * profile=methods -- Enables profiling hooks. Value is a comma-separated list. Supported methods are:
   - gprof -- The default if no method is specified.
@@ -41,5 +41,5 @@ These tags appear under "backend.c":
 
 For tuning fixed-point code:
 
-median=value -- Gives the median (not mean!) value. Half the time the actual value is above this and half the time it is below. This allows the fixed-point engine to select a scaling that minimizes loss of representation at both ends of the range. This can appear as a tag directly under a variable (no backend.c), or as a named parameter in certain functions (pow, exp, tan, input, matrix).
+median=value -- Gives the median (not mean!) value. It is an assertion that half the time the actual value is above this and half the time it is below. This allows the fixed-point engine to select a scaling that minimizes loss of representation at both ends of the range. This can appear as a tag directly under a variable (no backend.c), or as a named parameter in certain functions (pow, exp, tan, input, matrix).
 
