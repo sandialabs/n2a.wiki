@@ -28,9 +28,9 @@ _If you are running on Windows_, you can use either the Visual Studio compiler (
 
 ## Metadata tags ##
 
-These tags appear under "backend.c":
+These tags appear on the top level model under "backend.c":
 
-* cli -- Flag to activate or suppress command-line interface. In CLI mode, extra C code is emitted to read command-line parameters and assign their values to variables in the model. To activate this feature, "cli" must be set at the top level of the model. Then, any variables that also have the tag "param" are enabled. However, setting "cli" on a variable overrides this. Setting "cli" on a sub-part affects all nodes below it in the tree, down to the next explicit "cli".
+* cli -- Flag to enable command-line interface. In CLI mode, extra C code is emitted to read command-line parameters and assign their values to variables in the model. When "cli" is set, any variables that also have the tag "param" are enabled.
 * debug -- Builds code in debug mode rather than release mode.
 * profile=methods -- Enables profiling hooks. Value is a comma-separated list. Supported methods are:
   - gprof -- The default if no method is specified.
@@ -38,6 +38,15 @@ These tags appear under "backend.c":
 * sharp -- Tells exporter to include wrapper code for C#.
 * tls -- Enable thread-local storage for the simulation object. This allows multiple simulations to run in the same process. Please avoid using this feature, since it is cleaner and more efficient to run a separate process for each simulation.
 * type={int,float,double} -- Indicates basic numeric type for variables. int generates fixed-point code, and involves additional tags.
+
+These tags appear on parts:
+
+* cli -- Overrides setting of "cli" for this part and all its children. If a child also sets "cli", it further overrides this one.
+
+These tags appear on variables under "backend.c":
+
+* cli -- Enables/disables command-line processing for this specific variable. Overrides any settings from containing parts.
+* vector -- When exporting a shared library, this creates a IO vector associated with the variable. The vector consists of an element for each instance in the population, and allows you to get/set the variable value by index. The exported library exposes the function IOvectorCreate() for retrieving IO vectors by path, which includes part names and indices of each parent leading to the population in question.
 
 For tuning fixed-point code:
 
