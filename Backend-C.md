@@ -2,7 +2,6 @@ This backend generates C++ code. The simulation compiles and runs as a self-cont
 
 _If you are running on Windows_, you can use either the Visual Studio compiler (cl.exe) or a Windows port of g++.
   * Option 1: CL
-    * This is the fastest compiler on this list, and produces the fastest compiled code.
     * Install [Microsoft Visual Studio](https://visualstudio.microsoft.com). Take the Community edition free download. Do not take Visual Studio Code, as this will not provide the c++ compiler. When the installer launches, choose the "Desktop development with C++" workflow.
     * Find the exact location of cl.exe. It will have a path similar to {Visual Studio root}\VC\Tools\MSVC\\{version}\bin\Hostx64\x64\cl.exe. The path illustrated here is for the most common case, a 64-bit compiler hosted on a 64-bit system. Copy the full path string from the file browser address bar.
     * In the N2A application, go to Settings > Backend C > localhost
@@ -20,6 +19,8 @@ _If you are running on Windows_, you can use either the Visual Studio compiler (
       * Download and run the [installer](https://www.cygwin.com/setup-x86_64.exe)
       * During installation, be sure to pick a gcc-g++ package
       * Setup is similar to MSYS2
+
+Other options may work as well. The ones listed above are cheap and reasonably good. CL tends to run the fastest and produce the fastest code.
 
 ## Metadata tags ##
 
