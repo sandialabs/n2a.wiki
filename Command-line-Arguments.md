@@ -4,6 +4,7 @@ The app normally starts up a graphical user interface (GUI) that supports editin
 * -import -- Reads in the specified file and adds it to the primary repository. The format is determined automatically from the file contents and file name suffix.
 * -install -- Unpacks the C and Python backend code into ~n2a/backend. This includes utility classes that you can use in other software projects, particularly for accessing model and output files.
 * -run -- Runs a simulation in headless mode. The given model must exist in the current repository structure. Treats the current working directory as the job directory.
+* -server={list} -- Runs the indicated server module(s). The list of module names is comma separated. Typically, a module is implemented by a plugin and offers a REST API on a TCP port.
 * -study -- Runs multiple simulations as part of a systematic study as specified by $meta.study tags contained in the model.
 
 Other options modify the app behavior when running either the GUI or a utility function.
