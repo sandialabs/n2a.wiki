@@ -11,6 +11,7 @@ Some Linux distros don't supply a desktop configuration for jar files. Without i
     [Desktop Entry]
     Name=Java Archive
     Exec=java -jar %f
+    # May need to replace this icon file with something else ...
     Icon=java-17-openjdk
     Type=Application
     Categories=Java
