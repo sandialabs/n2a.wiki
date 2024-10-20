@@ -28,6 +28,8 @@ These tags appear on the top level model under "backend.c":
 
 * cli -- Flag to enable command-line interface. In CLI mode, extra C code is emitted to read command-line parameters and assign their values to variables in the model. When "cli" is set, any variables that also have the tag "param" are enabled.
 * debug -- Builds code in debug mode rather than release mode.
+* jni -- For library export, include JNI support code.
+* keepExportJob -- For any kind of C export, don't delete the temporary job directory created to construct the export files. This allows you to view them to get more information or to diagnose problems. In particular, it is possible to view model.cc, where all the generated code goes.
 * profile=methods -- Enables profiling hooks. Value is a comma-separated list. Supported methods are:
   - gprof -- The default if no method is specified.
   - kokkos
