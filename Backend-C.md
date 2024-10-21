@@ -48,4 +48,4 @@ These tags appear on variables under "backend.c":
 
 For tuning fixed-point code:
 
-median=value -- Gives the median (not mean!) value. It is an assertion that half the time the actual value is above this and half the time it is below. This allows the fixed-point engine to select a scaling that minimizes loss of representation at both ends of the range. This can appear as a tag directly under a variable (no backend.c), or as a named parameter in certain functions (pow, exp, tan, input, matrix).
+* median=value -- Gives the median (not mean!) value. It is an assertion that half the time the actual value is above this and half the time it is below. This allows the fixed-point engine to select a scaling that minimizes loss of representation at both ends of the range. This can appear as a tag directly under a variable (no backend.c), or as a named parameter in certain functions (pow, exp, tan, input, matrix).
