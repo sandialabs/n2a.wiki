@@ -272,7 +272,7 @@ Retrieves a value from the named file, or from standard input (stdin) if filenam
 
 Keyword arguments
 * hdf5="path" -- When "filename" points a valid HDF5 file, this function will read a 1D or 2D dataset from the node given by "path".
-* nwb=1 -- Indicates that hdf5 is a Neuroscience Without Borders file, and "path" points to a TimeSeries node.
+* nwb=1 -- Indicates that hdf5 is a Neurodata Without Borders file, and that "path" points to a TimeSeries node.
 * smooth=1 -- same behavior as "time", except the returned value will be interpolated between the two rows bracketing the requested time.
 * time=1 -- causes the line parameter to be interpreted as a number of seconds. If the input file has labeled columns, then this function will search for a column with a commonly-used name for time ("t", "$t", "date", "time"). Otherwise, the first column is used. The time value must increase monotonically. Returns values from the line closest to, but not greater than, the requested time. Column index will be interpreted as if the time column has been removed. If a vector is returned, it will not include time.
 
