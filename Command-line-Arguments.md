@@ -16,6 +16,7 @@ Other options modify the app behavior when running either the GUI or a utility f
   - C library shared
   - C library static
   - EndNote
+  - GLIF
   - N2A Native
   - NeuroML
   - PubMed
