@@ -20,7 +20,7 @@ _If you are running on Windows_, you can use either the Visual Studio compiler (
       * During installation, be sure to pick a gcc-g++ package
       * Setup is similar to MSYS2
 
-Other options may work as well. The ones listed above are cheap and reasonably good. CL tends to run the fastest and produce the fastest code.
+Other options may work as well. The ones listed above are cheap and reasonably good. CL tends to compile the fastest and produce the fastest code.
 
 ## Metadata tags ##
 
