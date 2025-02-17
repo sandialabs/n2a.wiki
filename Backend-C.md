@@ -13,7 +13,7 @@ _If you are running on Windows_, you can use either the Visual Studio compiler (
         * The directory will be something like: {install dir}/mingw64/bin
         * You can change the system path in Control Panel > System > Advanced settings > Environment Variables button.
         * Add it to PATH in your User variables.
-      * Also add {install dir}/usr/bin to the path after the g++ dir.
+      * Also add {install dir}/usr/bin to the system path after the g++ dir.
       * In the N2A application, the path should be left at the default of "g++".
     * Option 2b: Cygwin
       * Download and run the [installer](https://www.cygwin.com/setup-x86_64.exe)
