@@ -12,4 +12,4 @@ All binary operators on matrices are elementwise except [as noted](Language%20Op
 
 Notice that space characters do not interfere with the basic expression syntax. `Bob and Sue + Sally` is a legal expression adding variable `Bob and Sue` with `Sally`. Spaces surrounding an identifier are ignored. Thus `Bob and Sue+Sally` is treated as exactly the same expression. Spaces internal to an identifier are significant, so `BobandSue + Sally` is a different expression. An identifier containing dots is essentially a path composed of several smaller identifiers. Spaces surrounding a dot in the middle of an identifier are ignored. Thus ` A . C ` is the same as `A.C`.
 
-A variable name may end with any number of single-quote characters. These indicate the level of derivative.
+A variable name may end with any number of single-quote characters. These indicate the level of derivative. `A''` is the second derivative of `A`.
