@@ -348,14 +348,14 @@ The simplest form is a single parameter: output(expression). This writes express
 
 Keyword arguments -- If several different output() statements reference the same file, then a keyword argument specified in one statement applies to all of them. It is good practice to only set these in one place. If conflicting values are specified in two different statements, only one will have an effect. Which one is arbitrary.
 * raw=1 -- No header is emitted, and columns are identified by number rather than name. The first position after the time column is numbered 0, the second position is numbered 1, and so on. No plotting hints (such as scale, color or label) are emitted.
-* scale -- UCUM unit string. Must have the same base SI units as column data. Ideally, all columns share the same base unit. Passed as a hint to plotting software. The plotter is expected to re-scale the value of each data point.
-* timeScale -- UCUM unit string. Must have seconds as the base unit. Passed as a hint to plotting software. The plotter is expected to re-scale the time associated with each data point, and perhaps print the units on time axis.
+* yscale,scale -- UCUM unit string. Must have the same base SI units as column data. Passed as a hint to plotting software. The plotter is expected to re-scale the value of each data point. ("scale" is a legacy keyword. "yscale" is preferred for logical consistency.)
+* xscale,timeScale -- UCUM unit string. Must have seconds as the base unit. Passed as a hint to plotting software. The plotter is expected to re-scale the time associated with each data point, and perhaps print the units on time axis. ("timeScale" is a legacy keyword. "xscale" is preferred for logical consistency.)
 * title -- Of the overall plot.
-* xlabel -- Explains the meaning of the horizontal axis. This is almost always time. The units are provided separately by "timeScale".
-* ylabel -- Explains the meaning of the vertical axis. Units are provided separately by "scale".
-* xmin -- Set lower bound on horizontal axis (time). Passed as a hint to the plotter. Should not include units. Instead, treat as a multiple of "timeScale". It effectively refers to values on the horizontal axis after scaling.
+* xlabel -- Explains the meaning of the horizontal axis. This is almost always time. The units are provided separately by "xscale".
+* ylabel -- Explains the meaning of the vertical axis. Units are provided separately by "yscale".
+* xmin -- Set lower bound on horizontal axis (time). Passed as a hint to the plotter. Should not include units. Instead, treat as a multiple of "xscale". It effectively refers to values on the horizontal axis after scaling.
 * xmax -- Set upper bound on horizontal axis (time). See comments on xmin.
-* ymin -- Set lower bound on vertical axis. See comments on xmin. Treat as a multiple of "scale".
+* ymin -- Set lower bound on vertical axis. See comments on xmin. Treat as a multiple of "yscale".
 * ymax -- Set upper bound on vertical axis. See comments on ymin.
 
 Some keyword arguments apply only to the current column.
