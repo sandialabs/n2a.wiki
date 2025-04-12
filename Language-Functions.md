@@ -348,21 +348,21 @@ The simplest form is a single parameter: output(expression). This writes express
 
 Keyword arguments -- If several different output() statements reference the same file, then a keyword argument specified in one statement applies to all of them. It is good practice to only set these in one place. If conflicting values are specified in two different statements, only one will have an effect. Which one is arbitrary.
 * raw=1 -- No header is emitted, and columns are identified by number rather than name. The first position after the time column is numbered 0, the second position is numbered 1, and so on. No plotting hints (such as scale, color or label) are emitted.
-* yscale,scale -- UCUM unit string. Must have the same base SI units as column data. Passed as a hint to plotting software. The plotter is expected to re-scale the value of each data point. ("scale" is a legacy keyword. "yscale" is preferred for logical consistency.)
-* xscale,timeScale -- UCUM unit string. Must have seconds as the base unit. Passed as a hint to plotting software. The plotter is expected to re-scale the time associated with each data point, and perhaps print the units on time axis. ("timeScale" is a legacy keyword. "xscale" is preferred for logical consistency.)
+* timeScale -- UCUM unit string. Must have seconds as the base unit. Passed as a hint to plotting software. The plotter is expected to re-scale the time associated with each data point, and perhaps print the units on time axis.
 * title -- Of the overall plot.
-* xlabel -- Explains the meaning of the horizontal axis. This is almost always time. The units are provided separately by "xscale".
-* ylabel -- Explains the meaning of the vertical axis. Units are provided separately by "yscale".
-* xmin -- Set lower bound on horizontal axis (time). Passed as a hint to the plotter. Should not include units. Instead, treat as a multiple of "xscale". It effectively refers to values on the horizontal axis after scaling.
+* xlabel -- Explains the meaning of the horizontal axis. This is almost always time. The units are provided separately by "timeScale".
+* ylabel -- Explains the meaning of the vertical axis. Units are provided separately by "scale".
+* xmin -- Set lower bound on horizontal axis (time). Passed as a hint to the plotter. Should not include units. Instead, treat as a multiple of "timeScale". It effectively refers to values on the horizontal axis after scaling.
 * xmax -- Set upper bound on horizontal axis (time). See comments on xmin.
-* ymin -- Set lower bound on vertical axis. See comments on xmin. Treat as a multiple of "yscale".
+* ymin -- Set lower bound on vertical axis. See comments on xmin. Treat as a multiple of "scale".
 * ymax -- Set upper bound on vertical axis. See comments on ymin.
 
 Some keyword arguments apply only to the current column.
 * color={string or number} -- Value is an HTML-style color name or number. Passed as a hint to plotting software. The plotter is expected to set the line color for the current column.
-* hue={number} -- Value is a color angle in [0,1], following the convention of the HSL or HSV color space. Behaves similarly to "color" above. The plotter is expected to supply appropriate saturation and brightness values.
-* width -- Line stroke width for the given column. 0 means the narrowest line possible.
 * dash={list of numbers, separated by colons} -- Defines a dash pattern as a sequence of lengths: mark, skip, mark, skip ...
+* hue={number} -- Value is a color angle in [0,1], following the convention of the HSL or HSV color space. Behaves similarly to "color" above. The plotter is expected to supply appropriate saturation and brightness values.
+* scale -- UCUM unit string. Must have the same base SI units as column data. Passed as a hint to plotting software. The plotter is expected to re-scale the value of each data point. If different columns have different scales, the plotter may try to split axes, or may choose one scale arbitrarily to apply to all data. In particular, if scale is specified on one column but not the others, they should all be treated as having that scale.
+* width -- Line stroke width for the given column. 0 means the narrowest line possible.
 
 ### pow(a,b) ###
 Normally written as a^b, but this form allows the optional keyword argument "median=value" to specify a hint for fixed-point arithmetic.
