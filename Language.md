@@ -99,7 +99,7 @@ In this example, x is a variable somewhere else in the equation set, and we are 
 The expression after the @ is evaluated for each equation. If several are non-zero, then one will be chosen in a simulator-specific fashion. Examples of choice methods include picking a different one at random during each cycle, or always executing the first one. Avoid relying on any particular choice method. It is best to ensure that the conditions are mutually exclusive. There are three weak guarantees about order:
 - Default -- At most one line may have an empty condition. The unconditional line will be evaluated last. If no such line exists, then it is possible for no equation to execute for the given variable during the current cycle. In that case, the previous value is copied forward as next value.
 - $init -- Any line containing $init in the @ expression will evaluate ahead of any line that does not. A line with "@$init" as the only condition will evaluate last of all the $init lines, effectively the default equation during the init cycle.
-- $connect -- Lines conditioned on $connect will evaluated ahead of lines conditioned on $init. A line conditioned only on $connect will be the default equation during connection tests.
+- $connect -- Lines conditioned on $connect will evaluate ahead of lines conditioned on $init. A line conditioned only on $connect will be the default equation during connection tests.
 
 The reserved variable $init is set to 1 when a part is instantiated, and becomes 0 after its equation set is first evaluated. This allows initial values to be expressed as part of the equation set. Example:
 
