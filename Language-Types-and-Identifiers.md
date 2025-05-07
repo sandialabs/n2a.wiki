@@ -8,7 +8,7 @@ All binary operators on matrices are elementwise except [as noted](Language%20Op
 
 **string** – Text appearing "inside quote marks". Strings are capable of limited operations. They can be compared with the relational operators (<,<=,==,!=,>=,>). The addition operator (+) concatenates two strings. Strings may also be concatenated with numbers. For example, "thing "+2 will become "thing 2".
 
-**identifiers** - These are the names of parts and variables. Model files are stored in UTF-8 format, so they support a wide range of Unicode characters. Identifiers can start with any character in [XID_Start](https://www.unicode.org/reports/tr31/#D1). Subsequent characters can be any in XID_Continue plus space (0x20), while the only Medial character is full stop (0x2E), aka "dot".
+**identifiers** - These are the names of parts and variables. Model files are stored in UTF-8 format, so they support a wide range of Unicode characters. Identifiers can start with any character in [XID_Start](https://www.unicode.org/reports/tr31/#D1). Subsequent characters can be any in XID_Continue, plus space (0x20). The only Medial character is full stop (0x2E), aka "dot".
 
 Notice that space characters do not interfere with the basic expression syntax. `Bob and Sue + Sally` is a legal expression adding variable `Bob and Sue` with `Sally`. Spaces surrounding an identifier are ignored. Thus `Bob and Sue+Sally` is treated as exactly the same expression. Spaces internal to an identifier are significant, so `BobandSue + Sally` is a different expression. An identifier containing dots is essentially a path composed of several smaller identifiers. Spaces surrounding a dot in the middle of an identifier are ignored. Thus ` A . C ` is the same as `A.C`.
 
