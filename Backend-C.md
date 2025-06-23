@@ -43,7 +43,7 @@ These tags appear on parts under "backend.c":
 
 These tags appear on variables under "backend.c":
 
-* cli -- Enables/disables command-line processing for this specific variable. Overrides any settings from containing parts.
+* cli -- Enables/disables command-line processing for this specific variable. Overrides any settings from containing parts. The tag "param" is not needed in this case.
 * vector -- When exporting a shared library, this creates an IO vector associated with the variable. The vector consists of an element for each instance in the population, and allows you to get/set the variable value by index. The exported library exposes the function IOvectorCreate() for retrieving IO vectors by path, which includes part names and indices of each parent leading to the population in question.
 
 For tuning fixed-point code:
