@@ -227,12 +227,14 @@ Returns a 4x4 matrix that rotates objects around the given axis following the ri
 
 * x,y,z -- The axis as individual components.
 
-### glScale(scales)<br/>glScale(sx,sy,sz) ###
+### glScale(scales)<br/>glScale(sx,sy,sz)<br/>glScale(s) ###
 Returns a 4x4 matrix that changes the size of an object along each of the 3 principle directions. The scaling along each axis need not be the same as the others. This prepares a value for the "model" argument of 3D draw(). See the [OpenGL man page](https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glScale.xml) for how the matrix is generated.
 
 * scales -- A 3-vector of the scale along each axis.
 
 * sx,sy,sz -- The scales as individual components.
+
+* s -- Uniform scaling in all 3 dimensions.
 
 ### glTranslate(position)<br/>glTranslate(x,y,z) ###
 Returns a 4x4 matrix that shifts the position of an object. This prepares a value for the "model" argument of 3D draw(). See the [OpenGL man page](https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/glTranslate.xml) for how the matrix is generated.
