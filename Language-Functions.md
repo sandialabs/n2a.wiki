@@ -82,7 +82,7 @@ Draws a cylinder in 3D. See draw() for general description of drawing functions.
 * p1 -- Start position.
 * r1 -- Radius of cylinder at start. If zero, then draws a cone with the tip at p1.
 * p2 -- End position. Must be different than p1, or nothing will be drawn.
-* r2 -- Radius of cylinder at end. If zero, then draws a cone with the tip at p2. Default value is to match r1 (straight tube).
+* r2 -- Radius of cylinder at end. If zero, then draws a cone with the tip at p2. Default value is to match r1 (straight tube). If both r1 and r2 are zero, then nothing will be drawn.
 
 Keyword arguments
 * cap1={0,1,2} -- Indicates how to fill the hole at the start of the cylinder. 0=open, 1=flat, 2=rounded. Default is 0.
