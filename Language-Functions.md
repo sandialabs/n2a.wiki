@@ -303,7 +303,7 @@ Returns the key of a child node in an "M" data file. See Mmatrix for parameter d
 * index -- An integer that specifies position in the sequence of child nodes. Children are sorted in M order. Specifically, all keys with numeric values sort ahead of all alpha keys. Numeric keys are further sorted by numeric values, while alpha keys are sorted by standard character-code order. If index is not in [0, count-1], the return value is "".
 
 Keyword arguments:
-* int=1 -- Indicates that key should be interpreted as an integer rather than a string. This allows the output of Mkey to be used some places where strings are not allowed. An invalid conversion will return 0.
+* number=1 -- The return value is usually a string. This flag indicates that it should be a number. This allows the output of Mkey() to be used some places where strings are not allowed. An invalid conversion will return 0.
 
 ### Mmatrix("filename","key",...) ###
 Returns matrix from a node in an "M" data file. The immediate children of this node should be formatted as a sparse matrix, where the first level of keys are row indices and the second level of keys are column indices along with their values.
