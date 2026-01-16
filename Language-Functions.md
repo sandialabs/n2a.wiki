@@ -349,6 +349,7 @@ The reference implementation (Internal backend) aims for sparsity. Columns headi
 The simplest form is a single parameter: output(expression). This writes expression to standard-out with an automatically-generated column name.
 
 Keyword arguments -- If several different output() statements reference the same file, then a keyword argument specified in one statement applies to all of them. It is good practice to only set these in one place. If conflicting values are specified in two different statements, only one will have an effect. Which one is arbitrary.
+* buffer={integer} -- In large parallel systems, output values may be gathered by a central node before being written to disk. For example, a neuromorphic system may have a host node that handles all file I/O. It may be necessary to hold data for several time steps before writing out, to ensure that all values have arrived. This number indicates the maximum hold cycles.
 * raw=1 -- No header is emitted, and columns are identified by number rather than name. The first position after the time column is numbered 0, the second position is numbered 1, and so on. No plotting hints (such as scale, color or label) are emitted.
 * scatter=1 -- Produce a scatter plot rather than connecting points in each data series with lines.
 * timeScale, xscale -- UCUM unit string. Must have seconds as the base unit, unless x value is specified directly. Passed as a hint to plotting software. The plotter is expected to re-scale the time associated with each data point, and perhaps print the units on time axis.
