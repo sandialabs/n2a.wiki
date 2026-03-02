@@ -4,6 +4,13 @@ Most "three letter" functions have the same meaning as typically defined by the 
 
 All angles are in radians unless noted otherwise.
 
+There are a number of I/O functions. These are distinguished by direction (input versus output) and by style of access. The actual file type is less of a distinction, and hopefully much of that gets hidden by the API. Here the major styles of access:
+* input(), output() -- Streaming data in columnar form. Can be connected to stdin and stdout. These only move forward in the stream, no random access.
+* image(), draw() -- Pictures and video streams. draw() is similar to output() in that it only moves forward while generating a video stream.
+* Mcount(), Mkey(), Mmatrix(), Mnumber(), Mstring() -- Hierarchical key-value store, such as JSON or N2A's model files. (Input only)
+* matrix() -- 1D or 2D array of numbers. (Input only)
+* table() -- Database-like sources. Allows indexed selection of row. (Input only)
+
 ### A=connect(name,...) ###
 Declares that A is a reference to a connected part. The list of part names is a hint about what this connection expects. Connections may be made to any part that has the right structure, even if it is not listed. Connection references are typically named capital letters at the start of the alphabet, but they can be named anything.
 
