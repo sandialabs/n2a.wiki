@@ -1,15 +1,17 @@
 All backends are expected to support these functions, though exceptions may exist in practice. If a backend does support a function listed here, then it must follow the given semantics exactly. Any function not listed here has arbitrary semantics defined by the backend, and is less likely to be portable.
 
+Functions have both positional and keyword parameters. These sets are independent. A keyword parameter never acts as a positional parameter. Keywords may be placed anywhere, including before or between positional parameters.
+
 Most "three letter" functions have the same meaning as typically defined by the C standard library. The semantics of real-valued functions (that is, R->R) are extended to act as a visitor on the elements of matrix. Thus, cos(**M**) is the same as cos(_m_) for all elements _m_ of **M**, and the return value is another matrix with the processed elements. Exceptions to this rule are noted below.
 
 All angles are in radians unless noted otherwise.
 
-There are a number of I/O functions. These are distinguished by direction (input versus output) and by style of access. The actual file type is less of a distinction, and hopefully much of that gets hidden by the API. Here the major styles of access:
+I/O functions are distinguished by direction (input versus output) and by style of access. The functions attempt to hide distinctions between actual file types. Here are the major styles of access:
 * input(), output() -- Streaming data in columnar form. Can be connected to stdin and stdout. These only move forward in the stream, no random access.
 * image(), draw() -- Pictures and video streams. draw() is similar to output() in that it only moves forward while generating a video stream.
 * Mcount(), Mkey(), Mmatrix(), Mnumber(), Mstring() -- Hierarchical key-value store, such as JSON or N2A's model files. (Input only)
 * matrix() -- 1D or 2D array of numbers. (Input only)
-* table() -- Database-like sources. Allows indexed selection of row. (Input only)
+* table() -- Database-like sources. Random access to rows. Allows a column to be used as index for finding the row. (Input only)
 
 ### A=connect(name,...) ###
 Declares that A is a reference to a connected part. The list of part names is a hint about what this connection expects. Connections may be made to any part that has the right structure, even if it is not listed. Connection references are typically named capital letters at the start of the alphabet, but they can be named anything.
@@ -294,6 +296,7 @@ Returns a matrix from the named file. Several different formats are automaticall
 
 Keyword arguments
 * anchor="spreadsheet cell reference" -- When "filename" points to a valid Excel spreadsheet, this function will load the data starting at the given cell reference. The array extends to the last defined cell beyond the anchor. Default anchor is cell A1 of the default sheet in the workbook.
+* default -- If the underlying matrix is sparse, then this specifies the value to return for undefined elements. Default is 0.
 * hdf="path" -- When "filename" points a valid HDF5 file, this function will read a 1D or 2D dataset from the node given by "path". HDF5 files do not have a default path, so this keyword is required to work with one.
 
 ### max(a,b,...) ###
