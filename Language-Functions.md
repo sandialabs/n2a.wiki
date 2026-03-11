@@ -296,8 +296,8 @@ Returns a matrix from the named file. Several different formats are automaticall
 
 Keyword arguments
 * anchor="spreadsheet cell reference" -- When "filename" points to a valid Excel spreadsheet, this function will load the data starting at the given cell reference. The array extends to the last defined cell beyond the anchor. Default anchor is cell A1 of the default sheet in the workbook.
-* default -- If the underlying matrix is sparse, then this specifies the value to return for undefined elements. Default is 0.
-* hdf="path" -- When "filename" points a valid HDF5 file, this function will read a 1D or 2D dataset from the node given by "path". HDF5 files do not have a default path, so this keyword is required to work with one.
+* empty -- If the underlying matrix is sparse, then this specifies the value to return for undefined elements. Must be a constant. Default is 0.
+* hdf="path" -- When "filename" points a valid HDF5 file, this function will read a 1D or 2D dataset from the node given by "path". HDF5 files do not have a default path, so this keyword is required in that case.
 
 ### max(a,b,...) ###
 Return the most positive of the given values.
