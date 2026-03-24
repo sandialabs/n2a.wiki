@@ -17,7 +17,7 @@ You need to install the following items:
   * [PyDev plugin](https://marketplace.eclipse.org/content/pydev-python-ide-eclipse), only if you work on the Python backend.
 
 After you set up Eclipse, prepare a workspace with the source code. The following instructions are merely one way to do this. (If you know Eclipse well enough to have a different preference, then you don't need these instructions!)
-  * Clone the repository by following the instructions on the [Source page](https://github.com/frothga/n2a). This step requires a working set of git tools on your system. In the following, this source directory will be called "n2a".
+  * Clone the repository by following the instructions on the [Source page](https://github.com/frothga/n2a). This step requires a working set of git tools on your system. In the following, this source directory will be called "n2a". This repository contains submodules, so use the "--recurse-submodules" command-line option or equivalent.
   * Start Eclipse
   * Create a new workspace in the cloned directory (n2a).
   * Click File > Import
@@ -27,15 +27,6 @@ After you set up Eclipse, prepare a workspace with the source code. The followin
   * In Windows:Preferences:General:Content Types, select "Java Source File" and set Default Encoding to "UTF-8".
 
 The language parser files must be generated before Eclipse can build the project. Right-click on pom.xml and select Run As > Maven generate-sources.
-
-The first time the app starts on a given host, it installs a set of base models and examples. These are embedded into the app as a zip file, which now needs to be created. Here we assume that at some point you have run a pre-built version of the app, so the files are already present. To create the zip archive, use the command line:
-
-    cd ~/n2a/repos
-    zip ../initialDB base/models/* base/references/* local/models/* local/references/*
-
-Note that some Windows-based zip tools cannot handle Unicode characters in the file names. It is best to create this file using the Unix-based zip program.
-
-Copy the resulting ~/n2a/initialDB.zip file into the source tree at n2a/N2A/src/gov/sandia/n2a/db. In Eclipse, press F5 to refresh the db package.
 
 To launch N2A, right-click on gov.sandia.n2a.Main.java and select Run As > Java Application. A new run configuration will be created, which can be subsequently accessed via the green play button in the toolbar.
 
