@@ -1,5 +1,4 @@
-This page gives an informal presentation of the Neurons to Algorithms (N2A) modeling language. It is intended to give users an understanding of the behavior they can expect from models they create. Please also see the slides from the [NICE 2026 tutorial session](https://github.com/user-attachments/files/26312763/Attribute.Trees.pdf).
-
+This page gives an informal presentation of the Neurons to Algorithms (N2A) modeling language. It is intended to give users an understanding of the behavior they can expect from models they create.
 
 The introduction starts in the next section. For your convenience, here are a few links to more detailed information that you can refer back to after completing the introduction.
 - [Types and Identifiers](Language%20Types%20and%20Identifiers)
