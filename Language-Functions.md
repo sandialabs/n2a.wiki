@@ -296,8 +296,10 @@ Returns a matrix from the named file. Several different formats are automaticall
 
 Keyword arguments
 * anchor="{Sheet name}!{column letter}{row number}" -- When "filename" points to a valid Excel spreadsheet, this function will load the data starting at the given cell reference. The array extends to the last defined cell beyond the anchor. Default anchor is cell A1 of the default sheet in the workbook.
-* empty -- If the underlying matrix is sparse, then this specifies the value to return for undefined elements. Must be a constant. Default is 0.
-* hdf="path" -- When "filename" points a valid HDF5 file, this function will read a 1D or 2D dataset from the node given by "path". HDF5 files do not have a default path, so this keyword is required in that case.
+* empty -- If the underlying matrix is sparse, then this specifies the value to return for undefined (empty) elements. Must be a constant. Default is 0.
+* hdf="path" -- When "filename" points a valid HDF5 file, this function will read a 1D or 2D dataset from the node given by "path". HDF5 files do not have a default path, so this keyword is required in that case. For SONATA files, some special conditions are recognized:
+  - If "path" is an edge group, then the matrix will be sparse boolean (0 or 1), with source node in rows and target node in columns.
+  - If "path" is a spike group, then the matrix will be sparse, with time in rows and node in columns. In this case, "empty" will default to infinity.
 
 ### max(a,b,...) ###
 Return the most positive of the given values.
