@@ -8,7 +8,7 @@ Tags that appear on the top-level model or component:
 
 * backend={backend name} -- Specifies which backend should execute the model. Default is "internal".
   * {backend name} -- Detailed configuration of a specific backend.
-  * all -- Configurations that all backends should follow, if possible.
+  * `*` -- Configurations that all backends should follow, if possible. A backend will search its own named section first, then the star section.
     * event={before,during,after} -- Event-delivery mode. If an event is scheduled to arrive at exactly the same moment as a simulation step, this mode determines which gets done first. "before" means that equations associated with the event are evaluated before the simulation step. Likewise, "after" means the simulation step is executed first, then equations associated with the event are evaluated. "during" means that the associated equations are evaluated as part of the simulation step.
     * fastExit -- When the top-level part dies, shut down the simulation without going through formal destruction of all the sub-parts. This can save time that would otherwise be spent freeing many small objects, but it also skips evaluation of equations that might be useful for the final result of the simulation.
     * integrator={Euler,RungeKutta} -- Indicates the desired method to integrate derivatives each simulation step. "RungeKutta" is expected to be RK4. There are of course many other integration methods. These will be added as the repertoire of backends grows. If nothing is specified, the simulator uses its default integration method.
@@ -57,11 +57,9 @@ Tags that appear on the top-level model or component:
 Tags that appear on parts:
 
 * backend
-  * {backend name}
+  * {backend name} or `*`
     * part={part name} -- Indicates that this part gets special treatment, such as mapping to a prefab component. Once a backend is selected, it is free to interpret part names as it sees fit. This tag is not necessary unless the given backend specifically requires it. The optional name overrides the part name to ensure the backend finds the correct mapping.
     * ignore -- Prevents the backend from giving this part special treatment.
-  * all
-    * ignore -- Prevents any backend from giving this part special treatment.
 * gui
   * arrow -- String specifying arrow type on a connection: arrow, circle, circleFill.
     * straight -- Indicates straight line rather than curved.
@@ -87,11 +85,9 @@ Tags that appear on parts:
 Tags that appear on variables:
 
 * backend
-  * {backend name}
+  * {backend name} or `*`
     * param={names} -- Indicates that this variable gets special treatment, such as mapping to a parameter of a prefab component. The optional name overrides the variable name. In some case (as specified by the backend) several mappings may be listed, separated by commas.
     * ignore -- Prevents the backend from giving this variable special treatment.
-  * all
-    * ignore -- Prevents any backend from giving this variable special treatment.
 * notes -- Documentation for this variable. Will be shown as a tool-tip when the mouse hovers over the variable. Useful for parameter display mode. Synonyms include "note" and "description".
 * param={UI hint} -- Marks a variable to be displayed when filter mode is set to Parameter. The UI hint is optional. Hint types include:
   * a comma-separated list of options -- These are presented in the UI as a drop-down list.
