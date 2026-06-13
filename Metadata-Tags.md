@@ -59,7 +59,7 @@ Tags that appear on parts:
 * backend
   * {backend name} or `*`
     * part={part name} -- Indicates that this part gets special treatment, such as mapping to a prefab component. Once a backend is selected, it is free to interpret part names as it sees fit. This tag is not necessary unless the given backend specifically requires it. The optional name overrides the part name to ensure the backend finds the correct mapping.
-    * ignore -- Prevents the backend from giving this part special treatment.
+    * ignore -- The backend should not process this part. This flag is needed when the part has no equivalent on the given backend and the behavior of the remaining parts is sufficient. This flag can suppress an error message that the model is untranslatable.
 * gui
   * arrow -- String specifying arrow type on a connection: arrow, circle, circleFill.
     * straight -- Indicates straight line rather than curved.
@@ -75,7 +75,7 @@ Tags that appear on parts:
   * pin={pin name} -- When the key exists but has no bindings (in/out) specified, then it simply exposes this part as a pin of its container. Connections are exposed as inputs. Populations are exposed as outputs. The default name of the pin is the name of the part.<br>When bindings are specified, this part is connected to its peers inside the container. To also expose it as a pin of the container, specify an explicit name.<br>If an input pin name ends with "#", then this is an "auto-pin". Auto-pins generate a new pin each time a connection is made to it. Those pins replace # with 1,2,3... This is useful when the number of inputs is not known ahead of time.
     * append={offset} -- For auto-pins, there are two possible behaviors. The connection part is always duplicated for each bound pin. The downstream part it connects to can either be duplicated, or there can be a single population with groups of instances associated with each generated pin. The size of each group is determined by the size ($n) of the respective upstream population. This flag activates the second behavior. If an offset value is specified, then the first bound pin will connect instances with $index starting at the given value. Each subsequent generated pin will connect to the next available $index. This feature involves generating additional variables at compile time. If sufficient constant data are available, they will optimized out. Otherwise they will get computed during the init cycle at runtime.
     * topic -- Multiple parts can be exposed through the same pin. The topic allows them to be distinguished when binding. The topic can be thought of as a category of information which is handled by a particular part. Default is the name of the exposed part.
-    * type -- Indicates the data type for the exposed part. Used only by the Fugu backend.
+    * type -- Indicates the data type for the exposed part. The Fugu backend uses this for the scheme to encode/decode values in spike patterns.
     * pass={pin name} -- Sets up a pass-through on a connection part. With a pass-through, a connection to an output pin is forwarded to the input pin. In addition, any variables defined in the connection part override corresponding variables in the connection part that ultimately gets bound to the output pin. This allows, for example, to define a dataflow block that simply applies a weight matrix to the connection. Default name for the output pin is the name of the connection part.
     * {in/out}
       * {pin name}
@@ -86,7 +86,7 @@ Tags that appear on variables:
 
 * backend
   * {backend name} or `*`
-    * param={names} -- Indicates that this variable gets special treatment, such as mapping to a parameter of a prefab component. The optional name overrides the variable name. In some case (as specified by the backend) several mappings may be listed, separated by commas.
+    * var={names} -- Indicates that this variable gets special treatment, such as mapping to a parameter of a prefab component. The optional name overrides the variable name. In some case (as specified by the backend) several mappings may be listed, separated by commas.
     * ignore -- Prevents the backend from giving this variable special treatment.
 * notes -- Documentation for this variable. Will be shown as a tool-tip when the mouse hovers over the variable. Useful for parameter display mode. Synonyms include "note" and "description".
 * param={UI hint} -- Marks a variable to be displayed when filter mode is set to Parameter. The UI hint is optional. Hint types include:
