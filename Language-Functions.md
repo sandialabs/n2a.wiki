@@ -302,7 +302,7 @@ Keyword arguments
   - If "path" is a dataset under an edge group, then the matrix will be sparse with values from the given dataset. When there are several such matrices, the runtime will try to coordinate them to minimize lookup time.
   - If "path" is a spike group, then the matrix will be sparse, returning time values, with event index in rows and node in columns. In this case, "empty" will default to infinity.
 * sonataEdges="column name" -- When "filename" points to a valid CSV file, this indicates to interpret it as a SONATA edge list. The matrix will be sparse, with values from the named column. If column name is the empty string, then values are boolean, indicating whether an entry exists in the edge list. Columns named "source_node_id" and "target_node_id" provide matrix row and column, respectively. They must exist. Similar to HDF above, multiple sparse matrices drawing from the same file will coordinate to minimize lookup time.
-* sonataSpikes=1 -- When "filename" points to a valid CSV file, this flag indicates to interpret it as a SONATA spike list. The resulting sparse matrix will have the same structure as described above for HDF files.
+* sonataSpikes="population" -- When "filename" points to a valid CSV file, this indicates to interpret it as a SONATA spike list. "population" selects a subset of spike events based on the population column in the file. The resulting sparse matrix will have the same structure as described above for HDF files.
 
 ### max(a,b,...) ###
 Return the most positive of the given values.
