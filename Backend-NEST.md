@@ -11,7 +11,7 @@ Tags that appear on parts:
     * {external parameter name}={value} -- A name that appears in the NEST parameter list that should be mapped onto this child part. The internal parameter name will be retrieved from the internal part itself. (See "param".) The assigned value here is optional. If present, it overrides any default specified in the child part. This allows the designer to avoid creating a derived part just to capture NEST constants for this context.
 * part -- A comma-separated list of NEST part names that map to this internal part. The first one is the default for export. If blank, the name of this internal part is also the NEST name.
 * ports
-  - {internal part name} -- The synapse part to use when connecting to 
+  - {internal part name} -- The synapse part to use when connecting to this neuron.
     * {external parameter name}={value} -- A name that appears in the NEST parameter list that should be mapped onto the synapse part. The internal parameter name will be retrieved from the internal synapse part itself. (See "param".) The assigned value here is optional. If present, it overrides any default specified in the synapse part. This allows the designer to avoid creating a derived part just to capture NEST constants for this context.
 
 Tags that appear on variables:
