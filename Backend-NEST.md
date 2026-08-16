@@ -9,6 +9,6 @@ These tags appear under "backend.nest".
     * {external parameter name} -- A name that appears in the NEST parameter list that should be mapped onto the child part. The internal parameter name will be retrieved from the internal part itself using "param" there.
 * param -- A comma-separated list of NEST parameter names which map to this internal parameter. The first one is the default used for export. If blank, the name of this internal parameter is also the NEST name.
 * part -- A comma-separated list of NEST part names that map to this internal part. The first one is the default for export. If blank, the name of this internal part is also the NEST name.
-* port -- A list of synapse parts that act as inputs.
-  - {internal part name}
+* ports
+  - {internal part name} -- The synapse part to use when connecting to 
     * {external parameter name} -- A name that appears in the NEST parameter list that should be mapped onto the synapse part. The internal parameter name will be retrieved from the internal synapse part itself using "param" there.
