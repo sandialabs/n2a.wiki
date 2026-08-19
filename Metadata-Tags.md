@@ -4,7 +4,7 @@ Tags that apply to any item (variable, part, top-level model):
 
 * notes -- Documentation for the item. This will sometimes be shown as a tool-tip when the mouse hovers over the item. The tool-tip will only show the first sentence (up to newline or full stop, whichever comes first). Synonyms include "note" and "description".
 
-Tags that appear on the top-level model or component:
+Tags that appear on the top-level model (or a component definition before it is used):
 
 * backend={backend name} -- Specifies which backend should execute the model. Default is "internal".
   * {backend name} -- Detailed configuration of a specific backend.
@@ -59,6 +59,7 @@ Tags that appear on parts:
 * backend
   * {backend name} or `*`
     * part={part name} -- Indicates that this part gets special treatment, such as mapping to a prefab component. Once a backend is selected, it is free to interpret part names as it sees fit. This tag is not necessary unless the given backend specifically requires it. The optional name overrides the part name to ensure the backend finds the correct mapping.
+      - flatten -- Flag that this part can be safely flattened into containing part at compile time.
     * ignore -- The backend should not process this part. This flag is needed when the part has no equivalent on the given backend and the behavior of the remaining parts is sufficient. This flag can suppress an error message that the model is untranslatable.
 * gui
   * arrow -- String specifying arrow type on a connection: arrow, circle, circleFill.
