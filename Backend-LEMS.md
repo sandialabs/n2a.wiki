@@ -26,7 +26,6 @@ Metadata entries have the form name=value. In a few cases, tags function as a bo
 
 * description -- Captures the text of the "description" XML attribute. In some cases, "note" or "notes" will also get exported to "description".
 * neuroLexID -- Captures XML attribute of same name in NeuroML files.
-* param -- Indicates that this variable is intended to be set by the user.
 * species -- Name of ion type, in standard short form (ca, na, k, mg, ...).
 
 The remaining tags appear under "backend.lems".
@@ -45,6 +44,7 @@ The remaining tags appear under "backend.lems".
 * name -- Some N2A parts map to multiple ComponentTypes. When the default export mapping is not suitable, this can be used to override the choice.
 * param -- A comma-separated list of LEMS variable names which map to this N2A variable. The first one is the default used for export.
 * part -- A comma-separated list of LEMS ComponentTypes which map to this N2A part. The first one is the default used for export.
+  - flatten -- Flag that this part can be safely flattened into containing part at compile time.
 * port=direction -- Indicates that a variable functions as an event port. Direction can either be "in" or "out".
 * regime -- Flags a variable as the regime indicator. Only used when the variable itself can't be called "regime" (because some other variable already used that name).
 * reportFile -- Captures attribute of the LEMS Target element.
