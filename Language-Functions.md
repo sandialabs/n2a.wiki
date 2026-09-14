@@ -6,12 +6,14 @@ Most "three letter" functions have the same meaning as typically defined by the 
 
 All angles are in radians unless noted otherwise.
 
-I/O functions are distinguished by direction (input versus output) and by style of access. The functions attempt to hide distinctions between actual file types. Here are the major styles of access:
+I/O functions are distinguished by direction (input versus output) and by style of access. The functions attempt to hide distinctions between actual file types. The major styles of access are:
 * input(), output() -- Streaming data in columnar form. Can be connected to stdin and stdout. These only move forward in the stream, no random access.
 * image(), draw() -- Pictures and video streams. draw() is similar to output() in that it only moves forward while generating a video stream.
 * Mcount(), Mkey(), Mmatrix(), Mnumber(), Mstring() -- Hierarchical key-value store, such as JSON or N2A's model files. (Input only)
 * matrix() -- 1D or 2D array of numbers. (Input only)
 * table() -- Database-like sources. Random access to rows. Allows a column to be used as index for finding the row. (Input only)
+
+Most I/O functions have file path as first parameter. For efficiency during simulation, the backend is not obligated to detect when different path strings resolve to the same actual file. The user should avoid mixing different ways of referencing a file in the same model.
 
 ### A=connect(name,...) ###
 Declares that A is a reference to a connected part. The list of part names is a hint about what this connection expects. Connections may be made to any part that has the right structure, even if it is not listed. Connection references are typically named capital letters at the start of the alphabet, but they can be named anything.
