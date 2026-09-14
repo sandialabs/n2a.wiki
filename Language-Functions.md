@@ -286,7 +286,7 @@ Retrieves a value from the named file, or from standard input (stdin) if filenam
 * column -- indicates position within the row of data. Must be in [0, columns-1]. If omitted or less than 0, returns a horizontal vector of all current values. If greater than columns-1, the last column will be returned. If there are no columns (or file could not be opened), return value is 0. The column position may also be specified with a string, in which case the system will try to match the name to parsed column headers. If this fails, the return value is 0.
 
 Keyword arguments
-* hdf="path" -- When "filename" points a valid HDF5 file, this function will read a 1D or 2D dataset from the node given by "path". If the path points to an Group, then it is assumed to be a Neurodata Without Borders (NWB) TimeSeries node.
+* hdf="path" -- When "filename" points a valid HDF5 file, this function will read a 1D or 2D dataset from the node given by "path". If the path points to a Group, then it is assumed to be a Neurodata Without Borders (NWB) TimeSeries node.
 * smooth=1 -- same behavior as "time", except the returned value will be interpolated between the two rows bracketing the requested time.
 * time=1 -- causes the line parameter to be interpreted as a number of seconds. If the input file has labeled columns, then this function will search for a column with a commonly-used name for time ("t", "$t", "date", "time"). Otherwise, the first column is used. The time value must increase monotonically. Returns values from the line closest to, but not greater than, the requested time. Column index will be interpreted as if the time column has been removed. If a vector is returned, it will not include time.
 
