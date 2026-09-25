@@ -8,7 +8,7 @@ All angles are in radians unless noted otherwise.
 
 ### I/O function summary ###
 
-I/O functions are distinguished by direction (input versus output) and by style of access. The functions attempt to hide distinctions between actual file types. The major styles of access are:
+I/O functions are distinguished by direction (input versus output) and by style of access. The functions attempt to hide differences between actual file types. The major styles of access are:
 * input(), output() -- Streaming data in columnar form. Can be connected to stdin and stdout. These only move forward in the stream, no random access.
 * image(), draw() -- Pictures and video streams. draw() is similar to output() in that it only moves forward while generating a video stream.
 * Mcount(), Mkey(), Mmatrix(), Mnumber(), Mstring() -- Hierarchical key-value store, such as JSON or N2A's model files. (Input only)
@@ -17,9 +17,9 @@ I/O functions are distinguished by direction (input versus output) and by style 
 
 Most I/O functions have file path as first parameter. For efficiency during simulation, the backend is not obligated to detect when different path strings resolve to the same actual file. The user should avoid mixing different ways of referencing a file in the same model.
 
-Several I/O calls can reference the same file, as long as they are the same style. It is an error to access a file in two different ways. For example, it is forbidden to open a file as both input() and matrix().
+Multiple I/O calls can reference the same file, as long as they are the same style. It is an error to access a file in two different ways. For example, it is forbidden to open a file as both input() and matrix().
 
-The file name can be calculated on the fly using string operations. This opens the possibility that two I/O calls reference the same file at some point, then one I/O call shifts to a different file. When this happens, the internal handle gets bound to the new file, and this affects both I/O calls. When using dynamic file names, be careful to keep all I/O calls synchronized. One way is to put the computed file name in a variable, then have all the related I/O calls use that variable.
+The file name can be calculated on the fly using string operations. This creates the possibility that two I/O calls reference the same file at some point, then one call shifts to a different file. When this happens, the internal handle gets bound to the new file. When using dynamic file names, it is important that all I/O calls agree with the change. One way is to put the computed file name in a variable, then have all the related I/O calls use that variable.
 
 ### A=connect(name,...) ###
 Declares that A is a reference to a connected part. The list of part names is a hint about what this connection expects. Connections may be made to any part that has the right structure, even if it is not listed. Connection references are typically named capital letters at the start of the alphabet, but they can be named anything.
