@@ -8,7 +8,7 @@
 |               |            | '            | Derivative with respect to time |
 | Right to Left | 2          | ^            | Exponentiation |
 |               | 3          | -            | Unary minus (makes a negative number) |
-|               |            | !            | Logical NOT; Matrix inversion (if non-square, always left inverse) |
+|               |            | !            | Logical NOT; Matrix inversion (if non-square, then pseudo-inverse) |
 |               |            | ~            | Matrix transpose |
 | Left to Right | 4          | \*           | Multiply. For matrices, this is the usual whole-matrix multiply. |
 |               |            | &            | Matrix elementwise (Hadamard) multiply |
