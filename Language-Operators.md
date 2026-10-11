@@ -8,7 +8,7 @@
 |               |            | '            | Derivative with respect to time |
 | Right to Left | 2          | ^            | Exponentiation |
 |               | 3          | -            | Unary minus (makes a negative number) |
-|               |            | !            | Logical NOT; Matrix inversion. The solution to Ax=b when A is tall or square is x=!A*b. When A is wide, it is x=~(~b*!A). |
+|               |            | !            | Logical NOT; Matrix inversion. The solution to Ax=b when A is tall or square is x=!A\*b. When A is wide, it is x=~(~b\*!A). |
 |               |            | ~            | Matrix transpose |
 | Left to Right | 4          | \*           | Multiply. For matrices, this is the usual whole-matrix multiply. |
 |               |            | &            | Matrix elementwise (Hadamard) multiply |
