@@ -82,7 +82,13 @@ You can explicitly mark a variable as state, and thus control which one breaks t
 | 2   | 3   | 4   | 5   |
 | 3   | 6   | 7   | 8   |
 
-Certain variables are always treated as state. A derivative must be stored so it can be integrated later. An integrated value must be stored because the integration adds onto the previous value. A variable that gets referenced from outside the current equation set must be stored so that the value is available when the other equation set is evaluated. Given these rules, there generally are not any cycles left to be broken. If there are, the compiler tries to pick a variable with the largest number of cycles passing through it. This minimizes the number of variables that are forced to be state.
+Certain variables are always treated as state.
+* A derivative must be stored so it can be integrated later.
+* An integrated value must be stored because the integration adds onto the previous value.
+* A variable that gets read or written from outside the current equation set must be stored so that the value is available when the other equation set is evaluated.
+* A variable that references itself must be state. This includes any variable that lacks a default equation, since it may end up carrying forward its previous value.
+
+Given these rules, there tend to be no cycles. If there are, the compiler tries to pick a variable with the largest number of cycles passing through it. This minimizes the number of variables that are forced to be state.
 
 
 ## Conditional Equations ##
