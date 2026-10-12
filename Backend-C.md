@@ -26,7 +26,7 @@ Other options may work as well. The ones listed above are cheap and reasonably g
 
 These tags appear on the top level model under "backend.c":
 
-* cli -- Flag to enable command-line interface. In CLI mode, extra C code is emitted to read command-line parameters and assign their values to variables in the model. When "cli" is set, any variables that also have the tag "param" are enabled.
+* cli -- Flag to enable command-line interface. In CLI mode, extra C code is emitted to read command-line parameters and assign their values to variables in the model. When "cli" is set, any variables that have the tag "param" are enabled.
 * debug -- Builds code in debug mode rather than release mode.
 * jni -- Tells exporter to include Java Native Interface support code.
 * keepExportJob -- For any kind of C export, don't delete the temporary job directory created to construct the export files. This allows you to view them to get more information or to diagnose problems. In particular, it is possible to view model.cc, where all the generated code goes.
@@ -39,7 +39,7 @@ These tags appear on the top level model under "backend.c":
 
 These tags appear on parts under "backend.c":
 
-* cli -- Overrides setting of "cli" for this part and all its children. If a child also sets "cli", it further overrides this one.
+* cli -- Overrides the setting of "cli" that is current in our container. The new value applies to parts we contain, unless they also specify "cli". This allows fine-grained control over what parts of the model are included in the app's command-line interpreter.
 
 These tags appear on variables under "backend.c":
 
@@ -48,4 +48,4 @@ These tags appear on variables under "backend.c":
 
 For tuning fixed-point code:
 
-* median=value -- Gives the median (not mean!) value. It is an assertion that half the time the actual value is above this and half the time it is below. This allows the fixed-point engine to select a scaling that minimizes loss of representation at both ends of the range. This can appear as a tag directly under a variable (no backend.c), or as a named parameter in certain functions (pow(), exp(), tan(), input(), matrix()).
+* median=value -- Gives the median (not mean!) value of a variable or function. It is an assertion that half the time the actual value is above this and half the time it is below. This allows the fixed-point engine to select a scaling that minimizes loss of representation at both ends of the range. This can appear as a tag directly under a variable (not "backend.c"), or as a named parameter in certain functions (pow(), exp(), tan(), input(), matrix()).
