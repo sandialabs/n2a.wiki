@@ -9,31 +9,44 @@ The introduction starts in the next section. For your convenience, here are a fe
 
 ## General Concepts ##
 
-A "part" is a collection of metadata and equations which describe the behavior of some object. A part can either be a "compartment" or a "connection". A compartment may be an entire neuron, a segment of a neuron, or any other kind of system component one may wish to describe. A connection may be a synapse between two neurons, a shared surface between two segments of a single neuron, or any other kind of interaction between two system components.
+Models are constructed out of one fundamental element: the "part". A part is a collection of attributes that describe the behavior of some object. There are several kinds of attributes, each doing a particular job:
 
-A given part may produce any number of instances within a system. Each instance has a separate and independent set of state variables, which evolve according to the dynamics prescribed by the part's equations. A part may be thought of as a template for stamping out instances. All actual operations during simulation occur on instances.
+Part
+* Parameters / constants
+* Algebraic equations
+* Ordinary differential equations (ODEs) with respect to time
+* Metadata
+* References to academic literature supporting the model
+* Child parts
 
-A "population" is the set of instances associated with a given part. The number of instances is specified by the reserved variable $n. (See the section "Instantiation and Simulation" below for details on the construction of a population.)
+This is a recursive definition. Parts can contain other parts, and the hierarchy of parts can be arbitrarily deep. The top-level is the "root" part. The term "model" refers to the entire tree of parts. Via inheritance (discussed below), models can be grafted onto other part trees at any level, so the terms part and model are somewhat interchangeable. Every attribute under a part has a unique name, and attributes anywhere in the tree can be referenced by a dot-separated path. Names have similar restrictions to variable names in most computer languages, except that inner spaces are permitted. 
 
-Parts may be composed into other parts, and they may form inheritance hierarchies. In this sense, N2A is an object-oriented language. The top-level part that goes to simulation is called a "model". A model may contain several different parts, and each part may define its own $n. This implies that there may be hierarchical production of populations. That is, each instance in a population may itself contain sub-populations, associated with sub-parts.
+Parameter/Constant, Algebraic equation, ODE -- These are distinguished by form. A parameter or constant contains an expression whose resultant value can be known at compile time. An algebraic equation is an expression consisting of function calls and common operators such as addition and multiplication. An ODE is like an algebraic expression, except that its name is terminated with one or more prime marks ('), indicating a derivative with respect to time. When a differential equation is defined, its integrated value is implicitly also defined.
 
-A set of equations defines a part, and that is the full extent of the N2A language. Every statement has the same basic form:
+Metadata and References -- These are sub-trees identified with "$meta" and "$ref" respectively.
 
-    <variable> = <expression> @ <condition> # <comment>
+Child part -- An attribute name with no value assignment, but with sub-attributes under them.
 
-For example:
+    Example Part
+        $meta
+            notes = This is not a proper Hodgkin-Huxley model, just an illustration!
+        $ref
+            Teeter2018 = Example of a reference to an academic paper. The key is suitable for locating a BibTeX entry.
+        a = 10      # constant a
+        b = a * v   # variable b
+        v' = c * g  # differential equation v', which implicitly creates integrated value v
+        Child Part
+            $meta
+                notes = This is distinguished as a child because it has attributes such as $meta and a constant.
+            E = -77mV
+        Another Child Part
+            ...
 
-    a = b + 10
+Parts come in two flavors, "compartment" or "connection". The term compartment is borrowed from neuroscience, but it can refer to any kind of object being modeled. A connection is a part that holds pointers to instances of other parts. It can access their variables and update their values. This is how synapses are implemented, and it can also implement other kinds of interactions between objects.
 
-This equation brings the state variable "a" into existence, and describes how it changes over time. In particular, it is always 10 greater than "b".
+A given part may produce any number of instances within the system. Each instance has a separate and independent set of state variables, which evolve according to the dynamics prescribed by the part's equations. A part may be thought of as a template for stamping out instances. All actual operations during simulation occur on instances.
 
-Equations may be of roughly three basic types. A constant is known before execution starts and never changes. A regular variable receives its value from the expression, and generally changes during the simulation. A differential equation is like a regular variable, but implicitly creates an integrated value as well. Differential equations are always with respect to time. Example:
-
-    a = 10      # constant a
-    b = a * v   # variable b
-    v' = c * g  # differential equation v', which implicitly creates integrated value v
-
-The simulator determines how much time has transpired since the last evaluation. Any differential equations are integrated over that interval, and the results become visible at the start of pending evaluation step.
+A "population" is the set of instances associated with a given part. The number of instances is specified by the reserved variable $n. (See the section "Instantiation and Simulation" below for details on the construction of a population.) Each sub-part may define its own $n. When it does, there will a separate sub-population under each instance of its parent.
 
 
 ## Order of Evaluation ##
