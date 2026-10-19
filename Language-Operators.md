@@ -8,7 +8,7 @@
 |               |            | '            | Derivative with respect to time |
 | Right to Left | 2          | ^            | Exponentiation |
 |               | 3          | -            | Unary minus (makes a negative number) |
-|               |            | !            | Logical NOT; Matrix inversion. Solves A\*x==b as x=!A\*b, regardless of the shape of A. |
+|               |            | !            | Logical NOT; Matrix inversion. !A\*A will be as close as possible to the identity matrix, regardless of the shape of A. |
 |               |            | ~            | Matrix transpose |
 | Left to Right | 4          | \*           | Multiply. For matrices, this is the usual whole-matrix multiply. |
 |               |            | &            | Matrix elementwise (Hadamard) multiply |
