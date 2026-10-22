@@ -20,8 +20,10 @@
 |               |            | <=           | Less than or equal to |
 |               |            | >            | Greater than |
 |               |            | >=           | Greater than or equal to |
-|               | 7          | ==           | Equal to. For matrices, returns a matrix indicating the result of elementwise comparison. To get back a single scalar value indicating whole-matrix equality, use the function equal(A,B). |
-|               |            | !=           | Not equal to |
+|               | 7          | ==           | Equal to. For matrices, A==B returns a scalar indicating that A and B have the same shape and every corresponding element is equal. |
+|               |            | ==&          | Equal to. For matrices, returns a matrix indicating the result of elementwise comparison. |
+|               |            | !=           | Not equal to. For matrices, returns a scalar. |
+|               |            | !=&          | Not equal to. For matrices, returns a matrix. |
 |               | 8          | &&           | Logical AND |
 |               | 9          | \|\|         | Logical OR  |
 |               | 10         | ,            | Separate expressions in a list, or elements in a row of a matrix. |
