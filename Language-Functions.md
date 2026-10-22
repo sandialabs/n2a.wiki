@@ -167,10 +167,15 @@ Draws a filled rectangle in 2D, with no separate stroke for the border. See draw
 
 ### element(r,c,value) ###
 
-Creates a sparse matrix with exactly one nonzero element at (r,c) with the given value. This function supports reductions which gather elements of a matrix.
+Creates a sparse matrix with exactly one nonzero element at (r,c) with the given value. This function supports reductions which gather elements into a matrix. Prior to reduction, a sparse matrix with several elements set can be built on a single line by summing element() calls.
 
 Keyword argument
-* empty={value} -- For reductions other than sum (`=+`), element() will work best if its empty value is set to the identity for that type of reduction.
+* empty={value} -- For reductions other than sum (`=+`), the empty value should be set to the identity for that type of reduction. These are:
+  - `=+` -- `0`
+  - `=*` -- `1`
+  - `=/` -- `1`
+  - `=<` -- `∞`
+  - `=>` -- `-∞`
 
 ### event(expression,delta,"trigger") ###
 Indicates that expression satisfied the trigger condition at a time delta seconds in the past. This function has two effects. It wakes the instance in which it appears, and returns 1 during the first cycle following the delivery of the event. Returns 0 in all subsequent cycles, until another event is received.
