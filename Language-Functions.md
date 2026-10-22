@@ -165,9 +165,12 @@ Draws a filled rectangle in 2D, with no separate stroke for the border. See draw
 
 * width,height -- Size of block, scaled the same way as center. A value of 1 means full width of image. If mode is "raw", then values are in pixels rather than a portion of image width. Default value is 0, which produces the smallest possible block (a single pixel) regardless of scaling mode.
 
-### equal(A,B) ###
+### element(r,c,value) ###
 
-Tests for matrix equality. Only true if A and B have the same shape and every corresponding element is equal. This function exists so that operator== can remain consistent with other operators on matrices. In particular, operator== returns a matrix of boolean values resulting from elementwise comparison, whereas equal() returns a scalar boolean for the overall comparison.
+Creates a sparse matrix with exactly one nonzero element at (r,c) with the given value. This function supports reductions which gather elements of a matrix.
+
+Keyword argument
+* empty={value} -- For reductions other than sum (`=+`), element() will work best if its empty value is set to the identity for that type of reduction.
 
 ### event(expression,delta,"trigger") ###
 Indicates that expression satisfied the trigger condition at a time delta seconds in the past. This function has two effects. It wakes the instance in which it appears, and returns 1 during the first cycle following the delivery of the event. Returns 0 in all subsequent cycles, until another event is received.
