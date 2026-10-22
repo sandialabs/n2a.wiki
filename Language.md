@@ -29,7 +29,7 @@ Child part -- An attribute name with no value assignment, but with sub-attribute
 
     Example Part
         $meta
-            notes = This is not a proper Hodgkin-Huxley model, just an illustration!
+            notes = This is just an illustration.
         $ref
             Teeter2018 = Example of a reference to an academic paper. The key is suitable for locating a BibTeX entry.
         a = 10      # constant a
@@ -37,12 +37,12 @@ Child part -- An attribute name with no value assignment, but with sub-attribute
         v' = c * g  # differential equation v', which implicitly creates integrated value v
         Child Part
             $meta
-                notes = This is distinguished as a child because it has attributes such as $meta and a constant.
+                notes = This is a child because it has attributes such as $meta and a constant.
             E = -77mV
         Another Child Part
             ...
 
-Parts come in two flavors, "compartment" or "connection". The term compartment is borrowed from neuroscience, but it can refer to any kind of object being modeled. A connection is a part that holds pointers to instances of other parts. It can access their variables and update their values. This is how synapses are implemented, and it can also implement other kinds of interactions between objects.
+Parts come in two flavors, "compartment" and "connection". The term compartment is borrowed from neuroscience, but it can refer to any kind of object being modeled. A connection is a part that holds pointers to instances of other parts. It can access their variables and update their values. This is how synapses are implemented, and it can also implement other kinds of interactions between objects.
 
 A given part may produce any number of instances within the system. Each instance has a separate and independent set of state variables, which evolve according to the dynamics prescribed by the part's equations. A part may be thought of as a template for stamping out instances. All actual operations during simulation occur on instances.
 
@@ -61,7 +61,7 @@ The next value of a state variable does not become visible until after the curre
     b =: a + 1
     c =: b + 1
 
-Suppose all variables are initialized to zero. (Details of initialization are covered later.) Values during the first few simulation cycles:
+Suppose all variables are initialized to zero. (Details of initialization are covered later.) Values during the first few simulation cycles are:
 
 | $t  | a   | b   | c   |
 | --- | --- | --- | --- |
@@ -99,9 +99,9 @@ Certain variables are always treated as state.
 * A derivative must be stored so it can be integrated later.
 * An integrated value must be stored because the integration adds onto the previous value.
 * A variable that gets read or written from outside the current equation set must be stored so that the value is available when the other equation set is evaluated.
-* A variable that references itself must be state. This includes any variable that lacks a default equation, since it may end up carrying forward its previous value.
+* A variable that references itself must be state. This includes any variable that lacks a default equation, since it may end up carrying forward its previous value. (See Conditional Equations below for details.)
 
-Given these rules, there tend to be no cycles. If there are, the compiler tries to pick a variable with the largest number of cycles passing through it. This minimizes the number of variables that are forced to be state.
+These rules eliminate most cycles. If any cycles remain, the compiler tries to break them by picking a variable with the largest number of cycles passing through it. This minimizes the number of variables that are forced to be state.
 
 
 ## Conditional Equations ##
