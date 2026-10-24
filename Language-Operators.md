@@ -20,10 +20,10 @@
 |               |            | <=           | Less than or equal to |
 |               |            | >            | Greater than |
 |               |            | >=           | Greater than or equal to |
-|               | 7          | ==           | Equal to. For matrices, A==B returns a scalar indicating that A and B have the same shape and every corresponding element is equal. |
-|               |            | ==&          | Equal to. For matrices, returns a matrix indicating the result of elementwise comparison. |
-|               |            | !=           | Not equal to. For matrices, returns a scalar. |
-|               |            | !=&          | Not equal to. For matrices, returns a matrix. |
+|               | 7          | ==           | Equal to. For A==B where both A and B are matrices, this returns a scalar indicating that A and B have the same shape and every corresponding element is equal. If only one of A or B is a matrix, this returns a matrix of booleans (0 or 1) comparing each element to the scalar. |
+|               |            | ==&          | Equal to. For A==B where both A and B are matrices, returns a matrix of booleans indicating the result of elementwise comparison. The `&` suffix exists specifically to disambiguate elementwise versus whole-matrix comparison. |
+|               |            | !=           | Not equal to. If both operands are matrices, returns a boolean scalar. |
+|               |            | !=&          | Not equal to. If both operands are matrices, returns a boolean matrix. |
 |               | 8          | &&           | Logical AND |
 |               | 9          | \|\|         | Logical OR  |
 |               | 10         | ,            | Separate expressions in a list, or elements in a row of a matrix. |
