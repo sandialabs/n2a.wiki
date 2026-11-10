@@ -89,7 +89,6 @@ Tags that appear on variables:
   * {backend name} or `*`
     * var={names} -- Indicates that this variable gets special treatment, such as mapping to a parameter of a prefab component. The optional name overrides the variable name. In some case (as specified by the backend) several mappings may be listed, separated by commas.
     * ignore -- Prevents the backend from giving this variable special treatment.
-* notes -- Documentation for this variable. Will be shown as a tool-tip when the mouse hovers over the variable. Useful for parameter display mode. Synonyms include "note" and "description".
 * param={UI hint} -- Marks a variable to be displayed when filter mode is set to Parameter. The UI hint is optional. Hint types include:
   * a comma-separated list of options -- These are presented in the UI as a drop-down list.
   * [lo,hi,step]unit -- Presented in the UI as a slider. Step is optional. If present, it sets the increments on the slider. Unit is optional. If present, the string is appended to the selected value.
