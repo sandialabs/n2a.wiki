@@ -166,12 +166,13 @@ Draws a filled rectangle in 2D, with no separate stroke for the border. See draw
 * width,height -- Size of block, scaled the same way as center. A value of 1 means full width of image. If mode is "raw", then values are in pixels rather than a portion of image width. Default value is 0, which produces the smallest possible block (a single pixel) regardless of scaling mode.
 
 ### element(r,c,value) ###
+### element(r,value) ###
 
-Creates a sparse matrix with exactly one nonzero element at (r,c) with the given value. This function supports reductions which gather elements into a matrix. Prior to reduction, a sparse matrix with several elements set can be built on a single line by summing element() calls.
+Creates a sparse matrix with exactly one nonzero element at (r,c) with the given value. If column c is omitted, it is treated as 0. This function supports reductions which gather elements into a matrix. Prior to reduction, a sparse matrix with several elements set can be built on a single line by summing element() calls.
 
 Keyword argument
 * empty={value} -- For reductions other than sum (`=+`), the empty value should be set to the identity for that type of reduction. These are:
-  - `=+` -- `0`
+  - `=+` -- `0` (Default if keyword is not set.)
   - `=*` -- `1`
   - `=/` -- `1`
   - `=<` -- `∞`
