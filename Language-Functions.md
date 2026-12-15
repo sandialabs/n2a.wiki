@@ -279,6 +279,13 @@ Keyword arguments
 
 In default mode, this function assumes you are tessellating a region of space by equal-sized blocks, and that each element is at the center of its block. Thus, grid($index,10) would produce x coordinates: 0.05,0.15,0.25...,0.95. (Without additional parameters, the y and z coordinate would both be 0.5.) You may multiply the output of grid() by a matrix or add an offset vector to obtain other patterns. If you wish to achieve a different ordering of the dimensions (for example z-major) then multiply by a permutation matrix.
 
+### identity(rows,columns) ###
+
+Creates a matrix with the given number of rows and columns. Diagonal elements are 1, and off-diagonal elements are 0. If columns is omitted, then the matrix is square. The matrix may use a sparse representation where only the size is stored.
+
+Keyword argument
+* empty={value} -- Specifies an alternate value for the off-diagonal elements.
+
 ### image("filename",color,time) ###
 Reads a 2D pixel raster from the file, and returns a matrix of the given color channel. Note that some video formats allow the number of pixels to vary between frames.
 
