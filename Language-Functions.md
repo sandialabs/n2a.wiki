@@ -281,10 +281,7 @@ In default mode, this function assumes you are tessellating a region of space by
 
 ### identity(rows,columns) ###
 
-Creates a matrix with the given number of rows and columns. Diagonal elements are 1, and off-diagonal elements are 0. If columns is omitted, then the matrix is square. The matrix may use a sparse representation where only the size is stored.
-
-Keyword argument
-* empty={value} -- Specifies an alternate value for the off-diagonal elements.
+Creates a matrix with the given number of rows and columns. Diagonal elements are 1, and off-diagonal elements are 0. If columns parameter is omitted, then the matrix is square. The matrix may use a sparse representation where only the size is stored.
 
 ### image("filename",color,time) ###
 Reads a 2D pixel raster from the file, and returns a matrix of the given color channel. Note that some video formats allow the number of pixels to vary between frames.
