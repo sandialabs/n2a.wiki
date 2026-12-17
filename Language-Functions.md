@@ -405,6 +405,7 @@ Keyword arguments -- If several different output() statements reference the same
 * xmax -- Set upper bound on horizontal axis (time). See comments on xmin.
 * ymin -- Set lower bound on vertical axis. See comments on xmin. Treat as a multiple of "scale".
 * ymax -- Set upper bound on vertical axis. See comments on ymin.
+* x={value} -- Set an arbitrary value in the "time" column, which is also effectively the x column. This enables plots that do not have a monotonic forward progression in time, such as scatter plots or phase diagrams. Whenever time changes, a new row is output. Avoid mixing this feature with normal output() calls that implicitly use sim time ($t), or you may get unexpected results.
 
 Some keyword arguments apply only to the current column.
 * color={string or number} -- Value is an HTML-style color name or number. Passed as a hint to plotting software. The plotter is expected to set the line color for the current column.
@@ -412,7 +413,6 @@ Some keyword arguments apply only to the current column.
 * hue={number} -- Value is a color angle in [0,1], following the convention of the HSL or HSV color space. Behaves similarly to "color" above. The plotter is expected to supply appropriate saturation and brightness values.
 * scale, yscale -- UCUM unit string. Must have the same base SI units as column data. Passed as a hint to plotting software. The plotter is expected to re-scale the value of each data point. If different columns have different scales, the plotter may try to split axes, or may choose one scale arbitrarily to apply to all data. In particular, if scale is specified on one column but not the others, they should all be treated as having that scale.
 * width -- Line stroke width for the given column. 0 means the narrowest line possible.
-* x={value} -- Set an arbitrary value in the "time" column, which is also effectively the x column. This enables plots that do not have a monotonic forward progression in time, such as scatter plots or phase diagrams. Whenever time changes, a new row is output. Avoid mixing this feature with normal output() calls that implicitly use sim time ($t), or you may get unexpected results.
 
 ### pow(a,b) ###
 Normally written as a^b, but this form allows the optional keyword argument "median=value" to specify a hint for fixed-point arithmetic.
