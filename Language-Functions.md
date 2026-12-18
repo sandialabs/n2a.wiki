@@ -405,7 +405,7 @@ Keyword arguments -- If several different output() statements reference the same
 * xmax -- Set upper bound on horizontal axis (time). See comments on xmin.
 * ymin -- Set lower bound on vertical axis. See comments on xmin. Treat as a multiple of "scale".
 * ymax -- Set upper bound on vertical axis. See comments on ymin.
-* x={value} -- Set an arbitrary value in the "time" column, which is also effectively the x column. This enables plots that do not have a monotonic forward progression in time, such as scatter plots or phase diagrams. Whenever time changes, a new row is output. Avoid mixing this feature with normal output() calls that implicitly use sim time ($t), or you may get unexpected results.
+* x={value} -- Set an arbitrary value for current row in the "time" column, which is generally the horizontal axis. This enables plots that do not have a monotonic forward progression in time, such as scatter plots or phase diagrams. Whenever time changes, a new row is output. Avoid mixing this feature with normal output() calls that implicitly use sim time ($t), or you may get unexpected results.
 
 Some keyword arguments apply only to the current column.
 * color={string or number} -- Value is an HTML-style color name or number. Passed as a hint to plotting software. The plotter is expected to set the line color for the current column.
