@@ -17,15 +17,18 @@ Tags that appear on the top-level model (or a component definition before it is 
   * dropin -- Indicates that we are meant to modify another component via inclusion. For example, a calcium channel in a compartment model. During drag-n-drop, the GUI inserts a sub-component rather than a peer of the drop target. See mixin for related functionality.
   * icon -- String containing Base64-encoded image data, typically in PNG format. This specifies the image displayed next to the part in the component library.
   * mixin -- Indicates that this component is meant to modify another component via multiple inheritance. During drag-n-drop, the GUI inserts our class name ahead of any others in $inherit. 
-  * pin={pin name} -- All features associated with dataflow-style modeling store their information under this key. See description of pin for parts.
-    * {in/out} -- Describes the input pin block and the output pin block for this component. These are actually two separate keys, but they have the same structure.
-      * {pin name} -- Indicates which pin in the block this item describes.
-        * color -- The GUI display color for the pin. Specified as an integer or #hex (similar to CSS color names).
+  * pin={pin name} -- All features associated with dataflow-style modeling store their information under this key. See description of "pin" key for parts.
+    * in -- Describes the input pin block for this component.
+      * {pin name} -- A block can have several pins, identified by name.
+        * color -- The GUI display color for this pin. Specified as an integer or #hex (similar to CSS color names).
         * notes -- Documentation specific to this pin. Provides a tooltip in the GUI. See the "notes" tag.
         * order -- Position when enumerating pins along the side of a component. Default sort key is the pin name (alphanumeric order).
+    * out -- Similar to the "in" key above, but for the output pin block.
     * bounds -- Of the input and output blocks as displayed on a part's canvas.
-      * {in/out} -- Specifies the block type.
-        * x,y -- Position of the block. (The size of the block is automatic.)
+      * in -- Specifies the input block.
+        * x -- Position of the block. (The size of the block is automatic.)
+        * y -- ditto
+      * out -- Similar to the "in" key above, but for the output pin block.
 * host -- Specifies which system should execute the model. This is the name you assign in Settings:Hosts, which may be different than the network name. Subkeys specify details such as scheduler parameters, which are interpreted by the specific class as configured in Settings:Hosts. Some of these keys are standardized across Slurm, LSF and MPI.
   * time -- Maximum time the job is expected to run. Specify with UCUM time units (d, h, min).
   * nodes -- Number of compute nodes. Not to be confused with number of tasks or ranks.
@@ -73,15 +76,16 @@ Tags that appear on parts:
       * width, height -- Of parent box in NODE view.
   * icon -- Specifies the image displayed next to the part in an equation tree or the canvas. Generally inherited from a component.
   * order -- Names of items (variables and sub-parts) inside a part, listed in the order they should appear in the GUI. Any other names appear in alphabetical order after these.
-  * pin={pin name} -- When the key exists but has no bindings (in/out) specified, then it simply exposes this part as a pin of its container. Connections are exposed as inputs. Populations are exposed as outputs. The default name of the pin is the name of the part.<br>When bindings are specified, this part is connected to its peers inside the container. To also expose it as a pin of the container, specify an explicit name.<br>If an input pin name ends with "#", then this is an "auto-pin". Auto-pins generate a new pin each time a connection is made to it. Those pins replace # with 1,2,3... This is useful when the number of inputs is not known ahead of time.
-    * append={offset} -- For auto-pins, there are two possible behaviors. The connection part is always duplicated for each bound pin. The downstream part it connects to can either be duplicated, or there can be a single population with groups of instances associated with each generated pin. The size of each group is determined by the size ($n) of the respective upstream population. This flag activates the second behavior. If an offset value is specified, then the first bound pin will connect instances with $index starting at the given value. Each subsequent generated pin will connect to the next available $index. This feature involves generating additional variables at compile time. If sufficient constant data are available, they will optimized out. Otherwise they will get computed during the init cycle at runtime.
+  * pin={pin name} -- When the key exists but has no bindings specified (see "in" and "out" keys below), then it simply exposes this part as an available pin of its container. Connections are exposed as inputs. Populations are exposed as outputs. The default name of the pin is the name of the part.<br>When bindings are specified, this part is connected to its peers inside the container. To also expose it as a pin of the container, specify an explicit name.<br>If an input pin name ends with "#", then this is an "auto-pin". Auto-pins generate a new pin each time a connection is made to it. Those pins replace # with an integer index (1,2,3,...). This is useful when the number of inputs is not known ahead of time.
+    * append={offset} -- For auto-pins, there are two possible behaviors. The connection part is always duplicated for each bound pin. The downstream part it connects to can either be duplicated, or there can be a single population with groups of instances associated with each generated pin. The size of each group is determined by the size ($n) of the respective upstream population. This flag activates the second behavior. If an offset value is specified, then the first bound pin will connect instances with $index starting at the given value. Each subsequent generated pin will connect to the next available $index. This feature involves generating additional variables at compile time ($autoBase, $autoCount, $autoIndex), which receive either constant or init-only values. These are available for the user to tailor specific behavior per replicated part.
     * topic -- Multiple parts can be exposed through the same pin. The topic allows them to be distinguished when binding. The topic can be thought of as a category of information which is handled by a particular part. Default is the name of the exposed part.
     * type -- Indicates the data type for the exposed part. The Fugu backend uses this for the scheme to encode/decode values in spike patterns.
     * pass={pin name} -- Sets up a pass-through on a connection part. With a pass-through, a connection to an output pin is forwarded to the input pin. In addition, any variables defined in the connection part override corresponding variables in the connection part that ultimately gets bound to the output pin. This allows, for example, to define a dataflow block that simply applies a weight matrix to the connection. Default name for the output pin is the name of the connection part.
-    * {in/out}
+    * in -- Bindings (explicit connections) between our inputs and pins in a peer part. This is how a data-flow graph is actually wired up.
       * {pin name}
-        * bind={part name} -- Which peer part this pin is bound to.
-          * pin={pin name} -- Which pin on the peer part is bound.
+        * bind={part name} -- The peer part that this pin is bound to.
+          * pin={pin name} -- The pin within the peer part that this pin is bound to.
+    * out -- Similar to "in" above, but for output pins.
 
 Tags that appear on variables:
 
